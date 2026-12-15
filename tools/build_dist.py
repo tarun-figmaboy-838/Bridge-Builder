@@ -9,7 +9,8 @@
   - pictures: each source PNG as WebP (repeating tiles lossless); the canal backdrop as AVIF with a WebP fallback
     (<picture>); oversized WebP art re-encoded by IMAGE_PLAN (lossy WebP at high quality, or resized to twice the size
     it is drawn at), each measured against its source (luma PSNR and SSIM on the pixels a viewer sees) and refused
-    below the floors;
+    below the floors; every lossy picture ships at the lowest quality on WEBP_LADDER / AVIF_LADDER that still
+    measures visually identical (FLOOR_PLAN), else at its planned quality;
   - narration: every clip of the manifest as Ogg Opus and AAC (assets/VO/en/<key>.ogg / .m4a): the page plays the Ogg
     where Opus plays (marked <html data-vo-ogg>), else the AAC;
   - locales/locales.json and locales/locales.js (the text, for http and for disk);
@@ -49,7 +50,6 @@ LOSSLESS = {
     "assets/images/crane-kit/tower-mast-v2.png",
 }
 WEBP_QUALITY = 90
-AVIF_QUALITY = 80
 # Quality floors, measured on the brightness (luma) of what a viewer sees: the picture over mid grey. Lossy WebP always
 # halves colour resolution (4:2:0), so full-colour PSNR stays near 35 dB at any quality; brightness carries the detail.
 # Sprites from PNG are encoded exactly as the game's own production build did (WebP q90, alpha at full quality): their
@@ -78,9 +78,9 @@ IMAGE_PLAN = {
 # AVIF art the browser fetches first: re-encoded from the lossless WebP original (the supplied AVIF was larger than the
 # WebP fallback). 4:2:0 like the WebP; measured against the lossless original with FLOOR_PLAN.
 AVIF_PLAN = {
-    "assets/images/background/title-site-v2.avif": {"from": "assets/images/background/title-site-v2.webp", "quality": 75,
+    "assets/images/background/title-site-v2.avif": {"from": "assets/images/background/title-site-v2.webp",
                                                     "why": "the title art, the largest picture before the first screen; was 595 KB"},
-    "assets/images/background/water-texture.avif": {"from": "assets/images/background/water-texture.webp", "quality": 75,
+    "assets/images/background/water-texture.avif": {"from": "assets/images/background/water-texture.webp",
                                                     "why": "the water band the shader samples; was 250 KB"},
 }
 PNG_RE = re.compile(r"assets/images/[A-Za-z0-9_/.-]+?\.png")
@@ -186,24 +186,56 @@ def encode_webp(image, path, *, lossless=False, quality=WEBP_QUALITY):
     return data
 
 
+# Lower qualities tried first: a picture ships at the lowest that still measures visually identical (FLOOR_PLAN) to its
+# original, else at its planned quality. Same floor for every picture, so new art is handled alike.
+WEBP_LADDER = (70, 75, 80, 85)
+AVIF_LADDER = (60, 65, 70, 75, 80)
+
+
+def webp_lowest(image, path, cap):
+    """Encode at the lowest quality on the ladder below cap that passes FLOOR_PLAN; else at cap. -> (data, quality, metrics)."""
+    for quality in (q for q in WEBP_LADDER if q < cap):
+        buffer = io.BytesIO()
+        image.save(buffer, "WEBP", quality=quality, alpha_quality=100, method=6)
+        metrics = measure(image, Image.open(io.BytesIO(buffer.getvalue())))
+        if metrics["psnr"] >= FLOOR_PLAN["psnr"] and metrics["ssim"] >= FLOOR_PLAN["ssim"]:
+            with open(path, "wb") as handle:
+                handle.write(buffer.getvalue())
+            return buffer.getvalue(), quality, metrics
+    data = encode_webp(image, path, quality=cap)
+    return data, cap, measure(image, Image.open(io.BytesIO(data)))
+
+
+def avif_lowest(image, path):
+    """AVIF 4:2:0 at the lowest quality on the ladder that passes FLOOR_PLAN against the original. -> (quality, metrics)."""
+    for quality in AVIF_LADDER:
+        image.save(path, "AVIF", quality=quality, speed=4, subsampling="4:2:0")
+        metrics = measure(image, Image.open(path))
+        if metrics["psnr"] >= FLOOR_PLAN["psnr"] and metrics["ssim"] >= FLOOR_PLAN["ssim"]:
+            return quality, metrics
+    raise SystemExit(f"{path}: no AVIF quality on the ladder passes {FLOOR_PLAN}")
+
+
 def png_to_webp(path, report):
     source = Image.open(os.path.join(ROOT, path))
     source.load()
     out = target(path, ".webp")
     lossless = path in LOSSLESS
-    data = encode_webp(source, out, lossless=lossless)
-    metrics = None if lossless else check(path, measure(source, Image.open(io.BytesIO(data))), FLOOR_SPRITE)
+    if lossless:
+        data, quality, metrics = encode_webp(source, out, lossless=True), None, None
+    else:
+        data, quality, metrics = webp_lowest(source, out, WEBP_QUALITY)
+        check(path, metrics, FLOOR_SPRITE if quality == WEBP_QUALITY else FLOOR_PLAN)
     report.append({"source": path, "shipped": os.path.relpath(out, DIST), "before": size(os.path.join(ROOT, path)),
-                   "after": len(data), "quality": metrics, "how": "lossless WebP (tile)" if lossless else f"WebP q{WEBP_QUALITY}"})
+                   "after": len(data), "quality": metrics, "how": "lossless WebP (tile)" if lossless else f"WebP q{quality}"})
 
 
 def backdrop_avif(report):
     source = Image.open(os.path.join(ROOT, BACKDROP)).convert("RGB")
     out = target(BACKDROP, ".avif")
-    source.save(out, "AVIF", quality=AVIF_QUALITY, speed=4, subsampling="4:4:4")
-    metrics = check(BACKDROP, measure(source, Image.open(out)), FLOOR_SPRITE)
+    quality, metrics = avif_lowest(source, out)
     report.append({"source": BACKDROP, "shipped": os.path.relpath(out, DIST), "before": size(os.path.join(ROOT, BACKDROP)),
-                   "after": size(out), "quality": metrics, "how": f"AVIF q{AVIF_QUALITY} 4:4:4 (served first via <picture>)"})
+                   "after": size(out), "quality": metrics, "how": f"AVIF q{quality} 4:2:0 (served first via <picture>)"})
 
 
 def ship_ready(path, report):
@@ -216,12 +248,10 @@ def ship_ready(path, report):
     avif = AVIF_PLAN.get(path)
     if avif:
         original = Image.open(os.path.join(ROOT, avif["from"])).convert("RGB")
-        original.save(out, "AVIF", quality=avif["quality"], speed=4, subsampling="4:2:0")
-        encoded = Image.open(out)
-        metrics = check(path, measure(original, encoded), FLOOR_PLAN)
-        compare(path, original, encoded)
+        quality, metrics = avif_lowest(original, out)
+        compare(path, original, Image.open(out))
         report.append({"source": path, "shipped": path, "before": size(source_path), "after": size(out), "quality": metrics,
-                       "how": f"AVIF q{avif['quality']} 4:2:0 from the lossless {os.path.basename(avif['from'])}", "why": avif["why"]})
+                       "how": f"AVIF q{quality} 4:2:0 from the lossless {os.path.basename(avif['from'])}", "why": avif["why"]})
         return
     if not plan:
         shutil.copy2(source_path, out)
@@ -235,15 +265,15 @@ def ship_ready(path, report):
         height = round(source.height * plan["width"] / source.width)
         work = source.resize((plan["width"], height), Image.LANCZOS)
         reference = work                                      # measured at the size it ships (the resize is intended)
-    data = encode_webp(work, out, quality=plan["quality"])
+    data, quality, metrics = webp_lowest(work, out, plan["quality"])
     encoded = Image.open(io.BytesIO(data))
-    metrics = check(path, measure(reference, encoded), FLOOR_PLAN)
+    check(path, metrics, FLOOR_PLAN)
     if len(data) >= size(source_path) and work is source:
         shutil.copy2(source_path, out)                        # never ship a bigger file
         report.append({"source": path, "shipped": path, "before": size(source_path), "after": size(out), "quality": None, "how": "as it is (re-encode was not smaller)"})
         return
     compare(path, reference, encoded)
-    how = f"WebP q{plan['quality']}" + (f", {work.width} x {work.height} (was {source.width} x {source.height})" if work is not source else "")
+    how = f"WebP q{quality}" + (f", {work.width} x {work.height} (was {source.width} x {source.height})" if work is not source else "")
     report.append({"source": path, "shipped": path, "before": size(source_path), "after": len(data), "quality": metrics, "how": how, "why": plan["why"]})
 
 

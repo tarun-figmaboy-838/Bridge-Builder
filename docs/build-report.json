@@ -2,18 +2,18 @@
  "pictures": {
   "count": 69,
   "before": 22643575,
-  "after": 4508396,
+  "after": 3801567,
   "items": [
    {
     "source": "assets/images/background/canal-v3.png",
     "shipped": "assets/images/background/canal-v3.webp",
     "before": 2196647,
-    "after": 230838,
+    "after": 170004,
     "quality": {
-     "psnr": 45.4,
-     "ssim": 0.9873
+     "psnr": 43.4,
+     "ssim": 0.9812
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/bridge/deck-tile-v2.png",
@@ -27,23 +27,23 @@
     "source": "assets/images/bridge/pier-front.png",
     "shipped": "assets/images/bridge/pier-front.webp",
     "before": 94317,
-    "after": 5402,
+    "after": 1614,
     "quality": {
-     "psnr": 46.9,
-     "ssim": 0.9834
+     "psnr": 42.6,
+     "ssim": 0.965
     },
-    "how": "WebP q90"
+    "how": "WebP q70"
    },
    {
     "source": "assets/images/bridge/pier-v2.png",
     "shipped": "assets/images/bridge/pier-v2.webp",
     "before": 95745,
-    "after": 5616,
+    "after": 1766,
     "quality": {
-     "psnr": 46.8,
-     "ssim": 0.9836
+     "psnr": 42.5,
+     "ssim": 0.9665
     },
-    "how": "WebP q90"
+    "how": "WebP q70"
    },
    {
     "source": "assets/images/bridge/yard-platform-v2.png",
@@ -60,23 +60,23 @@
     "source": "assets/images/celebration/car-side.png",
     "shipped": "assets/images/celebration/car-side.webp",
     "before": 282005,
-    "after": 103244,
+    "after": 85536,
     "quality": {
-     "psnr": 44.4,
-     "ssim": 0.9911
+     "psnr": 42.4,
+     "ssim": 0.9876
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/celebration/cyclist-side.png",
     "shipped": "assets/images/celebration/cyclist-side.webp",
     "before": 181094,
-    "after": 40594,
+    "after": 36616,
     "quality": {
-     "psnr": 45.6,
-     "ssim": 0.9939
+     "psnr": 43.2,
+     "ssim": 0.9905
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/celebration/hedgehogs-side.png",
@@ -93,67 +93,67 @@
     "source": "assets/images/celebration/scooter-side.png",
     "shipped": "assets/images/celebration/scooter-side.webp",
     "before": 161969,
-    "after": 31078,
+    "after": 27348,
     "quality": {
-     "psnr": 45.0,
-     "ssim": 0.9928
+     "psnr": 42.6,
+     "ssim": 0.9887
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/characters/operator/beaver-actions-seated.png",
     "shipped": "assets/images/characters/operator/beaver-actions-seated.webp",
     "before": 946437,
-    "after": 182366,
+    "after": 151928,
     "quality": {
-     "psnr": 45.8,
-     "ssim": 0.9906
+     "psnr": 43.4,
+     "ssim": 0.9843
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/characters/operator/beaver-happy-seated.png",
     "shipped": "assets/images/characters/operator/beaver-happy-seated.webp",
     "before": 908681,
-    "after": 179580,
+    "after": 149692,
     "quality": {
-     "psnr": 46.0,
-     "ssim": 0.9915
+     "psnr": 43.6,
+     "ssim": 0.9858
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/characters/operator/beaver-idle-seated.png",
     "shipped": "assets/images/characters/operator/beaver-idle-seated.webp",
     "before": 814136,
-    "after": 149130,
+    "after": 111404,
     "quality": {
-     "psnr": 46.1,
-     "ssim": 0.9908
+     "psnr": 42.9,
+     "ssim": 0.9835
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/characters/operator/beaver-sad-seated.png",
     "shipped": "assets/images/characters/operator/beaver-sad-seated.webp",
     "before": 845016,
-    "after": 165890,
+    "after": 121196,
     "quality": {
-     "psnr": 46.3,
-     "ssim": 0.9917
+     "psnr": 42.3,
+     "ssim": 0.9801
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/characters/operator/beaver-talk-seated.png",
     "shipped": "assets/images/characters/operator/beaver-talk-seated.webp",
     "before": 794915,
-    "after": 149900,
+    "after": 111672,
     "quality": {
-     "psnr": 46.7,
-     "ssim": 0.9918
+     "psnr": 43.1,
+     "ssim": 0.9829
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/crane-kit/cable-tile-v2.png",
@@ -167,34 +167,34 @@
     "source": "assets/images/crane-kit/claw-closed-v2.png",
     "shipped": "assets/images/crane-kit/claw-closed-v2.webp",
     "before": 80940,
-    "after": 18498,
+    "after": 14646,
     "quality": {
-     "psnr": 45.7,
-     "ssim": 0.9936
+     "psnr": 42.3,
+     "ssim": 0.9895
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/crane-kit/claw-half-v2.png",
     "shipped": "assets/images/crane-kit/claw-half-v2.webp",
     "before": 91198,
-    "after": 21906,
+    "after": 17228,
     "quality": {
-     "psnr": 46.5,
-     "ssim": 0.9949
+     "psnr": 42.9,
+     "ssim": 0.9913
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/crane-kit/claw-open-v2.png",
     "shipped": "assets/images/crane-kit/claw-open-v2.webp",
     "before": 93462,
-    "after": 22200,
+    "after": 15910,
     "quality": {
-     "psnr": 47.5,
-     "ssim": 0.9961
+     "psnr": 42.4,
+     "ssim": 0.9916
     },
-    "how": "WebP q90"
+    "how": "WebP q75"
    },
    {
     "source": "assets/images/crane-kit/jib-tile-v2.png",
@@ -208,23 +208,23 @@
     "source": "assets/images/crane-kit/jib-tip-v2.png",
     "shipped": "assets/images/crane-kit/jib-tip-v2.webp",
     "before": 34935,
-    "after": 8882,
+    "after": 7028,
     "quality": {
-     "psnr": 46.2,
-     "ssim": 0.9943
+     "psnr": 42.6,
+     "ssim": 0.9892
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/crane-kit/jib-underside-v2.png",
     "shipped": "assets/images/crane-kit/jib-underside-v2.webp",
     "before": 9300,
-    "after": 3498,
+    "after": 2464,
     "quality": {
-     "psnr": 49.3,
-     "ssim": 0.999
+     "psnr": 42.8,
+     "ssim": 0.9957
     },
-    "how": "WebP q90"
+    "how": "WebP q70"
    },
    {
     "source": "assets/images/crane-kit/tower-base-v2.png",
@@ -249,89 +249,89 @@
     "source": "assets/images/crane-kit/tower-top.png",
     "shipped": "assets/images/crane-kit/tower-top.webp",
     "before": 206956,
-    "after": 43678,
+    "after": 38174,
     "quality": {
-     "psnr": 44.9,
-     "ssim": 0.9961
+     "psnr": 43.3,
+     "ssim": 0.9946
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/crane-kit/trolley-v2.png",
     "shipped": "assets/images/crane-kit/trolley-v2.webp",
     "before": 67673,
-    "after": 16226,
+    "after": 13846,
     "quality": {
-     "psnr": 45.7,
-     "ssim": 0.9962
+     "psnr": 43.3,
+     "ssim": 0.994
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/crane-v2/operator-cabin-front-v2.png",
     "shipped": "assets/images/crane-v2/operator-cabin-front-v2.webp",
     "before": 241270,
-    "after": 47204,
+    "after": 31800,
     "quality": {
-     "psnr": 49.2,
-     "ssim": 0.9971
+     "psnr": 42.8,
+     "ssim": 0.9928
     },
-    "how": "WebP q90"
+    "how": "WebP q70"
    },
    {
     "source": "assets/images/crane-v2/operator-cabin-seatless.png",
     "shipped": "assets/images/crane-v2/operator-cabin-seatless.webp",
     "before": 290153,
-    "after": 35920,
+    "after": 26362,
     "quality": {
-     "psnr": 46.9,
-     "ssim": 0.9929
+     "psnr": 43.5,
+     "ssim": 0.9881
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/crew/welder-walk.png",
     "shipped": "assets/images/crew/welder-walk.webp",
     "before": 175913,
-    "after": 54154,
+    "after": 43986,
     "quality": {
-     "psnr": 47.2,
-     "ssim": 0.9948
+     "psnr": 43.3,
+     "ssim": 0.9889
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/crew/welder-work.png",
     "shipped": "assets/images/crew/welder-work.webp",
     "before": 178403,
-    "after": 51122,
+    "after": 40940,
     "quality": {
-     "psnr": 46.9,
-     "ssim": 0.9946
+     "psnr": 42.8,
+     "ssim": 0.9877
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/crew/wrench-walk.png",
     "shipped": "assets/images/crew/wrench-walk.webp",
     "before": 193205,
-    "after": 54558,
+    "after": 43212,
     "quality": {
-     "psnr": 46.8,
-     "ssim": 0.9972
+     "psnr": 42.3,
+     "ssim": 0.9933
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/crew/wrench-work.png",
     "shipped": "assets/images/crew/wrench-work.webp",
     "before": 203709,
-    "after": 58234,
+    "after": 46182,
     "quality": {
-     "psnr": 46.9,
-     "ssim": 0.997
+     "psnr": 42.4,
+     "ssim": 0.993
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/fx/ripple-1.png",
@@ -359,133 +359,133 @@
     "source": "assets/images/kit/beam-inner-l.png",
     "shipped": "assets/images/kit/beam-inner-l.webp",
     "before": 17853,
-    "after": 1154,
+    "after": 670,
     "quality": {
-     "psnr": 46.8,
-     "ssim": 0.9923
+     "psnr": 42.2,
+     "ssim": 0.9823
     },
-    "how": "WebP q90"
+    "how": "WebP q75"
    },
    {
     "source": "assets/images/kit/beam-inner-m.png",
     "shipped": "assets/images/kit/beam-inner-m.webp",
     "before": 17508,
-    "after": 1118,
+    "after": 734,
     "quality": {
-     "psnr": 47.5,
-     "ssim": 0.9934
+     "psnr": 44.3,
+     "ssim": 0.9895
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/kit/beam-inner-r.png",
     "shipped": "assets/images/kit/beam-inner-r.webp",
     "before": 17916,
-    "after": 1192,
+    "after": 804,
     "quality": {
-     "psnr": 47.2,
-     "ssim": 0.9932
+     "psnr": 43.7,
+     "ssim": 0.9875
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/kit/beam-navy-l-v2.png",
     "shipped": "assets/images/kit/beam-navy-l-v2.webp",
     "before": 19126,
-    "after": 1376,
+    "after": 740,
     "quality": {
-     "psnr": 46.8,
-     "ssim": 0.9929
+     "psnr": 42.0,
+     "ssim": 0.9834
     },
-    "how": "WebP q90"
+    "how": "WebP q75"
    },
    {
     "source": "assets/images/kit/beam-navy-m-v2.png",
     "shipped": "assets/images/kit/beam-navy-m-v2.webp",
     "before": 18762,
-    "after": 1296,
+    "after": 786,
     "quality": {
-     "psnr": 47.0,
-     "ssim": 0.993
+     "psnr": 43.7,
+     "ssim": 0.9885
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/kit/beam-navy-r-v2.png",
     "shipped": "assets/images/kit/beam-navy-r-v2.webp",
     "before": 19195,
-    "after": 1390,
+    "after": 872,
     "quality": {
-     "psnr": 46.9,
-     "ssim": 0.9928
+     "psnr": 43.3,
+     "ssim": 0.9872
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/kit/joint-plate-v2.png",
     "shipped": "assets/images/kit/joint-plate-v2.webp",
     "before": 61769,
-    "after": 9910,
+    "after": 8198,
     "quality": {
-     "psnr": 45.1,
-     "ssim": 0.9876
+     "psnr": 43.2,
+     "ssim": 0.9849
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/ui/round-navy.png",
     "shipped": "assets/images/ui/round-navy.webp",
     "before": 46492,
-    "after": 9472,
+    "after": 8030,
     "quality": {
-     "psnr": 44.8,
-     "ssim": 0.9939
+     "psnr": 42.3,
+     "ssim": 0.9908
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/wildlife/dog-away.png",
     "shipped": "assets/images/wildlife/dog-away.webp",
     "before": 79869,
-    "after": 31300,
+    "after": 27994,
     "quality": {
-     "psnr": 45.7,
-     "ssim": 0.9949
+     "psnr": 43.0,
+     "ssim": 0.9908
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/wildlife/dog-toward.png",
     "shipped": "assets/images/wildlife/dog-toward.webp",
     "before": 94309,
-    "after": 34188,
+    "after": 30710,
     "quality": {
-     "psnr": 45.2,
-     "ssim": 0.9956
+     "psnr": 42.6,
+     "ssim": 0.9924
     },
-    "how": "WebP q90"
+    "how": "WebP q85"
    },
    {
     "source": "assets/images/wildlife/pigeon.png",
     "shipped": "assets/images/wildlife/pigeon.webp",
     "before": 58482,
-    "after": 20094,
+    "after": 16350,
     "quality": {
-     "psnr": 47.2,
-     "ssim": 0.9967
+     "psnr": 42.5,
+     "ssim": 0.9909
     },
-    "how": "WebP q90"
+    "how": "WebP q80"
    },
    {
     "source": "assets/images/background/canal-v3.png",
     "shipped": "assets/images/background/canal-v3.avif",
     "before": 2196647,
-    "after": 196686,
+    "after": 89552,
     "quality": {
-     "psnr": 46.6,
-     "ssim": 0.9897
+     "psnr": 43.3,
+     "ssim": 0.9818
     },
-    "how": "AVIF q80 4:4:4 (served first via <picture>)"
+    "how": "AVIF q60 4:2:0 (served first via <picture>)"
    },
    {
     "source": "assets/images/background/title-site-v2.avif",
@@ -515,24 +515,24 @@
     "source": "assets/images/background/water-texture.avif",
     "shipped": "assets/images/background/water-texture.avif",
     "before": 98434,
-    "after": 98434,
+    "after": 67051,
     "quality": {
-     "psnr": 44.7,
-     "ssim": 0.9857
+     "psnr": 42.3,
+     "ssim": 0.9775
     },
-    "how": "AVIF q75 4:2:0 from the lossless water-texture.webp",
+    "how": "AVIF q60 4:2:0 from the lossless water-texture.webp",
     "why": "the water band the shader samples; was 250 KB"
    },
    {
     "source": "assets/images/background/water-texture.webp",
     "shipped": "assets/images/background/water-texture.webp",
     "before": 1105238,
-    "after": 169328,
+    "after": 127872,
     "quality": {
-     "psnr": 44.5,
-     "ssim": 0.9854
+     "psnr": 42.5,
+     "ssim": 0.9782
     },
-    "how": "WebP q90",
+    "how": "WebP q85",
     "why": "the water band the shader samples (fallback of the AVIF); was lossless"
    },
    {
@@ -635,24 +635,24 @@
     "source": "assets/images/ui/play-button-v3.webp",
     "shipped": "assets/images/ui/play-button-v3.webp",
     "before": 167252,
-    "after": 21910,
+    "after": 14270,
     "quality": {
-     "psnr": 48.4,
-     "ssim": 0.9952
+     "psnr": 43.5,
+     "ssim": 0.9925
     },
-    "how": "WebP q90, 430 x 441 (was 572 x 586)",
+    "how": "WebP q70, 430 x 441 (was 572 x 586)",
     "why": "Play, drawn 170 stage px wide (2.5x kept); was 572 px"
    },
    {
     "source": "assets/images/ui/round-button-v1.webp",
     "shipped": "assets/images/ui/round-button-v1.webp",
     "before": 147252,
-    "after": 19806,
+    "after": 13018,
     "quality": {
-     "psnr": 49.0,
-     "ssim": 0.9955
+     "psnr": 44.3,
+     "ssim": 0.9932
     },
-    "how": "WebP q90, 430 x 441 (was 572 x 586)",
+    "how": "WebP q70, 430 x 441 (was 572 x 586)",
     "why": "the Replay disc, drawn 170 stage px wide (2.5x kept); was 572 px"
    },
    {
@@ -703,12 +703,12 @@
     "source": "assets/images/workshop/sort-bin-orange-v2.webp",
     "shipped": "assets/images/workshop/sort-bin-orange-v2.webp",
     "before": 172436,
-    "after": 24536,
+    "after": 14920,
     "quality": {
-     "psnr": 47.7,
-     "ssim": 0.9938
+     "psnr": 43.5,
+     "ssim": 0.9893
     },
-    "how": "WebP q90",
+    "how": "WebP q70",
     "why": "the sort trays; was lossless"
    },
    {
@@ -723,19 +723,19 @@
     "source": "assets/images/workshop/worktable.webp",
     "shipped": "assets/images/workshop/worktable.webp",
     "before": 993018,
-    "after": 64724,
+    "after": 44798,
     "quality": {
-     "psnr": 44.7,
-     "ssim": 0.9757
+     "psnr": 43.5,
+     "ssim": 0.9703
     },
-    "how": "WebP q90",
+    "how": "WebP q85",
     "why": "the worktable under the blueprint; was lossless"
    },
    {
     "source": "assets/images/background/water-texture.avif.js",
     "shipped": "assets/images/background/water-texture.avif.js",
     "before": 131461,
-    "after": 131461,
+    "after": 89617,
     "quality": null,
     "how": "data URL of the shipped picture (fetched only when the page is opened from disk)"
    },
@@ -743,7 +743,7 @@
     "source": "assets/images/background/water-texture.webp.js",
     "shipped": "assets/images/background/water-texture.webp.js",
     "before": 225985,
-    "after": 225985,
+    "after": 170709,
     "quality": null,
     "how": "data URL of the shipped picture (fetched only when the page is opened from disk)"
    }
@@ -766,6 +766,6 @@
  "unminified_bundle": 755303,
  "total": {
   "files": 295,
-  "bytes": 12150909
+  "bytes": 11444080
  }
 }

@@ -1,13 +1,13 @@
 {
  "pictures": {
   "count": 69,
-  "before": 25030277,
+  "before": 22643575,
   "after": 4508396,
   "items": [
    {
     "source": "assets/images/background/canal-v3.png",
     "shipped": "assets/images/background/canal-v3.webp",
-    "before": 2322988,
+    "before": 2196647,
     "after": 230838,
     "quality": {
      "psnr": 45.4,
@@ -48,7 +48,7 @@
    {
     "source": "assets/images/bridge/yard-platform-v2.png",
     "shipped": "assets/images/bridge/yard-platform-v2.webp",
-    "before": 697723,
+    "before": 673489,
     "after": 76482,
     "quality": {
      "psnr": 44.7,
@@ -158,7 +158,7 @@
    {
     "source": "assets/images/crane-kit/cable-tile-v2.png",
     "shipped": "assets/images/crane-kit/cable-tile-v2.webp",
-    "before": 561,
+    "before": 556,
     "after": 360,
     "quality": null,
     "how": "lossless WebP (tile)"
@@ -166,7 +166,7 @@
    {
     "source": "assets/images/crane-kit/claw-closed-v2.png",
     "shipped": "assets/images/crane-kit/claw-closed-v2.webp",
-    "before": 85142,
+    "before": 80940,
     "after": 18498,
     "quality": {
      "psnr": 45.7,
@@ -177,7 +177,7 @@
    {
     "source": "assets/images/crane-kit/claw-half-v2.png",
     "shipped": "assets/images/crane-kit/claw-half-v2.webp",
-    "before": 95773,
+    "before": 91198,
     "after": 21906,
     "quality": {
      "psnr": 46.5,
@@ -188,7 +188,7 @@
    {
     "source": "assets/images/crane-kit/claw-open-v2.png",
     "shipped": "assets/images/crane-kit/claw-open-v2.webp",
-    "before": 98124,
+    "before": 93462,
     "after": 22200,
     "quality": {
      "psnr": 47.5,
@@ -199,7 +199,7 @@
    {
     "source": "assets/images/crane-kit/jib-tile-v2.png",
     "shipped": "assets/images/crane-kit/jib-tile-v2.webp",
-    "before": 26901,
+    "before": 25876,
     "after": 18760,
     "quality": null,
     "how": "lossless WebP (tile)"
@@ -207,7 +207,7 @@
    {
     "source": "assets/images/crane-kit/jib-tip-v2.png",
     "shipped": "assets/images/crane-kit/jib-tip-v2.webp",
-    "before": 36411,
+    "before": 34935,
     "after": 8882,
     "quality": {
      "psnr": 46.2,
@@ -218,7 +218,7 @@
    {
     "source": "assets/images/crane-kit/jib-underside-v2.png",
     "shipped": "assets/images/crane-kit/jib-underside-v2.webp",
-    "before": 9674,
+    "before": 9300,
     "after": 3498,
     "quality": {
      "psnr": 49.3,
@@ -240,7 +240,7 @@
    {
     "source": "assets/images/crane-kit/tower-mast-v2.png",
     "shipped": "assets/images/crane-kit/tower-mast-v2.webp",
-    "before": 44337,
+    "before": 41578,
     "after": 30344,
     "quality": null,
     "how": "lossless WebP (tile)"
@@ -248,7 +248,7 @@
    {
     "source": "assets/images/crane-kit/tower-top.png",
     "shipped": "assets/images/crane-kit/tower-top.webp",
-    "before": 258441,
+    "before": 206956,
     "after": 43678,
     "quality": {
      "psnr": 44.9,
@@ -259,7 +259,7 @@
    {
     "source": "assets/images/crane-kit/trolley-v2.png",
     "shipped": "assets/images/crane-kit/trolley-v2.webp",
-    "before": 70707,
+    "before": 67673,
     "after": 16226,
     "quality": {
      "psnr": 45.7,
@@ -270,7 +270,7 @@
    {
     "source": "assets/images/crane-v2/operator-cabin-front-v2.png",
     "shipped": "assets/images/crane-v2/operator-cabin-front-v2.webp",
-    "before": 251906,
+    "before": 241270,
     "after": 47204,
     "quality": {
      "psnr": 49.2,
@@ -336,7 +336,7 @@
    {
     "source": "assets/images/fx/ripple-1.png",
     "shipped": "assets/images/fx/ripple-1.webp",
-    "before": 19892,
+    "before": 17244,
     "after": 6058,
     "quality": {
      "psnr": 41.7,
@@ -347,7 +347,7 @@
    {
     "source": "assets/images/fx/ripple-2.png",
     "shipped": "assets/images/fx/ripple-2.webp",
-    "before": 25430,
+    "before": 22081,
     "after": 8596,
     "quality": {
      "psnr": 41.2,
@@ -435,7 +435,7 @@
    {
     "source": "assets/images/ui/round-navy.png",
     "shipped": "assets/images/ui/round-navy.webp",
-    "before": 47967,
+    "before": 46492,
     "after": 9472,
     "quality": {
      "psnr": 44.8,
@@ -479,7 +479,7 @@
    {
     "source": "assets/images/background/canal-v3.png",
     "shipped": "assets/images/background/canal-v3.avif",
-    "before": 2322988,
+    "before": 2196647,
     "after": 196686,
     "quality": {
      "psnr": 46.6,
@@ -490,7 +490,7 @@
    {
     "source": "assets/images/background/title-site-v2.avif",
     "shipped": "assets/images/background/title-site-v2.avif",
-    "before": 609426,
+    "before": 206602,
     "after": 206602,
     "quality": {
      "psnr": 42.6,
@@ -514,7 +514,7 @@
    {
     "source": "assets/images/background/water-texture.avif",
     "shipped": "assets/images/background/water-texture.avif",
-    "before": 255744,
+    "before": 98434,
     "after": 98434,
     "quality": {
      "psnr": 44.7,
@@ -734,7 +734,7 @@
    {
     "source": "assets/images/background/water-texture.avif.js",
     "shipped": "assets/images/background/water-texture.avif.js",
-    "before": 341374,
+    "before": 131461,
     "after": 131461,
     "quality": null,
     "how": "data URL of the shipped picture (fetched only when the page is opened from disk)"
@@ -742,7 +742,7 @@
    {
     "source": "assets/images/background/water-texture.webp.js",
     "shipped": "assets/images/background/water-texture.webp.js",
-    "before": 1474019,
+    "before": 225985,
     "after": 225985,
     "quality": null,
     "how": "data URL of the shipped picture (fetched only when the page is opened from disk)"
@@ -755,7 +755,7 @@
   "bytes": 6902478
  },
  "scripts": {
-  "js/game.bundle.502fdd9a24.js": 516273,
+  "js/game.bundle.c94dcc6447.js": 516154,
   "js/libs/gsap.min.3d1bea374a.js": 73357,
   "js/i18n.b5d644dece.js": 3426,
   "js/boot.e6b77af518.js": 429
@@ -763,9 +763,9 @@
  "styles": {
   "css/app.df882c36b6.css": 114658
  },
- "unminified_bundle": 755704,
+ "unminified_bundle": 755303,
  "total": {
   "files": 295,
-  "bytes": 12151304
+  "bytes": 12150909
  }
 }

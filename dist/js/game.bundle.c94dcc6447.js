@@ -183,8 +183,7 @@ return { createGhostHand };
 __define('js/config.js', function () {
 const DEBUG_MODE = false;
 const SKIP_TO_END_BUTTON = true;
-const DEV_MODE = typeof location !== 'undefined' && new URLSearchParams(location.search).get('dev') === '1';
-return { DEBUG_MODE, SKIP_TO_END_BUTTON, DEV_MODE };
+return { DEBUG_MODE, SKIP_TO_END_BUTTON };
 });
 __define('js/data/layout.js', function () {
 const STAGE = Object.freeze({ width: 1920, height: 1080, centerX: 960, centerY: 540 });

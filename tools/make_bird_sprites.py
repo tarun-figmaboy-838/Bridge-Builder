@@ -1,4 +1,4 @@
-"""Cuts the pigeon sheet (Figma AI, tools/art/pigeon-sheet.png: six poses, transparent) into one sprite strip.
+"""Cuts the pigeon sheet (Figma AI, tools/art/pigeon-sheet.webp: six poses, transparent) into one sprite strip.
 
 Writes assets/images/wildlife/pigeon.png: six frames of one size, left to right
     0 perched   1 pecking   2 landing (wings up, feet forward)   3 wings up   4 gliding   5 wings down
@@ -16,7 +16,7 @@ from PIL import Image
 from scipy import ndimage
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SRC = os.path.join(ROOT, "tools/art/pigeon-sheet.png")
+SRC = os.path.join(ROOT, "tools/art/pigeon-sheet.webp")
 OUT = os.path.join(ROOT, "assets/images/wildlife/pigeon.png")
 SCALE = 0.2          # sheet px -> sprite px (a perched bird about 70 px tall: sharp at the size it is shown)
 PAD = 2              # sprite px of clear space around the largest pose

@@ -19,7 +19,7 @@ Every spoken line has one recorded clip, named by its text key: `assets/VO/en/<k
 - **Sound mix.** Sound effects and music duck under the voice.
 - **Pause and resume.** Narration pauses while the page is hidden or the turn-the-device card is up, and the captions resume in step.
 
-The recording tools inherited from the lesson (`tools/vo/`: local voice clone, pause tightening, word timing) still write the old `vo###` layout. They were not run for this integration. A new clip needs to be saved as `assets/VO/en/<key>.ogg` and `.m4a`, with its seconds in `vo-lines.js` and its word times in `vo-word-times.js`.
+The lesson's recording tools (local voice clone, pause tightening, word timing) stay in the lesson repository: they write its old `vo###` layout, were not run for this integration and are not copied here. A new clip needs to be saved as `assets/VO/en/<key>.ogg` and `.m4a`, with its seconds in `vo-lines.js` and its word times in `vo-word-times.js`.
 
 ## Dropped
 

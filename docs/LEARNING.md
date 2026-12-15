@@ -177,16 +177,11 @@ music duck under the voice.
 
 ## Voice-over
 
-Only the beaver's voice is used. 15 lines are the studio voice (Gemini TTS "Charon"); the rest are cloned
-locally and for free with `tools/vo/clone.py` (Chatterbox, MIT) from his studio clips, and checked with
-`tools/vo/verify.py` (Whisper must hear the exact words; the voice fingerprint must sit in the studio range).
-Every spoken line (`SPOKEN_LINES` in learning-content.js) must have a clip: a test fails otherwise.
-
-```sh
-~/.cache/learning-triangle-voice/venv/bin/python tools/vo/clone.py     # every line without a clip
-~/.cache/learning-triangle-voice/venv/bin/python tools/vo/verify.py    # words and voice, clip by clip
-python3 tools/vo/word_times.py && python3 tools/build.py
-```
+Only the beaver's voice is used. 15 lines are the studio voice (Gemini TTS "Charon"); the rest were cloned
+locally with Chatterbox (MIT) from his studio clips by the lesson repository's own tools (`tools/vo/` there), which
+are not part of this project. Every spoken line (`SPOKEN_LINES` in learning-content.js) must have a clip: a test
+fails otherwise. A new clip goes in as `assets/VO/en/<key>.ogg` and `.m4a`, with its seconds in
+`js/data/vo-lines.js` and its word times in `js/data/vo-word-times.js` (see [VOICEOVER.md](VOICEOVER.md)).
 
 ## QA
 

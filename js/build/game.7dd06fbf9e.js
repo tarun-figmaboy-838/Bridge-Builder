@@ -2344,6 +2344,8 @@ return -1;
 }
 const OPEN_MS = 1000;
 const TAPE_MS = 560;
+const UNTAPE_MS = 340;
+const CLOSE_MS = 900;
 function createWorkshopBoard({ hostEl, voice, audio }) {
 const root = document.createElement('div');
 root.className = 'workshop';
@@ -2411,6 +2413,14 @@ audio?.play('stamp');
 await wait(reduced() ? 0 : TAPE_MS, signal).catch(() => {});
 root.classList.remove('is-taping');
 root.classList.add('is-up');
+},
+async close({ signal } = {}) {
+if (reduced()) return;
+root.classList.add('is-untaping');
+await wait(UNTAPE_MS, signal).catch(() => {});
+root.classList.add('is-closing');
+audio?.play('paperUnfold');
+await wait(CLOSE_MS, signal).catch(() => {});
 },
 setState(name) {
 root.dataset.state = name;
@@ -11807,10 +11817,13 @@ scene?.setSiteVisible(false);
 async function leaveWorkshop(signal) {
 scene?.setSiteVisible(true);
 const sheet = board?.root ?? null;
+await board?.close({ signal });
+if (signal.aborted) return;
 if (backdrop) {
 backdrop.classList.remove('is-settling');
 backdrop.classList.add('is-leaving');
 }
+const lift = -1.02 * (backdrop?.offsetHeight || 1080);
 const craneIn = () => {
 builder.show();
 els.crane.classList.remove('is-away');
@@ -11820,15 +11833,14 @@ handBack = timeline();
 audio.play('whoosh');
 camera.focus({ x: 960, y: 620, scale: 1.08, duration: 900, signal }).catch(() => {});
 if (handBack) {
-if (sheet) handBack.to(sheet, { y: -1250, scale: 0.94, duration: 0.65, ease: 'power2.in' }, 0);
-if (backdrop) handBack.to(backdrop, { yPercent: -102, duration: 0.8, ease: 'power2.inOut' }, 0.3);
-handBack.call(craneIn, null, 0.95);
-handBack.fromTo(els.crane, { y: -180 }, { y: 0, duration: 0.75, ease: 'power3.out' }, 0.95);
+handBack.to([backdrop, sheet].filter(Boolean), { y: lift, duration: 0.8, ease: 'power2.inOut' }, 0);
+handBack.call(craneIn, null, 0.65);
+handBack.fromTo(els.crane, { y: -180 }, { y: 0, duration: 0.75, ease: 'power3.out' }, 0.65);
 handBack.set(els.crane, { clearProps: 'transform' });
 } else {
 craneIn();
 }
-await wait(handBack && !prefersReducedMotion() ? 1000 : 0, signal);
+await wait(handBack && !prefersReducedMotion() ? 700 : 0, signal);
 camera.reset(1300, signal).catch(() => {});
 const yard = triangles.enterPlatform().then(() => triangles.showIntroPile());
 await timelineFinished(handBack);

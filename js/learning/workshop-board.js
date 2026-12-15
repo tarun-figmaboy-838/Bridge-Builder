@@ -43,6 +43,8 @@ function phraseIndex(text, phrase) {
 /** Keep in step with ws-unroll-window / ws-unroll-paper / ws-roll in styles/learning.css. */
 const OPEN_MS = 1000;                  // the sheet unrolling across the table (ws-unroll-*, ws-roll; paperUnfold lands at 1 s)
 const TAPE_MS = 560;                   // the four tapes pressed on, one after another (ws-tape-on)
+const UNTAPE_MS = 340;                 // the hand-back: the four tapes come off, one after another (ws-tape-off)
+const CLOSE_MS = 900;                  // ...then the sheet rolls back up to the table's left edge (the opening reversed)
 
 export function createWorkshopBoard({ hostEl, voice, audio }) {
   const root = document.createElement('div');
@@ -117,6 +119,15 @@ export function createWorkshopBoard({ hostEl, voice, audio }) {
       await wait(reduced() ? 0 : TAPE_MS, signal).catch(() => {});
       root.classList.remove('is-taping');
       root.classList.add('is-up');
+    },
+    /** The hand-back: the tapes come off and the sheet rolls back up into its roll at the table's left edge. */
+    async close({ signal } = {}) {
+      if (reduced()) return;
+      root.classList.add('is-untaping');
+      await wait(UNTAPE_MS, signal).catch(() => {});
+      root.classList.add('is-closing');
+      audio?.play('paperUnfold');
+      await wait(CLOSE_MS, signal).catch(() => {});
     },
     setState(name) {
       root.dataset.state = name;

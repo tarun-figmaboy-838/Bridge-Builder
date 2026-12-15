@@ -20,7 +20,7 @@ Title (the site before the bridge, the sign, Play)
    → the crew's huddle at the plan table (4 lines; "Are all the triangles the same?" sets up the lesson)
    → the camera pushes in on the plan; the blueprint unrolls on the worktable
  └ the lesson: L01–L10, R01, CFU01, CFU02, T01, L11–L18, R02, CFU03, CFU04, L19–L22, CFU05, CFU06, RECAP, SUMMARY
- └ SUMMARY "Build the bridge" → the blueprint and the table slide up off the screen, the camera pulls back over the site, the crane drops back in and the yard returns
+ └ SUMMARY "Build the bridge" → the blueprint rolls back up, the table slides up off the screen with it, the camera pulls back over the site, the crane drops back in and the yard returns
  └ the crane demo, once → task 1 … task 6 (isosceles, equilateral, scalene, acute, right, obtuse)
  └ the bridge completes; the BRIDGE BUILT! sign; a car crosses; Build it again | Start over
 ```

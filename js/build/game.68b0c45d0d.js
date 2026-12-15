@@ -12416,11 +12416,13 @@ const avif = await canDecode(WATER_TEXTURE.avifProbe);
 const phases = assetPhases({ avif });
 const { missing } = await preloadImages(entries(phases.title), showProgress);
 if (missing.size) console.error('[assets] title assets failed to load:', [...missing]);
+const backdropImg = els.stage.querySelector('.backdrop img');
+if (backdropImg && !backdropImg.getAttribute('src')) backdropImg.src = avif ? backdropImg.dataset.avif : backdropImg.dataset.webp;
 let siteProgress = 0;
 let loaderBack = false;
 const siteImages = Promise.all([
 preloadImages(entries(phases.site), (progress) => { siteProgress = progress; if (loaderBack) showProgress(progress); }),
-whenImageReady(els.stage.querySelector('.backdrop img')),
+whenImageReady(backdropImg),
 ]).then(([{ missing: lost }]) => { if (lost.size) console.error('[assets] site assets failed to load:', [...lost]); });
 const crewImages = siteImages.then(() => preloadImages(entries(phases.crew)))
 .then(({ missing: lost }) => { if (lost.size) console.error('[assets] crew sprites failed to load:', [...lost]); });

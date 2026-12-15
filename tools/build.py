@@ -359,6 +359,10 @@ def build():
     texts = {PAGE: html, game: read(game), styles: read(styles), "js/i18n.js": read("js/i18n.js"), "js/boot.js": read("js/boot.js"),
              "js/libs/gsap.min.js": read("js/libs/gsap.min.js"), LOCALES_JSON: read(LOCALES_JSON)}
     check(texts)
+    warm = re.search(r'data-warm="([^"]*)"', html)
+    unused = [src for src in (warm.group(1).split() if warm else []) if src not in texts[game]]
+    if unused:
+        raise SystemExit(f"{PAGE}: data-warm lists pictures the game no longer uses: {unused}")
 
     files = served_files()
     total = sum(os.path.getsize(os.path.join(ROOT, f)) for f in files)

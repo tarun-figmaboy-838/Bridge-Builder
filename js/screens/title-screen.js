@@ -13,6 +13,7 @@ const CREW_ART = { wrench: 'assets/images/crew/title/wrench.webp', radio: 'asset
 const ART = { avif: 'assets/images/background/title-site-v2.avif', webp: 'assets/images/background/title-site-v2.webp' };
 export const titleArt = (avif) => (avif ? ART.avif : ART.webp);
 /** All the title shows (it covers the whole site), so the loader waits for these alone. */
+// index.html <html data-warm> lists the WebP ones, fetched early by js/boot.js (tools/build.py checks they are used here).
 export const titleImages = (avif) => [titleArt(avif), LOGO, 'assets/images/ui/play-button-v3.webp', ...Object.values(CREW_ART)];
 
 /**

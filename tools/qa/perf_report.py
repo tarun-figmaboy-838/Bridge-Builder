@@ -1,4 +1,5 @@
-"""Writes the measured tables of docs/PERFORMANCE_REPORT.md from test-results/perf/*.json (tools/qa/perf.py).
+"""Writes the measured tables of docs/PERFORMANCE_REPORT.md from test-results/perf/*.json (tools/qa/perf.py;
+load-before.json: a load run kept from before a change, for the comparison table).
 
     python3 tools/qa/perf_report.py > /tmp/tables.md
 Prints Markdown; the report quotes it as measured (no number in the report is typed by hand).
@@ -27,6 +28,19 @@ if L:
     for target, profiles in L["result"].items():
         c = profiles["unthrottled"]["cold"]["median"]
         out.append(f"| {target} | {mb(c['usableBytes'])} | {mb(c['settledBytes'])} | {int(c['requests'])} |")
+B = load("load-before")
+if L and B:
+    before = B["result"].get("integrated", {})
+    after = L["result"].get("integrated", {})
+    out.append(f"\n### Before and after the loading changes (the game, cold, medians of {L['runs']} runs)\n")
+    out.append("| Profile | Before: time | Before: bytes | After: time | After: bytes | Change |")
+    out.append("|---|---|---|---|---|---|")
+    for profile in after:
+        if profile not in before:
+            continue
+        b, a = before[profile]["cold"]["median"], after[profile]["cold"]["median"]
+        change = f"{(a['usableS'] - b['usableS']) / b['usableS'] * 100:+.0f}%" if b["usableS"] else "–"
+        out.append(f"| {profile} | {b['usableS']} s | {mb(b['usableBytes'])} | {a['usableS']} s | {mb(a['usableBytes'])} | {change} |")
 H = load("hook")
 if H:
     out.append(f"\n### The opening at real narration speed (Play → L01), production build; medians of {H['runs']} runs\n")

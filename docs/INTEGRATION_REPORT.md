@@ -94,7 +94,7 @@ The game is the shell. It owns the one page, the boot, the screen manager, the s
 
 ## Performance work
 
-- **Phased loading.** The title phase loads first; later phases load in the background.
+- **Phased loading.** The title phase loads first; later phases load in the background. The title's pictures start downloading with the scripts (`js/boot.js`), and the canal backdrop, covered by the title, loads after it.
 - **Narration queue.** Bounded (3 ahead, 10 cached, one download at a time), deduplicated, cancelled on mute or skip; evicted clips have their blob URLs revoked.
 - **One codec per resource.** Ogg Opus where it plays, else AAC. Byte-identical clips were merged.
 - **Pictures.** Every picture is stored at the lowest quality that still measures visually identical to its original (luma PSNR ≥ 42 dB, SSIM ≥ 0.965); oversized art was resized to twice its drawn size (`docs/ASSET_MAP.md`). The water texture loads as a plain picture over http.

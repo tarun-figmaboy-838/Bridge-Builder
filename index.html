@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en" data-bundle="js/build/game.129a794c5f.js" data-vo-ogg>
+<html lang="en" data-bundle="js/build/game.68b0c45d0d.js" data-vo-ogg
+      data-warm="assets/images/ui/title-logo-v3.webp assets/images/ui/play-button-v3.webp assets/images/crew/title/builder.webp assets/images/crew/title/radio.webp assets/images/crew/title/wrench.webp">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,8 +10,10 @@
   <link rel="stylesheet" href="css/build/app.d12723c5d5.css">
   <!-- tools/build.py writes the styles (css/build/) and the game (js/build/: one classic script built from the modules
        of js/, so the page also opens from disk) and keeps these links current. The text comes first (js/boot.js loads
-       locales/, then the game). Everything is local: no network service is ever used. -->
-  <link rel="preload" href="js/build/game.129a794c5f.js" as="script">
+       locales/, then the game); the title's pictures (data-warm) start downloading alongside. The canal backdrop
+       (.backdrop img) loads after the title is up (js/app.js): the title covers it. Everything is local: no network
+       service is ever used. -->
+  <link rel="preload" href="js/build/game.68b0c45d0d.js" as="script">
   <script src="js/libs/gsap.min.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/boot.js" defer></script>
@@ -22,7 +25,7 @@
       <!-- World: everything the camera moves. -->
       <div id="world" class="world">
         <div id="shake" class="shake-layer">
-          <div class="backdrop"><picture><source srcset="assets/images/background/canal-v3.avif" type="image/avif"><img src="assets/images/background/canal-v3.webp" alt="" draggable="false" fetchpriority="low"></picture></div>
+          <div class="backdrop"><img data-avif="assets/images/background/canal-v3.avif" data-webp="assets/images/background/canal-v3.webp" alt="" draggable="false"></div>
           <div id="water" class="water-layer" aria-hidden="true"></div>
           <div id="bridge" class="bridge"></div>
           <div id="placed" class="placed-layer"></div>

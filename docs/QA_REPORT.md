@@ -30,6 +30,8 @@ One visit, played the way a learner plays it: mouse presses, drags and key holds
 | F | Chromium (DevTools input) | the final single game folder | 1366×768, plus resizes | **0 failures, 515 checks**, console clean |
 | G | WebKit (Playwright input) | the final single game folder | 1366×768, plus resizes | **0 failures, 515 checks**, console clean |
 
+**After the last loading changes** (the title pictures fetched early, the backdrop after the title), a quick check in Chromium and WebKit passed (title, Play, the opening, the backdrop in place, each picture downloaded once, no errors or warnings). The full regression was started and stopped at the owner's request with 0 failures so far: journeys 217 (Chromium) and 219 (WebKit) of 515 checks, through the hook and into the lesson; scenarios 45 (Chromium) and 39 (WebKit) checks.
+
 Runs B to E were made while the production build lived in `dist/`. The project folder is now that build (the same optimized files, one copy), and runs F and G repeat the whole journey on it.
 
 The journey runs at four times reading speed with the voice files off (`?vo=0&vorate=4`), so caption timing is what moves the screens. Measured in runs D and E: Play to the blueprint 24.3 s (Chromium) and 24.1 s (WebKit); the crane demo to task 1 17.6 s and 17.5 s. Runs D and E took about 15 minutes each. Real narration speed is measured in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).

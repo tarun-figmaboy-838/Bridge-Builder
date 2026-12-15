@@ -2,7 +2,7 @@
 phone screens in Chromium and WebKit (Safari's engine); screenshots of each key moment and a fit check (the whole
 stage on screen, no scrolling).
 
-Run:  python3 tools/qa/devices.py [output-dir] [device-name-filter]     GAME_ROOT=dist tests the production build
+Run:  python3 tools/qa/devices.py [output-dir] [device-name-filter]     GAME_ROOT=FOLDER tests another folder
 Needs the Python Playwright package with its Chromium and WebKit browsers installed. Silent: Chromium runs with
 --mute-audio, and every page starts muted (the game's own stored mute, and Web Audio routed into a zero gain),
 because WebKit has no mute switch. The opening is in the play-through (playthrough.py).
@@ -17,7 +17,7 @@ from cdp import start_static_server  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-SERVE = os.path.join(ROOT, os.environ.get("GAME_ROOT", ""))  # GAME_ROOT=dist tests the production build
+SERVE = os.path.join(ROOT, os.environ.get("GAME_ROOT", ""))  # GAME_ROOT=FOLDER tests another folder
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "test-results", "devices")
 ONLY = sys.argv[2] if len(sys.argv) > 2 else ""
 PORT = int(os.environ.get("PORT", "8791"))

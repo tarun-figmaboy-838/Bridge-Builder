@@ -23,11 +23,11 @@ import { WIDGET_IMAGES } from '../learning/workshop-widgets.js';
  */
 export function assetPhases({ avif = false } = {}) {
   const site = [
-    'assets/images/bridge/yard-platform-v2.png',
-    'assets/images/ui/round-navy.png',
-    'assets/images/bridge/pier-v2.png',
-    'assets/images/bridge/deck-tile-v2.png',
-    'assets/images/bridge/pier-front.png',
+    'assets/images/bridge/yard-platform-v2.webp',
+    'assets/images/ui/round-navy.webp',
+    'assets/images/bridge/pier-v2.webp',
+    'assets/images/bridge/deck-tile-v2.webp',
+    'assets/images/bridge/pier-front.webp',
     CRANE_RIG.cabin.src,
     CRANE_RIG.cabin.frontSrc,
     CRANE_RIG.tower.mastSrc,
@@ -36,11 +36,11 @@ export function assetPhases({ avif = false } = {}) {
     CRANE_RIG.jibTip.src,
     ...BUILDER_FRAME_SOURCES,
     CRANE_RIG.trolley.src,
-    'assets/images/crane-kit/jib-underside-v2.png',
+    'assets/images/crane-kit/jib-underside-v2.webp',
     ...CRANE_RIG.claw.states.map((state) => state.src),
-    'assets/images/crane-kit/cable-tile-v2.png',
-    'assets/images/fx/ripple-1.png',
-    'assets/images/fx/ripple-2.png',
+    'assets/images/crane-kit/cable-tile-v2.webp',
+    'assets/images/fx/ripple-1.webp',
+    'assets/images/fx/ripple-2.webp',
     ...STEEL_IMAGES,
   ];
   return {

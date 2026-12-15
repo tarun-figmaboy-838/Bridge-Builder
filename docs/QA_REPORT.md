@@ -14,7 +14,7 @@ Each suite ran under Node 24 and under JavaScriptCore (`jsc`, Safari's engine), 
 | `tests/learning-model.test.js` | classification (isosceles = exactly two equal sides; side and angle classes independent), geometry agrees with the evidence shown | 27 / 27 | 27 / 27 |
 | `tests/level-data.test.js` | the six tasks, their frames and answers | 39 / 39 | 39 / 39 |
 | `tests/voice-queue.test.js` | the narration queue: bound, dedupe, one fetch at a time, cancel, LRU eviction, blob URL revoke, never the playing or pinned clip | 8 / 8 | 8 / 8 |
-| `tests/offline.test.js` (source and `dist`) | no outside URL in any runtime file; every text key exists; every referenced file exists; English only; every clip in both formats | 5 / 5, 5 / 5 | – |
+| `tests/offline.test.js` (the game folder) | no outside URL in any runtime file; every text key exists; every referenced file exists; English only; every clip in both formats | 5 / 5, 5 / 5 | – |
 
 ### The whole journey with real input (`tools/qa/journey.py`)
 
@@ -27,6 +27,10 @@ One visit, played the way a learner plays it: mouse presses, drags and key holds
 | C | WebKit (Playwright input) | `dist` | 1366×768, plus resizes | every journey step passed (505 checks) except the Retry step, the same bug as B. Console clean. |
 | D | Chromium (DevTools input) | `dist` with the Retry fix | 1366×768, plus resizes | **0 failures, 515 checks**, console clean: every step above plus the Retry step (*Try again* replays L05 and it is answered) |
 | E | WebKit (Playwright input) | `dist` with the Retry fix | 1366×768, plus resizes | **0 failures, 515 checks**, console clean |
+| F | Chromium (DevTools input) | the final single game folder | 1366×768, plus resizes | **0 failures, 515 checks**, console clean |
+| G | WebKit (Playwright input) | the final single game folder | 1366×768, plus resizes | **0 failures, 515 checks**, console clean |
+
+Runs B to E were made while the production build lived in `dist/`. The project folder is now that build (the same optimized files, one copy), and runs F and G repeat the whole journey on it.
 
 The journey runs at four times reading speed with the voice files off (`?vo=0&vorate=4`), so caption timing is what moves the screens. Measured in runs D and E: Play to the blueprint 24.3 s (Chromium) and 24.1 s (WebKit); the crane demo to task 1 17.6 s and 17.5 s. Runs D and E took about 15 minutes each. Real narration speed is measured in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).
 
@@ -62,7 +66,7 @@ What one journey run asserts, in order:
 | nowebgl | no WebGL: the page loads, the hook and L01 run on the still canal, no water loop | pass | pass (source) |
 | offline | every request stays on the page's own origin; from disk (`file://`) with the network off, the title, the hook and L01 run with no errors | pass | same-origin check passed (source); `file://` is checked on `dist` in Chromium only |
 
-No console errors in any Chromium `dist` scenario. The Chromium `dist` suite ran in 392 s with 0 failures.
+No console errors in any Chromium `dist` scenario. The Chromium `dist` suite ran in 392 s with 0 failures. Repeated on the final single game folder: **67 checks, 0 failures** in 390 s, the `file://` offline check included.
 
 ## Bugs found by these checks, and fixed
 
@@ -88,15 +92,15 @@ Earlier fixes from the integration (lesson order, the isosceles rule, the assist
 
 ## Screenshots
 
-[`docs/screenshots/`](screenshots/) holds stills from the runs above: the hook (title, opening, huddle, blueprint), lesson screens (L04, L07 with help, CFU01, L11, CFU05, RECAP), the handoff and crane demo, tasks 1 and 4, the ending, Skip intro, the Retry panel, and three viewport stills (852×393 gameplay, portrait, 1024×768 lesson).
+Every run saves a still at each checked step, with its layout checks, in `test-results/` (not committed: run the checks below to make them).
 
 ## Running the checks
 
 ```sh
 node tests/journey.test.js            # and the other tests/*.test.js
-node tests/offline.test.js dist
-SERVE=dist BROWSER=cdp python3 tools/qa/journey.py        # or BROWSER=chromium / webkit
-python3 tools/qa/scenarios.py --browser webkit --serve dist   # or name scenarios
+node tests/offline.test.js
+BROWSER=cdp python3 tools/qa/journey.py        # or BROWSER=chromium / webkit
+python3 tools/qa/scenarios.py --browser webkit   # or name scenarios
 ```
 
 Results go to `test-results/` (not committed).

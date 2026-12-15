@@ -15,10 +15,10 @@ const EXIT_X = 2180;
 const TRAVELLERS = Object.freeze({
   // The 3D cast (one Figma sheet): the car is a 4-frame strip, its hubcaps turning (`cycleMs` one loop);
   // the others are single pictures that ride, sway or step as they go (gameplay.css townie--ride/pedal/walk).
-  car: { src: 'assets/images/celebration/car-side.png', frames: 4, ratio: 471 / 292, cycleMs: 320, height: 107, speed: 360, bob: 'cycle' },
-  scooter: { src: 'assets/images/celebration/scooter-side.png', ratio: 328 / 333, height: 107, speed: 300, bob: 'ride' },
-  cyclist: { src: 'assets/images/celebration/cyclist-side.png', ratio: 361 / 336, height: 107, speed: 210, bob: 'pedal' },
-  walkers: { src: 'assets/images/celebration/hedgehogs-side.png', ratio: 317 / 343, height: 99, speed: 120, bob: 'walk' },
+  car: { src: 'assets/images/celebration/car-side.webp', frames: 4, ratio: 471 / 292, cycleMs: 320, height: 107, speed: 360, bob: 'cycle' },
+  scooter: { src: 'assets/images/celebration/scooter-side.webp', ratio: 328 / 333, height: 107, speed: 300, bob: 'ride' },
+  cyclist: { src: 'assets/images/celebration/cyclist-side.webp', ratio: 361 / 336, height: 107, speed: 210, bob: 'pedal' },
+  walkers: { src: 'assets/images/celebration/hedgehogs-side.webp', ratio: 317 / 343, height: 99, speed: 120, bob: 'walk' },
 });
 /** Who crosses, which way, in turn (the near lane goes right, the far lane comes back left). */
 const TRAFFIC = Object.freeze([

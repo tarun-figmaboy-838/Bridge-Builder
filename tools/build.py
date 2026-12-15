@@ -1,17 +1,25 @@
-"""Builds the page's script and text from the sources (run after editing anything in js/, css/ or locales/):
+"""Builds the game from its sources (run after editing anything in js/, css/ or locales/):
 
     python3 tools/build.py
 
-  js/game.bundle.js      the ES modules of js/ (entry js/app.js) as one classic script, readable (the page at the
-                         project root loads it, so the game also opens from disk, where browsers refuse ES modules)
-  locales/locales.js     locales/locales.json as a classic script (opened from disk, fetch() is refused)
+  js/build/game.<hash>.js   the ES modules of js/ (entry js/app.js) as one classic script, minified (the page opens
+                            from disk too, where browsers refuse ES modules); the hash changes with the content
+  css/build/app.<hash>.css  the stylesheets of css/ joined in cascade order (STYLES), minified
+  locales/locales.js        locales/locales.json as a classic script (opened from disk, fetch() is refused)
+  assets/images/background/water-texture.{avif,webp}.js
+                            the water pictures as data URLs (a picture opened from disk would taint WebGL)
+  index.html                its stylesheet and game links point at the new files
 
-tools/build_dist.py builds the production copy (dist/) from the same sources: minified script and styles, optimized
-pictures, the voice clips, content-hashed file names. Each module keeps its own function scope; the bundler
-understands the project's import/export forms (named imports, `export const|let|function|async function|class`).
-Minifying removes comments, indentation and blank lines but keeps line breaks, so semicolon insertion can never
-change the code's meaning.
+The project folder is the game: Vercel serves it as it is (vercel.json), with no build on deploy, so the output is
+committed. Every check fails the build: a PNG or missing file referenced, a key or clip missing, an outside URL.
+New or changed art goes through tools/optimize_image.py first (the lowest quality that still looks identical).
+Each module keeps its own function scope; the bundler understands the project's import/export forms (named imports,
+`export const|let|function|async function|class`). Minifying removes comments, indentation and blank lines but keeps
+line breaks, so semicolon insertion can never change the code's meaning.
 """
+import base64
+import glob
+import hashlib
 import json
 import os
 import posixpath
@@ -20,10 +28,12 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 ENTRY = "js/app.js"
-BUNDLE = "js/game.bundle.js"
+JS_OUT = "js/build"
+CSS_OUT = "css/build"
+PAGE = "index.html"
 LOCALES_JSON = "locales/locales.json"
 LOCALES_JS = "locales/locales.js"
-# The stylesheets of css/ in cascade order (index.html links them in this order; dist/ joins them into one file).
+# The stylesheets of css/ in cascade order (joined into one file in this order).
 STYLES = ["tokens", "base", "layout", "components", "gameplay", "animations", "learning", "responsive"]
 
 IMPORT_RE = re.compile(r"^\s*import\s*\{([^}]*)\}\s*from\s*['\"]([^'\"]+)['\"];?\s*$", re.M | re.S)
@@ -273,12 +283,100 @@ def build_locales():
     return sum(len(v) for k, v in data.items() if isinstance(v, dict))
 
 
+PNG_RE = re.compile(r"assets/images/[A-Za-z0-9_/.-]+?\.png")
+ASSET_RE = re.compile(r"assets/[A-Za-z0-9_\-./]+\.(?:webp|avif|js|png|ogg|m4a)")
+URL_RE = re.compile(r"https?://[^\s\"'`)<>]+")
+URL_ALLOWED = (re.compile(r"^http://www\.w3\.org/"), re.compile(r"^https://gsap\.com(/standard-license\.?)?$"))
+WATER = "assets/images/background/water-texture"
+
+
+def hashed(folder, stem, ext, text):
+    """folder/stem.<hash>.ext, the older builds of it removed. -> the path written."""
+    digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:10]
+    for old in glob.glob(os.path.join(ROOT, folder, f"{stem}.*{ext}")):
+        os.remove(old)
+    path = f"{folder}/{stem}.{digest}{ext}"
+    write(path, text)
+    return path
+
+
+def water_scripts():
+    """The water pictures as data-URL scripts, for pages opened from disk (WebGL refuses file:// pictures)."""
+    for kind in ("avif", "webp"):
+        with open(os.path.join(ROOT, f"{WATER}.{kind}"), "rb") as handle:
+            data = base64.b64encode(handle.read()).decode("ascii")
+        write(f"{WATER}.{kind}.js", "/* The canal's water band for the moving-water shader, for pages opened from disk (built by tools/build.py). */\n"
+              f"(window.WATER_TEXTURE_DATA = window.WATER_TEXTURE_DATA || {{}}).{kind} = 'data:image/{kind};base64,{data}';\n")
+
+
+def link_page(game, styles):
+    """index.html: one stylesheet link (css/build/) and the game's links (js/build/), whatever they pointed at before."""
+    html = read(PAGE)
+    html = re.sub(r'\n\s*<link rel="stylesheet" href="css/[^"]+">', "", html)
+    icon = '<link rel="icon" href="data:,">'
+    if icon not in html:
+        raise SystemExit(f"{PAGE}: expected {icon!r}")
+    html = html.replace(icon, f'{icon}\n  <link rel="stylesheet" href="{styles}">')
+    html, n1 = re.subn(r'data-bundle="[^"]+"', f'data-bundle="{game}"', html)
+    html, n2 = re.subn(r'<link rel="preload" href="[^"]+" as="script">', f'<link rel="preload" href="{game}" as="script">', html)
+    if n1 != 1 or n2 != 1:
+        raise SystemExit(f"{PAGE}: expected one data-bundle and one script preload")
+    write(PAGE, html)
+    return html
+
+
+def check(texts):
+    """No PNG, every assets/ path exists, no outside URL."""
+    joined = "\n".join(texts.values()).replace("../../assets/", "assets/").replace("../assets/", "assets/")
+    left = sorted(set(PNG_RE.findall(joined)))
+    if left:
+        raise SystemExit(f"PNG references left: {left}")
+    absent = sorted(p for p in set(ASSET_RE.findall(joined)) if not os.path.isfile(os.path.join(ROOT, p)))
+    if absent:
+        raise SystemExit(f"referenced files missing: {absent}")
+    outside = sorted({f"{name}: {u}" for name, text in texts.items() for u in URL_RE.findall(text) if not any(r.match(u) for r in URL_ALLOWED)})
+    if outside:
+        raise SystemExit(f"outside URLs: {outside}")
+
+
+def served_files():
+    """What a visit can fetch: the page, its scripts and styles, the text and the media (not the sources or tools)."""
+    out = [PAGE, "js/i18n.js", "js/boot.js", "js/libs/gsap.min.js"]
+    for folder in (JS_OUT, CSS_OUT, "locales", "assets"):
+        for d, _, names in os.walk(os.path.join(ROOT, folder)):
+            out += [os.path.relpath(os.path.join(d, n), ROOT) for n in names if not n.startswith(".")]
+    return out
+
+
 def build():
     keys = build_locales()
     source, count = bundle_source()
-    write(BUNDLE, "/* GENERATED by tools/build.py from js/ (entry js/app.js). Do not edit by hand. */\n" + source)
+    game = hashed(JS_OUT, "game", ".js", "/* Bridge Builder: Triangles. Built by tools/build.py from js/ (entry js/app.js). */\n" + minify_js(source))
+    css = "\n".join(read(f"css/{name}.css") for name in STYLES).replace("../assets/", "../../assets/")   # one folder deeper
+    styles = hashed(CSS_OUT, "app", ".css", "/* Built by tools/build.py from css/. */\n" + minify_css(css))
+    water_scripts()
+    html = link_page(game, styles)
+    texts = {PAGE: html, game: read(game), styles: read(styles), "js/i18n.js": read("js/i18n.js"), "js/boot.js": read("js/boot.js"),
+             "js/libs/gsap.min.js": read("js/libs/gsap.min.js"), LOCALES_JSON: read(LOCALES_JSON)}
+    check(texts)
+
+    files = served_files()
+    total = sum(os.path.getsize(os.path.join(ROOT, f)) for f in files)
+    report_path = os.path.join(ROOT, "docs", "build-report.json")
+    report = json.load(open(report_path, encoding="utf-8")) if os.path.isfile(report_path) else {}
+    report.update({
+        "scripts": {game: os.path.getsize(os.path.join(ROOT, game)), "js/libs/gsap.min.js": os.path.getsize(os.path.join(ROOT, "js/libs/gsap.min.js")),
+                    "js/i18n.js": os.path.getsize(os.path.join(ROOT, "js/i18n.js")), "js/boot.js": os.path.getsize(os.path.join(ROOT, "js/boot.js"))},
+        "styles": {styles: os.path.getsize(os.path.join(ROOT, styles))},
+        "unminified_bundle": len(source.encode("utf-8")),
+        "total": {"files": len(files), "bytes": total},
+    })
+    report.pop("unminified", None)
+    with open(report_path, "w", encoding="utf-8") as handle:
+        json.dump(report, handle, indent=1)
     print(f"{LOCALES_JS}: {keys} strings")
-    print(f"{BUNDLE}: {count} modules, {len(source) / 1024:.0f} KB")
+    print(f"{game}: {count} modules, {os.path.getsize(os.path.join(ROOT, game)) / 1024:.0f} KB (from {len(source) / 1024:.0f} KB); {styles}")
+    print(f"the game: {len(files)} files, {total / 1e6:.2f} MB")
 
 
 if __name__ == "__main__":

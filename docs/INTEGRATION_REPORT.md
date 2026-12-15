@@ -50,7 +50,7 @@ The game is the shell. It owns the one page, the boot, the screen manager, the s
 | Sound and music | `js/core/audio-manager.js` (merged) | One owner. The game's effects plus the lesson's 15 effects (chime, fanfare, measure, paperUnfold, pencil, protractorSlide, protractorSweep, snapEqual, snapRight, softNo, stamp, tapeIn, tapeLock, tapeOut, vertexPick), and the lesson's music with modes and ambience. Muted means nothing is scheduled or played. |
 | Text | `locales/locales.json`, `js/i18n.js`, `js/core/i18n-bridge.js` | Every visible and spoken line by key: 282 keys, English. `locales/locales.js` is the same text for pages opened from disk. |
 | Pictures by phase | `js/data/asset-phases.js` (new) | Loaded in order: title, site, crew, workshop, ending. Each screen waits only for its own phase. |
-| Build | `tools/build.py`, `tools/build_dist.py` | One reproducible build. `dist/` is what Vercel serves (`vercel.json`). |
+| Build | `tools/build.py`, `tools/optimize_image.py` | One reproducible build, written into the project folder, which is what Vercel serves (`vercel.json`, no build on deploy). New art goes through `optimize_image.py`. |
 
 ## Completion: what grants what
 
@@ -97,7 +97,8 @@ The game is the shell. It owns the one page, the boot, the screen manager, the s
 - **Phased loading.** The title phase loads first; later phases load in the background.
 - **Narration queue.** Bounded (3 ahead, 10 cached, one download at a time), deduplicated, cancelled on mute or skip; evicted clips have their blob URLs revoked.
 - **One codec per resource.** Ogg Opus where it plays, else AAC. Byte-identical clips were merged.
-- **Pictures.** Oversized art was re-encoded and measured (`docs/ASSET_MAP.md`). The water texture loads as a plain picture over http.
+- **Pictures.** Every picture is stored at the lowest quality that still measures visually identical to its original (luma PSNR ≥ 42 dB, SSIM ≥ 0.965); oversized art was resized to twice its drawn size (`docs/ASSET_MAP.md`). The water texture loads as a plain picture over http.
+- **One copy of everything.** The project folder is the game: no second build copy, the voice stored once, and the full-quality art masters left in the source repositories. The repository download fell from 43.8 MB to about 12 MB.
 - **Scene-aware loops.** Each loop owns and cancels its animation frame.
 - **Constrained devices.** Water is drawn at 30 fps and at most 0.75 resolution on constrained devices.
 - **Bounded particles.**

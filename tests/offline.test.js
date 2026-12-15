@@ -1,6 +1,6 @@
 /**
  * The page needs nothing from outside its folder, and every word and picture it names is there (Node only:
- * `node tests/offline.test.js`; pass `dist` to audit the production build: `node tests/offline.test.js dist`).
+ * `node tests/offline.test.js`; pass a folder to audit another copy: `node tests/offline.test.js FOLDER`).
  *   no runtime file loads anything by http(s) (XML namespaces and the GSAP licence comment are not loads);
  *   every T('key') and data-i18n key is in locales/locales.json (English);
  *   every assets/ path written in the scripts, styles and page exists;
@@ -74,7 +74,7 @@ test('every assets/ path the page, styles and scripts name exists', () => {
 });
 
 test('every voice clip of the manifest is there as Ogg Opus and AAC', async () => {
-  const body = text(join(PROJECT, 'js/data/vo-lines.js'));     // the manifest of the source (dist bundles it)
+  const body = text(join(PROJECT, 'js/data/vo-lines.js'));     // the manifest (the game bundles it)
   const keys = [...body.matchAll(/^\s{2}([A-Za-z0-9]+): Object\.freeze/gm)].map((m) => m[1]);
   assert.ok(keys.length > 100, `clips in the manifest: ${keys.length}`);
   const missing = [];

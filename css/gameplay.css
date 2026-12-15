@@ -346,7 +346,7 @@
 .crane-arm__face--back { transform: translateZ(-30px); filter: brightness(0.68) saturate(0.9); }
 .crane-arm__face--under {
   top: 67.5px; height: 60px; transform: rotateX(90deg);
-  background: url("../assets/images/crane-kit/jib-underside-v2.png") 0 0 / 113px 60px repeat-x;
+  background: url("../assets/images/crane-kit/jib-underside-v2.webp") 0 0 / 113px 60px repeat-x;
   filter: brightness(0.82);
 }
 .crane-arm .trolley { transform: translateZ(31px); }
@@ -388,7 +388,7 @@
 .cable {
   position: absolute;
   left: -7px; top: -1600px; width: 14px; height: 1606px;
-  background: url("../assets/images/crane-kit/cable-tile-v2.png") 0 0 / 14px 22px repeat-y;
+  background: url("../assets/images/crane-kit/cable-tile-v2.webp") 0 0 / 14px 22px repeat-y;
 }
 .claw { position: absolute; left: -70px; top: 0; width: 140px; height: var(--claw-height); transform-origin: 50% 0; filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.3)); }
 .claw-frame { position: absolute; left: 50%; top: 0; transform: translateX(-50%); opacity: 0; transition: opacity 50ms linear; }
@@ -403,7 +403,7 @@
 .builder { position: absolute; overflow: visible; pointer-events: none; isolation: isolate; }   /* never clip the sprite; its layers stay under the cab's glass */
 .builder__body { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 92%; transition: transform 240ms var(--ease-out); animation: operator-breathe 3.4s ease-in-out infinite; }
 .builder.is-nodding .builder__body { animation: operator-nod 620ms var(--ease-out) 1; }
-.builder__frame { position: absolute; inset: 0; background-image: url("../assets/images/characters/operator/beaver-idle-seated.png"); background-size: 200% 200%; background-repeat: no-repeat; opacity: 0; transform-origin: 0 0; }
+.builder__frame { position: absolute; inset: 0; background-image: url("../assets/images/characters/operator/beaver-idle-seated.webp"); background-size: 200% 200%; background-repeat: no-repeat; opacity: 0; transform-origin: 0 0; }
 .builder__frame.is-on { opacity: 1; }
 /* Each pose has its own gentle motion on top of the frames. */
 .builder[data-pose="cheer"] .builder__body, .builder[data-pose="complete"] .builder__body { animation: operator-cheer 680ms var(--ease-out) infinite; }

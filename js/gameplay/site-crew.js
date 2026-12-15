@@ -33,7 +33,7 @@ const SHADOW_X = 0.5;                              // the contact shadow's centr
 
 const WORKERS = Object.freeze({
   welder: {
-    sheets: { walk: 'assets/images/crew/welder-walk.png', work: 'assets/images/crew/welder-work.png' },
+    sheets: { walk: 'assets/images/crew/welder-walk.webp', work: 'assets/images/crew/welder-work.webp' },
     faces: { walk: 'right', work: 'right' },       // which way each sheet is drawn
     poses: {
       stand: { sheet: 'walk', frames: [1], ms: 1000 },
@@ -44,7 +44,7 @@ const WORKERS = Object.freeze({
     },
   },
   wrench: {
-    sheets: { walk: 'assets/images/crew/wrench-walk.png', work: 'assets/images/crew/wrench-work.png' },
+    sheets: { walk: 'assets/images/crew/wrench-walk.webp', work: 'assets/images/crew/wrench-work.webp' },
     faces: { walk: 'right', work: 'left' },
     poses: {
       stand: { sheet: 'walk', frames: [2], ms: 1000 },

@@ -108,8 +108,8 @@ export function createConstructionFx({ fxLayer }) {
       spawn('fx-dust', x + random(-14, 14), y + random(-6, 6), { lifetime: 800 });
     },
     splash(x, y) {
-      spawn('fx-ripple', x, y, { tag: 'img', src: 'assets/images/fx/ripple-1.png', lifetime: 1000 });
-      setTimeout(() => spawn('fx-ripple', x + random(-20, 20), y + 6, { tag: 'img', src: 'assets/images/fx/ripple-2.png', lifetime: 1000 }), 140);
+      spawn('fx-ripple', x, y, { tag: 'img', src: 'assets/images/fx/ripple-1.webp', lifetime: 1000 });
+      setTimeout(() => spawn('fx-ripple', x + random(-20, 20), y + 6, { tag: 'img', src: 'assets/images/fx/ripple-2.webp', lifetime: 1000 }), 140);
       if (prefersReducedMotion()) return;
       for (let i = 0; i < 7; i += 1) {
         spawn('fx-drop', x + random(-30, 30), y - 6, { lifetime: 800, vars: { '--dx': `${random(-34, 34)}px` } });

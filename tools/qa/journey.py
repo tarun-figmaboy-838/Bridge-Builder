@@ -13,7 +13,7 @@
   screen again) -> no console error but the one fault injected on purpose.
 
 Environment:
-  SERVE=dist          serve the production build (default: the source folder)
+  SERVE=FOLDER        serve another folder (default: the project folder, which is the game)
   BROWSER=cdp         Chromium through DevTools (default; the frame watch FLASH=<dir> needs it)
          =chromium | webkit   through Playwright (WebKit is Safari's engine; see docs/QA_REPORT.md for what that is)
   VIEWPORT=1366x768   the window

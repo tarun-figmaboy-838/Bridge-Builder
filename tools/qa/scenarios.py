@@ -1,6 +1,6 @@
 """Focused checks around the journey, each in a fresh browser page (Playwright: Chromium or WebKit).
 
-    python3 tools/qa/scenarios.py [--browser chromium|webkit] [--serve dist] [name ...]
+    python3 tools/qa/scenarios.py [--browser chromium|webkit] [--serve FOLDER] [name ...]
 
   viewports     1366x768, 1024x768, 852x393 (touch, 3x), portrait 393x852: the 16:9 stage inside the window, no
                 scrollbars, every visible key at least 44 CSS px, the turn-the-device card in portrait (and the
@@ -375,9 +375,6 @@ def scenario_offline():
         play(page)
         page.wait_for(f"{LESSON_ID} === 'L01'", timeout=120, label="L01")
         check(not outside, f"network: every request stays on the page's own origin ({outside[:5]})")
-    if SERVE != "dist":
-        results["file"] = "file:// is checked on the production build (--serve dist)"
-        return
     url = "file://" + os.path.join(ROOT, "index.html")
     with Visit("?vo=1&vorate=4&qa=1", base=url) as page:
         page.page.context.set_offline(True)

@@ -1,6 +1,6 @@
 """Performance measurements (headless Chromium through Playwright; DevTools network and CPU throttling).
 
-    python3 tools/qa/perf.py load   [--target dist|NAME=DIR ...]   time to a usable title, bytes per phase
+    python3 tools/qa/perf.py load   [NAME=DIR ...]                 time to a usable title, bytes per phase
     python3 tools/qa/perf.py hook                                   the opening at real narration speed: duration,
                                                                     bytes, frames (p50 / p95), long tasks
     python3 tools/qa/perf.py frames                                 frames and long tasks: the crane demo and task 1
@@ -14,7 +14,9 @@ warm (the same profile, loaded again); the medians are reported. The server send
 Results: test-results/perf/<mode>.json. Headless Chromium draws in software on this machine's CPU: frame times are
 this machine's, not a phone's (docs/PERFORMANCE_REPORT.md says what that means).
 """
+import email.utils
 import functools
+import gzip
 import http.server
 import json
 import os
@@ -47,15 +49,46 @@ FRAMES_JS = """(() => { window.__frames = []; window.__long = []; let last = per
   window.__stopFrames = () => { on = false; }; })()"""
 
 
-# ---------- A static server with vercel.json's cache headers ----------
+# ---------- A static server like Vercel: vercel.json's cache headers, text compressed ----------
+
+TEXT = (".js", ".css", ".html", ".json")
+
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def do_GET(self):
+        """Scripts, styles, the page and the text go out gzip-compressed (Vercel compresses them; it uses Brotli, a
+        little smaller), with Last-Modified and 304 answers like the plain files."""
+        path = self.translate_path(self.path)
+        if os.path.isdir(path):
+            path = os.path.join(path, "index.html")
+        if not (path.endswith(TEXT) and os.path.isfile(path) and "gzip" in self.headers.get("Accept-Encoding", "")):
+            return super().do_GET()
+        mtime = int(os.path.getmtime(path))
+        since = self.headers.get("If-Modified-Since")
+        if since:
+            try:
+                if email.utils.parsedate_to_datetime(since).timestamp() >= mtime:
+                    self.send_response(304)
+                    self.end_headers()
+                    return
+            except (TypeError, ValueError):
+                pass
+        with open(path, "rb") as handle:
+            data = gzip.compress(handle.read(), 6)
+        self.send_response(200)
+        self.send_header("Content-Type", self.guess_type(path))
+        self.send_header("Content-Encoding", "gzip")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Last-Modified", self.date_time_string(mtime))
+        self.end_headers()
+        self.wfile.write(data)
+
     def end_headers(self):
         path = self.path.split("?")[0]
-        if path.startswith(("/js/", "/css/", "/dist/")):
+        if path.startswith(("/js/build/", "/css/build/")):
             self.send_header("Cache-Control", "public, max-age=31536000, immutable")
         elif path.startswith("/assets/"):
             self.send_header("Cache-Control", "public, max-age=604800, stale-while-revalidate=86400")
@@ -190,7 +223,7 @@ def mode_load(targets):
 def mode_hook(_targets):
     """The opening at real narration speed (vo=1, the real clips), Play to L01: duration, bytes, frames."""
     results = {}
-    root = os.path.join(PROJECT, "dist")
+    root = PROJECT
     server = serve(root, 8880)
     with sync_playwright() as p:
         for profile_name in ("unthrottled", "constrained"):
@@ -218,7 +251,7 @@ def mode_hook(_targets):
 def mode_frames(_targets):
     """Frames during the crane demo (camera, crane, water) and the first task's idle scene."""
     results = {}
-    server = serve(os.path.join(PROJECT, "dist"), 8881)
+    server = serve(PROJECT, 8881)
     with sync_playwright() as p:
         for profile_name in ("unthrottled", "constrained", "low-end"):
             runs = []
@@ -254,7 +287,7 @@ def mode_cycles(_targets):
     """5 x (the six tasks, the ending, Build it again), with narration on: do heap, nodes, listeners or blob URLs grow?"""
     import playthrough as P
     from pw_page import PlaywrightPage
-    server = serve(os.path.join(PROJECT, "dist"), 8882)
+    server = serve(PROJECT, 8882)
     rows = []
     with sync_playwright() as p:
         s = Session(p, None)
@@ -289,7 +322,7 @@ def mode_cycles(_targets):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "load"
-    targets = {"integrated": os.path.join(PROJECT, "dist")}
+    targets = {"integrated": PROJECT}
     for arg in sys.argv[2:]:
         if "=" in arg:
             name, root = arg.split("=", 1)

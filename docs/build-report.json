@@ -755,17 +755,17 @@
   "bytes": 6902478
  },
  "scripts": {
-  "js/game.bundle.c94dcc6447.js": 516154,
-  "js/libs/gsap.min.3d1bea374a.js": 73357,
-  "js/i18n.b5d644dece.js": 3426,
-  "js/boot.e6b77af518.js": 429
+  "js/build/game.129a794c5f.js": 516149,
+  "js/libs/gsap.min.js": 73357,
+  "js/i18n.js": 5798,
+  "js/boot.js": 701
  },
  "styles": {
-  "css/app.df882c36b6.css": 114658
+  "css/build/app.d12723c5d5.css": 114686
  },
- "unminified_bundle": 755303,
+ "unminified_bundle": 755271,
  "total": {
   "files": 295,
-  "bytes": 11444080
+  "bytes": 11448014
  }
 }

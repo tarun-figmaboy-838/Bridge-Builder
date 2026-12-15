@@ -1,0 +1,6 @@
+# Not part of the game: kept out of the deployment (the page never loads them).
+/tools
+/tests
+/docs
+/test-results
+/README.md

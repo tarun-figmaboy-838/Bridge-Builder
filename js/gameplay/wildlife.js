@@ -20,11 +20,11 @@ const depth = (y) => (y - HORIZON) / (ROAD - HORIZON);
 /** Frame sizes of the strips (art px) and the animals' sizes on the bridge's road (stage px). Full literal paths:
  *  tools/build_dist.py finds every PNG named in the code and ships it as WebP. */
 const ART = Object.freeze({
-  dogAway: { src: 'assets/images/wildlife/dog-away.png', w: 118, h: 141, frames: 4 },
-  dogToward: { src: 'assets/images/wildlife/dog-toward.png', w: 110, h: 157, frames: 4 },
+  dogAway: { src: 'assets/images/wildlife/dog-away.webp', w: 118, h: 141, frames: 4 },
+  dogToward: { src: 'assets/images/wildlife/dog-toward.webp', w: 110, h: 157, frames: 4 },
   /** tools/make_bird_sprites.py: every frame has its anchor (between the feet, or where they would be in flight)
    *  on the same point of the cell, (ax, ay). */
-  pigeon: { src: 'assets/images/wildlife/pigeon.png', w: 108, h: 117, frames: 6, ax: 63.6, ay: 112.4 },
+  pigeon: { src: 'assets/images/wildlife/pigeon.webp', w: 108, h: 117, frames: 6, ax: 63.6, ay: 112.4 },
 });
 const SIZE = Object.freeze({ dog: 66 / 141, pigeon: 0.56 });
 const POSE = Object.freeze({ perched: 0, pecking: 1, landing: 2, up: 3, glide: 4, down: 5 });

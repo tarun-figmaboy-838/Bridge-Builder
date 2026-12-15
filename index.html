@@ -1,22 +1,16 @@
 <!doctype html>
-<html lang="en" data-bundle="js/game.bundle.js">
+<html lang="en" data-bundle="js/build/game.129a794c5f.js" data-vo-ogg>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title data-i18n="pageTitle">Bridge Builder: Triangles</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/gameplay.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/learning.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <!-- The game is one classic script built from js/ by tools/build.py (so it also opens from disk); the text comes
-       first (js/boot.js loads locales/, then the bundle). Everything is local: no network service is ever used. -->
-  <link rel="preload" href="js/game.bundle.js" as="script">
+  <link rel="stylesheet" href="css/build/app.d12723c5d5.css">
+  <!-- tools/build.py writes the styles (css/build/) and the game (js/build/: one classic script built from the modules
+       of js/, so the page also opens from disk) and keeps these links current. The text comes first (js/boot.js loads
+       locales/, then the game). Everything is local: no network service is ever used. -->
+  <link rel="preload" href="js/build/game.129a794c5f.js" as="script">
   <script src="js/libs/gsap.min.js" defer></script>
   <script src="js/i18n.js" defer></script>
   <script src="js/boot.js" defer></script>
@@ -28,7 +22,7 @@
       <!-- World: everything the camera moves. -->
       <div id="world" class="world">
         <div id="shake" class="shake-layer">
-          <div class="backdrop"><img src="assets/images/background/canal-v3.png" alt="" draggable="false" fetchpriority="low"></div>
+          <div class="backdrop"><picture><source srcset="assets/images/background/canal-v3.avif" type="image/avif"><img src="assets/images/background/canal-v3.webp" alt="" draggable="false" fetchpriority="low"></picture></div>
           <div id="water" class="water-layer" aria-hidden="true"></div>
           <div id="bridge" class="bridge"></div>
           <div id="placed" class="placed-layer"></div>

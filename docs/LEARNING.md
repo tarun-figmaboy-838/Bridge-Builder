@@ -28,7 +28,8 @@ Title → Play → the opening on the live site (js/screens/intro-screen.js): th
   pencilled onto the plan, and on the rule the card comes forward while the same triangles light in its colour.
 → Handoff: that plan grows to fill the sheet and every kind lights in turn with its plate in the row under it;
   "Build the bridge" grants the lesson (only now, and only if every screen was played to its end), the blueprint
-  fades, the camera pulls back to the site, the crane and the yard return, and the crane demo starts
+  and the table slide up off the screen, the camera pulls back over the site, the crane drops back in, the yard
+  returns and the crane demo starts
   (js/screens/how-to-play-screen.js), then task 1.
 ```
 

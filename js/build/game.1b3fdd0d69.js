@@ -11767,8 +11767,8 @@ return { element: panel, destroy() { clearInterval(timer); off(); panel.remove()
 return { createDebugPanel };
 });
 __define('js/screens/learning-screen.js', function () {
-const { wait, isAbortError, createSequenceScope } = __require('js/core/motion.js');
-const { timeline, finished: timelineFinished } = __require('js/core/gsap-bridge.js');
+const { wait, isAbortError, createSequenceScope, prefersReducedMotion } = __require('js/core/motion.js');
+const { timeline, finished: timelineFinished, setNow } = __require('js/core/gsap-bridge.js');
 const { createWorkshopBoard, BOARD } = __require('js/learning/workshop-board.js');
 const { holdWidgetImages } = __require('js/learning/workshop-widgets.js');
 const { createTriangleCanvas } = __require('js/learning/triangle-canvas.js');
@@ -11806,17 +11806,31 @@ scene?.setSiteVisible(false);
 }
 async function leaveWorkshop(signal) {
 scene?.setSiteVisible(true);
-els.crane.classList.remove('is-away');
+const sheet = board?.root ?? null;
+if (backdrop) {
+backdrop.classList.remove('is-settling');
+backdrop.classList.add('is-leaving');
+}
+const craneIn = () => {
 builder.show();
-triangles.hidePlatform();
-const yard = triangles.enterPlatform().then(() => triangles.showIntroPile());
-const leaving = [board?.root, backdrop].filter(Boolean);
+els.crane.classList.remove('is-away');
+};
 handBack?.kill();
 handBack = timeline();
-if (handBack) handBack.to(leaving, { opacity: 0, duration: 0.8, ease: 'power2.in' });
-await camera.focus({ x: 960, y: 560, scale: 1.12, duration: 0 }).catch(() => {});
-camera.reset(1400, signal).catch(() => {});
 audio.play('whoosh');
+camera.focus({ x: 960, y: 620, scale: 1.08, duration: 900, signal }).catch(() => {});
+if (handBack) {
+if (sheet) handBack.to(sheet, { y: -1250, scale: 0.94, duration: 0.65, ease: 'power2.in' }, 0);
+if (backdrop) handBack.to(backdrop, { yPercent: -102, duration: 0.8, ease: 'power2.inOut' }, 0.3);
+handBack.call(craneIn, null, 0.95);
+handBack.fromTo(els.crane, { y: -180 }, { y: 0, duration: 0.75, ease: 'power3.out' }, 0.95);
+handBack.set(els.crane, { clearProps: 'transform' });
+} else {
+craneIn();
+}
+await wait(handBack && !prefersReducedMotion() ? 1000 : 0, signal);
+camera.reset(1300, signal).catch(() => {});
+const yard = triangles.enterPlatform().then(() => triangles.showIntroPile());
 await timelineFinished(handBack);
 handBack = null;
 board?.destroy();
@@ -11902,6 +11916,7 @@ async exit() {
 scope.cancel();
 handBack?.kill();
 handBack = null;
+setNow(els.crane, { clearProps: 'transform' });
 skipIntro?.hide();
 flow?.stop();
 flow = null;

@@ -1,5 +1,5 @@
-import { wait, isAbortError, createSequenceScope } from '../core/motion.js';
-import { timeline, finished as timelineFinished } from '../core/gsap-bridge.js';
+import { wait, isAbortError, createSequenceScope, prefersReducedMotion } from '../core/motion.js';
+import { timeline, finished as timelineFinished, setNow } from '../core/gsap-bridge.js';
 import { createWorkshopBoard, BOARD } from '../learning/workshop-board.js';
 import { holdWidgetImages } from '../learning/workshop-widgets.js';
 import { createTriangleCanvas } from '../learning/triangle-canvas.js';
@@ -13,8 +13,9 @@ import { playCrewHuddle } from '../learning/crew-huddle.js';
  *   the hook, part 2: the crew huddle over the plan at the worktable ("Are all the triangles the same?"), the camera
  *   pushes in on the plan and the site gives way to the worktable; the blueprint unrolls and L01 begins;
  *   the lesson: all 33 screens in order (js/learning/), each played to its end;
- *   the hand-back: "Build the bridge" fades the sheet and the table, the same site comes back under them (crane,
- *   yard, operator) and the crane's how-to-play follows once, then task 1.
+ *   the hand-back: "Build the bridge" slides the sheet and the table up off the screen, the same site comes up from
+ *   under them and the camera pulls back over it (crane, yard, operator); the crane's how-to-play follows once, then
+ *   task 1.
  *
  * Progress: a screen counts as done only when the flow played it to its end (onScreenDone). The lesson is granted
  * (progress.completeLesson) only when every screen is done in a normal visit and the summary's call to action was
@@ -57,21 +58,42 @@ export function createLearningScreen({
     scene?.setSiteVisible(false);            // the table covers the site: its water and wildlife rest
   }
 
-  /** The lesson is done: the sheet and the table fade off the site, which is back under them (crane, yard, cab). */
+  /**
+   * The lesson is done: a scroll up to the site. The sheet slides up off the table, the table follows it up and the
+   * site comes up from under it while the camera dips in; then the camera pulls back over the whole site as the
+   * crane drops back into view, and the pontoon rises with the frames. The crane and the pontoon sit above the
+   * worktable layer, so they come back only once the table has gone (never over the sheet). One GSAP timeline,
+   * transforms and opacity only; reduced motion: it ends on its first frame.
+   */
   async function leaveWorkshop(signal) {
-    scene?.setSiteVisible(true);
-    els.crane.classList.remove('is-away');
-    builder.show();
-    // The pontoon rises out of the canal again as the sheet fades, and the frames fall back onto it one by one.
-    triangles.hidePlatform();
-    const yard = triangles.enterPlatform().then(() => triangles.showIntroPile());
-    const leaving = [board?.root, backdrop].filter(Boolean);
+    scene?.setSiteVisible(true);                          // under the table: nothing changes on screen yet
+    const sheet = board?.root ?? null;
+    if (backdrop) {
+      backdrop.classList.remove('is-settling');           // its held CSS animation would override the slide
+      backdrop.classList.add('is-leaving');               // no CSS transition fighting the tween
+    }
+    const craneIn = () => {
+      builder.show();
+      els.crane.classList.remove('is-away');              // its CSS fade (700 ms)
+    };
     handBack?.kill();
     handBack = timeline();
-    if (handBack) handBack.to(leaving, { opacity: 0, duration: 0.8, ease: 'power2.in' });
-    await camera.focus({ x: 960, y: 560, scale: 1.12, duration: 0 }).catch(() => {});
-    camera.reset(1400, signal).catch(() => {});
     audio.play('whoosh');
+    camera.focus({ x: 960, y: 620, scale: 1.08, duration: 900, signal }).catch(() => {});
+    if (handBack) {
+      if (sheet) handBack.to(sheet, { y: -1250, scale: 0.94, duration: 0.65, ease: 'power2.in' }, 0);
+      if (backdrop) handBack.to(backdrop, { yPercent: -102, duration: 0.8, ease: 'power2.inOut' }, 0.3);
+      handBack.call(craneIn, null, 0.95);
+      handBack.fromTo(els.crane, { y: -180 }, { y: 0, duration: 0.75, ease: 'power3.out' }, 0.95);
+      handBack.set(els.crane, { clearProps: 'transform' });
+    } else {
+      craneIn();
+    }
+    await wait(handBack && !prefersReducedMotion() ? 1000 : 0, signal);
+    // The table has gone: the camera pulls back over the site, the pontoon rises out of the canal and the frames
+    // fall back onto it one by one.
+    camera.reset(1300, signal).catch(() => {});
+    const yard = triangles.enterPlatform().then(() => triangles.showIntroPile());
     await timelineFinished(handBack);
     handBack = null;
     board?.destroy();
@@ -171,6 +193,7 @@ export function createLearningScreen({
       scope.cancel();
       handBack?.kill();
       handBack = null;
+      setNow(els.crane, { clearProps: 'transform' });   // a hand-back cut short leaves no offset on the crane
       skipIntro?.hide();
       flow?.stop();
       flow = null;

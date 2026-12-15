@@ -8,7 +8,7 @@
                                                                     live blob URLs, the narration cache
 
 Profiles: unthrottled; constrained (1.6 Mbps down, 750 Kbps up, 150 ms RTT, CPU 4x slower); stress (400 Kbps down
-and up, 400 ms RTT, CPU 4x slower). Every load is run 3 times cold (a new browser profile: empty cache) and 3 times
+and up, 400 ms RTT, CPU 4x slower); low-end (a cheap phone: the constrained network with the CPU 6x slower). Every load is run 3 times cold (a new browser profile: empty cache) and 3 times
 warm (the same profile, loaded again); the medians are reported. The server sends the cache headers of vercel.json
 (scripts and styles: immutable for a year; pictures and narration: a week; the page and the text: no-cache).
 Results: test-results/perf/<mode>.json. Headless Chromium draws in software on this machine's CPU: frame times are
@@ -35,6 +35,7 @@ PROFILES = {
     "unthrottled": None,
     "constrained": {"down": 1.6e6, "up": 750e3, "rtt": 150, "cpu": 4},
     "stress": {"down": 400e3, "up": 400e3, "rtt": 400, "cpu": 4},
+    "low-end": {"down": 1.6e6, "up": 750e3, "rtt": 150, "cpu": 6},
 }
 RUNS = int(os.environ.get("RUNS", 3))
 BLOB_JS = """(() => { const c = URL.createObjectURL.bind(URL), r = URL.revokeObjectURL.bind(URL); window.__blobs = new Set();
@@ -219,7 +220,7 @@ def mode_frames(_targets):
     results = {}
     server = serve(os.path.join(PROJECT, "dist"), 8881)
     with sync_playwright() as p:
-        for profile_name in ("unthrottled", "constrained"):
+        for profile_name in ("unthrottled", "constrained", "low-end"):
             runs = []
             for _ in range(RUNS):
                 s = Session(p, PROFILES[profile_name])

@@ -2,7 +2,7 @@
  "pictures": {
   "count": 69,
   "before": 25030277,
-  "after": 5551062,
+  "after": 4508396,
   "items": [
    {
     "source": "assets/images/background/canal-v3.png",
@@ -491,9 +491,13 @@
     "source": "assets/images/background/title-site-v2.avif",
     "shipped": "assets/images/background/title-site-v2.avif",
     "before": 609426,
-    "after": 609426,
-    "quality": null,
-    "how": "as it is"
+    "after": 206602,
+    "quality": {
+     "psnr": 42.6,
+     "ssim": 0.9867
+    },
+    "how": "AVIF q75 4:2:0 from the lossless title-site-v2.webp",
+    "why": "the title art, the largest picture before the first screen; was 595 KB"
    },
    {
     "source": "assets/images/background/title-site-v2.webp",
@@ -511,9 +515,13 @@
     "source": "assets/images/background/water-texture.avif",
     "shipped": "assets/images/background/water-texture.avif",
     "before": 255744,
-    "after": 255744,
-    "quality": null,
-    "how": "as it is"
+    "after": 98434,
+    "quality": {
+     "psnr": 44.7,
+     "ssim": 0.9857
+    },
+    "how": "AVIF q75 4:2:0 from the lossless water-texture.webp",
+    "why": "the water band the shader samples; was 250 KB"
    },
    {
     "source": "assets/images/background/water-texture.webp",
@@ -627,17 +635,25 @@
     "source": "assets/images/ui/play-button-v3.webp",
     "shipped": "assets/images/ui/play-button-v3.webp",
     "before": 167252,
-    "after": 167252,
-    "quality": null,
-    "how": "as it is"
+    "after": 21910,
+    "quality": {
+     "psnr": 48.4,
+     "ssim": 0.9952
+    },
+    "how": "WebP q90, 430 x 441 (was 572 x 586)",
+    "why": "Play, drawn 170 stage px wide (2.5x kept); was 572 px"
    },
    {
     "source": "assets/images/ui/round-button-v1.webp",
     "shipped": "assets/images/ui/round-button-v1.webp",
     "before": 147252,
-    "after": 147252,
-    "quality": null,
-    "how": "as it is"
+    "after": 19806,
+    "quality": {
+     "psnr": 49.0,
+     "ssim": 0.9955
+    },
+    "how": "WebP q90, 430 x 441 (was 572 x 586)",
+    "why": "the Replay disc, drawn 170 stage px wide (2.5x kept); was 572 px"
    },
    {
     "source": "assets/images/ui/title-logo-v3.webp",
@@ -719,7 +735,7 @@
     "source": "assets/images/background/water-texture.avif.js",
     "shipped": "assets/images/background/water-texture.avif.js",
     "before": 341374,
-    "after": 341205,
+    "after": 131461,
     "quality": null,
     "how": "data URL of the shipped picture (fetched only when the page is opened from disk)"
    },
@@ -750,6 +766,6 @@
  "unminified_bundle": 755704,
  "total": {
   "files": 295,
-  "bytes": 13193970
+  "bytes": 12151304
  }
 }

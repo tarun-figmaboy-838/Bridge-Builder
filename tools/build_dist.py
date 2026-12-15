@@ -72,6 +72,16 @@ IMAGE_PLAN = {
     "assets/images/workshop/worktable.webp": {"quality": 90, "why": "the worktable under the blueprint; was lossless"},
     "assets/images/workshop/sort-bin-orange-v2.webp": {"quality": 90, "why": "the sort trays; was lossless"},
     "assets/images/background/water-texture.webp": {"quality": 90, "why": "the water band the shader samples (fallback of the AVIF); was lossless"},
+    "assets/images/ui/play-button-v3.webp": {"quality": 90, "width": 430, "why": "Play, drawn 170 stage px wide (2.5x kept); was 572 px"},
+    "assets/images/ui/round-button-v1.webp": {"quality": 90, "width": 430, "why": "the Replay disc, drawn 170 stage px wide (2.5x kept); was 572 px"},
+}
+# AVIF art the browser fetches first: re-encoded from the lossless WebP original (the supplied AVIF was larger than the
+# WebP fallback). 4:2:0 like the WebP; measured against the lossless original with FLOOR_PLAN.
+AVIF_PLAN = {
+    "assets/images/background/title-site-v2.avif": {"from": "assets/images/background/title-site-v2.webp", "quality": 75,
+                                                    "why": "the title art, the largest picture before the first screen; was 595 KB"},
+    "assets/images/background/water-texture.avif": {"from": "assets/images/background/water-texture.webp", "quality": 75,
+                                                    "why": "the water band the shader samples; was 250 KB"},
 }
 PNG_RE = re.compile(r"assets/images/[A-Za-z0-9_/.-]+?\.png")
 READY_RE = re.compile(r"assets/images/[A-Za-z0-9_/.-]+?\.(?:webp|avif)(?:\.js)?(?![A-Za-z0-9])")
@@ -203,6 +213,16 @@ def ship_ready(path, report):
     plan = IMAGE_PLAN.get(path)
     if path.endswith(".js"):
         return  # the water texture's disk-only scripts: written by water_scripts()
+    avif = AVIF_PLAN.get(path)
+    if avif:
+        original = Image.open(os.path.join(ROOT, avif["from"])).convert("RGB")
+        original.save(out, "AVIF", quality=avif["quality"], speed=4, subsampling="4:2:0")
+        encoded = Image.open(out)
+        metrics = check(path, measure(original, encoded), FLOOR_PLAN)
+        compare(path, original, encoded)
+        report.append({"source": path, "shipped": path, "before": size(source_path), "after": size(out), "quality": metrics,
+                       "how": f"AVIF q{avif['quality']} 4:2:0 from the lossless {os.path.basename(avif['from'])}", "why": avif["why"]})
+        return
     if not plan:
         shutil.copy2(source_path, out)
         report.append({"source": path, "shipped": path, "before": size(source_path), "after": size(out), "quality": None, "how": "as it is"})

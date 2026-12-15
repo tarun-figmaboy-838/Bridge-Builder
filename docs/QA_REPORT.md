@@ -25,10 +25,10 @@ One visit, played the way a learner plays it: mouse presses, drags and key holds
 | A | Chromium (DevTools input) | source | 1366×768, plus resizes | title, the hook, all 33 screens and the handoff passed (395 checks). The run then stopped on a bug in the test script, since fixed; the game part was covered by B. |
 | B | Chromium (DevTools input) | `dist` | 1366×768, plus resizes | **every journey step passed** (486 checks): the hook, all 33 screens, the handoff, the crane demo, the six tasks, the ending, Build it again, six more tasks, Start over, Skip intro, mute, the jump links, reload. Failed at the last step: *Try again* did not respond to the mouse (**bug found and fixed**, see below). |
 | C | WebKit (Playwright input) | `dist` | 1366×768, plus resizes | every journey step passed (505 checks) except the Retry step, the same bug as B. Console clean. |
-| D | Chromium (DevTools input) | `dist` with the Retry fix | 1366×768, plus resizes | running at this commit; result added in the next update |
-| E | WebKit (Playwright input) | `dist` with the Retry fix | 1366×768, plus resizes | running at this commit; result added in the next update |
+| D | Chromium (DevTools input) | `dist` with the Retry fix | 1366×768, plus resizes | **0 failures, 515 checks**, console clean: every step above plus the Retry step (*Try again* replays L05 and it is answered) |
+| E | WebKit (Playwright input) | `dist` with the Retry fix | 1366×768, plus resizes | **0 failures, 515 checks**, console clean |
 
-The journey runs at four times reading speed with the voice files off (`?vo=0&vorate=4`), so caption timing is what moves the screens. Measured in those runs: Play to the blueprint about 24 s; the crane demo to task 1 about 17.5 s. Real narration speed is measured in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).
+The journey runs at four times reading speed with the voice files off (`?vo=0&vorate=4`), so caption timing is what moves the screens. Measured in runs D and E: Play to the blueprint 24.3 s (Chromium) and 24.1 s (WebKit); the crane demo to task 1 17.6 s and 17.5 s. Runs D and E took about 15 minutes each. Real narration speed is measured in [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md).
 
 What one journey run asserts, in order:
 
@@ -50,7 +50,7 @@ What one journey run asserts, in order:
 
 | Scenario | What it checks | Chromium, `dist` | WebKit |
 |---|---|---|---|
-| viewports | 1366×768, 1024×768, 852×393, portrait 393×852: the 16:9 stage fits with no scrollbars; every visible key at least 44 CSS px on the title, at the crane and on L05; portrait shows the turn-the-device card, holds the journey and resumes on landscape | pass | rerun on `dist` running at this commit; the source run failed only on key sizes since fixed |
+| viewports | 1366×768, 1024×768, 852×393, portrait 393×852: the 16:9 stage fits with no scrollbars; every visible key at least 44 CSS px on the title, at the crane and on L05; portrait shows the turn-the-device card, holds the journey and resumes on landscape | pass | pass on `dist` (24 checks, 0 failures); the earlier source run failed only on key sizes, since fixed |
 | query | jump links ignored without `dev`/`debug`; unknown values ignored; a review jump is a review visit; unknown parameters ignored; `?fail` ignored without `?qa` | pass | pass (source) |
 | doubles | Play ×4 = one visit; the demo's Skip ×2 = one task 1 | pass | pass (source) |
 | mute | muted on the title stays muted through the opening; no music; no narration fetched (cache 0, in flight 0); unmute brings the music back | pass | pass (source) |

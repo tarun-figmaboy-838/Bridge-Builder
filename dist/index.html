@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-bundle="js/game.bundle.502fdd9a24.js" data-vo-ogg>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title data-i18n="pageTitle">Bridge Builder: Triangles</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/app.df882c36b6.css">
+  <link rel="preload" href="js/game.bundle.502fdd9a24.js" as="script">
+  <script src="js/libs/gsap.min.3d1bea374a.js" defer></script>
+  <script src="js/i18n.b5d644dece.js" defer></script>
+  <script src="js/boot.e6b77af518.js" defer></script>
+</head>
+<body>
+  <div id="viewport" class="viewport">
+    <div id="stage" class="stage" data-i18n-aria-label="ariaStage">
+      <div id="world" class="world">
+        <div id="shake" class="shake-layer">
+          <div class="backdrop"><picture><source srcset="assets/images/background/canal-v3.avif" type="image/avif"><img src="assets/images/background/canal-v3.webp" alt="" draggable="false" fetchpriority="low"></picture></div>
+          <div id="water" class="water-layer" aria-hidden="true"></div>
+          <div id="bridge" class="bridge"></div>
+          <div id="placed" class="placed-layer"></div>
+          <div id="crew" class="crew-layer" aria-hidden="true"></div>
+          <div id="focus-dim" class="focus-dim" aria-hidden="true"></div>
+          <div id="workshop" class="workshop-layer"></div>
+          <div id="platform" class="platform"></div>
+          <div id="crane" class="crane"></div>
+          <div id="fx" class="fx-layer" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div id="hud" class="hud">
+        <div id="instruction" class="instruction-banner" role="status" aria-live="polite" hidden></div>
+      </div>
+      <div id="overlays" class="overlays"></div>
+      <button id="mute" class="icon-button mute-button" type="button" data-i18n-aria-label="ariaMute" aria-pressed="false"></button>
+      <section id="controls" class="controls" hidden>
+        <div class="dpad-dock">
+          <div id="dpad" class="dpad" role="group">
+            <button class="dpad__key dpad__key--up" type="button" tabindex="-1" data-direction="up"><span class="dpad__cap" aria-hidden="true"></span></button>
+            <button class="dpad__key dpad__key--right" type="button" tabindex="-1" data-direction="right"><span class="dpad__cap" aria-hidden="true"></span></button>
+            <button class="dpad__key dpad__key--down" type="button" tabindex="-1" data-direction="down"><span class="dpad__cap" aria-hidden="true"></span></button>
+            <button class="dpad__key dpad__key--left" type="button" tabindex="-1" data-direction="left"><span class="dpad__cap" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="action-dock">
+          <button id="action-button" class="action-button" type="button" data-mode="pick" data-ready="false" aria-disabled="true">
+            <span class="action-button__face action-button__face--pick" aria-hidden="true"><span class="action-disc action-disc--pick" data-icon="pick"><span class="action-disc__label"></span></span></span>
+            <span class="action-button__face action-button__face--drop" aria-hidden="true"><span class="action-disc action-disc--drop" data-icon="drop"><span class="action-disc__label"></span></span></span>
+          </button>
+        </div>
+      </section>
+
+      <div id="debug" class="debug-overlay" hidden></div>
+      <div id="loader" class="loader" role="status" data-i18n-aria-label="loadingLabel">
+        <div class="loader__logo" aria-hidden="true"><span class="loader__name" data-i18n="loaderName"></span><span class="loader__sub" data-i18n="loaderSub"></span></div>
+        <div class="loader__bar"><span class="loader__track"><span class="loader__fill"></span></span><span class="loader__hook"></span></div>
+        <p class="loader__text"><span data-i18n="loadingText"></span><span class="loader__dots"><i>.</i><i>.</i><i>.</i></span></p>
+      </div>
+    </div>
+    <div id="rotate" class="rotate-hint" role="alertdialog" aria-live="assertive" hidden>
+      <span class="rotate-hint__icon" aria-hidden="true"></span>
+      <p class="rotate-hint__text" data-i18n="rotateHint"></p>
+    </div>
+  </div>
+  <noscript><p class="noscript">Please enable JavaScript to play.</p></noscript>
+</body>
+</html>

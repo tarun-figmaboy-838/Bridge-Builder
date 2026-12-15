@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-bundle="js/game.bundle.js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title data-i18n="pageTitle">Bridge Builder: Triangles</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/gameplay.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/learning.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <!-- The game is one classic script built from js/ by tools/build.py (so it also opens from disk); the text comes
+       first (js/boot.js loads locales/, then the bundle). Everything is local: no network service is ever used. -->
+  <link rel="preload" href="js/game.bundle.js" as="script">
+  <script src="js/libs/gsap.min.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/boot.js" defer></script>
+</head>
+<body>
+  <div id="viewport" class="viewport">
+    <div id="stage" class="stage" data-i18n-aria-label="ariaStage">
+
+      <!-- World: everything the camera moves. -->
+      <div id="world" class="world">
+        <div id="shake" class="shake-layer">
+          <div class="backdrop"><img src="assets/images/background/canal-v3.png" alt="" draggable="false" fetchpriority="low"></div>
+          <div id="water" class="water-layer" aria-hidden="true"></div>
+          <div id="bridge" class="bridge"></div>
+          <div id="placed" class="placed-layer"></div>
+          <div id="crew" class="crew-layer" aria-hidden="true"></div>
+          <div id="focus-dim" class="focus-dim" aria-hidden="true"></div>
+          <!-- The Triangle Workshop: the crew's huddle, the worktable and the blueprint (js/screens/learning-screen.js). -->
+          <div id="workshop" class="workshop-layer"></div>
+          <div id="platform" class="platform"></div>
+          <div id="crane" class="crane"></div>
+          <div id="fx" class="fx-layer" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- HUD: fixed to the stage, never moved by the camera. -->
+      <div id="hud" class="hud">
+        <!-- The task card stays fixed and on top while the camera zooms (nothing in the scene passes over it). -->
+        <div id="instruction" class="instruction-banner" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <!-- Screen overlays: the title, the speech bubbles, the how-to card, the completion. -->
+      <div id="overlays" class="overlays"></div>
+
+      <!-- The sound key: above every overlay, so it works on every screen, the title included. -->
+      <button id="mute" class="icon-button mute-button" type="button" data-i18n-aria-label="ariaMute" aria-pressed="false"></button>
+
+      <!-- Crane controls: the four direction keys on the left (LEFT / RIGHT along the jib, UP / DOWN raise and
+           lower the hook); one action button on the right that reads PICK and flips to DROP once a frame is on the hook.
+           Every label is filled in from the locale keys (js/core/input-manager.js). -->
+      <section id="controls" class="controls" hidden>
+        <div class="dpad-dock">
+          <div id="dpad" class="dpad" role="group">
+            <button class="dpad__key dpad__key--up" type="button" tabindex="-1" data-direction="up"><span class="dpad__cap" aria-hidden="true"></span></button>
+            <button class="dpad__key dpad__key--right" type="button" tabindex="-1" data-direction="right"><span class="dpad__cap" aria-hidden="true"></span></button>
+            <button class="dpad__key dpad__key--down" type="button" tabindex="-1" data-direction="down"><span class="dpad__cap" aria-hidden="true"></span></button>
+            <button class="dpad__key dpad__key--left" type="button" tabindex="-1" data-direction="left"><span class="dpad__cap" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="action-dock">
+          <button id="action-button" class="action-button" type="button" data-mode="pick" data-ready="false" aria-disabled="true">
+            <span class="action-button__face action-button__face--pick" aria-hidden="true"><span class="action-disc action-disc--pick" data-icon="pick"><span class="action-disc__label"></span></span></span>
+            <span class="action-button__face action-button__face--drop" aria-hidden="true"><span class="action-disc action-disc--drop" data-icon="drop"><span class="action-disc__label"></span></span></span>
+          </button>
+        </div>
+      </section>
+
+      <div id="debug" class="debug-overlay" hidden></div>
+      <div id="loader" class="loader" role="status" data-i18n-aria-label="loadingLabel">
+        <div class="loader__logo" aria-hidden="true"><span class="loader__name" data-i18n="loaderName"></span><span class="loader__sub" data-i18n="loaderSub"></span></div>
+        <div class="loader__bar"><span class="loader__track"><span class="loader__fill"></span></span><span class="loader__hook"></span></div>
+        <p class="loader__text"><span data-i18n="loadingText"></span><span class="loader__dots"><i>.</i><i>.</i><i>.</i></span></p>
+      </div>
+    </div>
+    <!-- A phone held upright: the game asks to turn it (and holds until it is turned). -->
+    <div id="rotate" class="rotate-hint" role="alertdialog" aria-live="assertive" hidden>
+      <span class="rotate-hint__icon" aria-hidden="true"></span>
+      <p class="rotate-hint__text" data-i18n="rotateHint"></p>
+    </div>
+  </div>
+  <noscript><p class="noscript">Please enable JavaScript to play.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* Viewport letterboxes a fixed 1920x1080 stage; JS sets --stage-scale on resize. */
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;            /* not even scrollable by script or focus (L-05); hidden where clip is unknown */
+}
+
+/* Absolutely centred, then scaled: the whole 16:9 stage is always visible, whatever the window shape. */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  overflow: hidden;
+  overflow: clip;
+  transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
+  transform-origin: center center;
+  background: #8fd0ff;
+  font-size: 16px;
+}
+
+.world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+.world.is-moving { will-change: transform; }
+
+.shake-layer { position: absolute; inset: 0; }
+.shake-layer.is-shaking { animation: camera-shake 320ms linear 1; }
+
+.backdrop { position: absolute; inset: 0; }
+.backdrop img { width: 100%; height: 100%; object-fit: cover; }
+
+.water-layer, .bridge, .placed-layer, .platform, .crane, .fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.water-layer { z-index: 1; }
+.bridge { z-index: 2; }
+.placed-layer { z-index: 3; }
+.crew-layer { position: absolute; inset: 0; z-index: auto; pointer-events: none; }   /* the site crew: inside the bridge, behind the front truss */
+.focus-dim { position: absolute; inset: -400px; z-index: 3; pointer-events: none; background: rgba(4, 14, 32, 0.62); opacity: 0; transition: opacity 380ms var(--ease-out); }
+.focus-dim.is-on { opacity: 1; }
+.platform { z-index: 4; }
+.crane { z-index: 5; }
+.fx-layer { z-index: 6; }
+
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+.hud > * { pointer-events: auto; }
+
+.overlays {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+.overlays > * { pointer-events: auto; }
+
+.controls {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+.controls > * { pointer-events: auto; }
+
+.debug-overlay { position: absolute; left: 12px; bottom: 12px; z-index: 90; }
+
+.loader {
+  /* Loading: the title over a bright sky, and a yellow triangle truss that builds across as the game loads,
+     a crane hook swinging at its end. Light: a few small transforms, no filters over large areas. */
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 34px;
+  background: var(--bp-paper);
+  color: var(--bp-navy);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 28px;
+  font-weight: 600;
+  transition: opacity 400ms var(--ease-out);
+}
+.loader.is-done { opacity: 0; pointer-events: none; }
+.loader__logo { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 24px 58px 26px; border-radius: 6px; background: var(--bp-navy); color: var(--bp-paper-light); box-shadow: 0 6px 0 var(--bp-navy-deep), 0 18px 34px rgba(24, 46, 62, 0.3); font-family: var(--font-ui); animation: logo-pop 700ms var(--ease-out) both; }
+.loader__name { font-size: 76px; font-weight: 700; line-height: 1; letter-spacing: 6px; text-transform: uppercase; }
+.loader__sub { font-size: 30px; font-weight: 600; letter-spacing: 8px; text-transform: uppercase; color: var(--bp-amber); border-top: 5px solid var(--bp-amber); padding-top: 12px; }
+.loader__bar {
+  position: relative; width: 704px; height: 44px; margin: 70px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44' viewBox='0 0 64 44'%3E%3Cg fill='none' stroke-linecap='round' opacity='0.35'%3E%3Cpath d='M0 6H64M0 38H64M0 38L32 6L64 38' stroke='%23233f54' stroke-width='10'/%3E%3Cpath d='M0 6H64M0 38H64M0 38L32 6L64 38' stroke='%23ffffff' stroke-width='5'/%3E%3C/g%3E%3Cg fill='%23233f54' opacity='0.35'%3E%3Ccircle cx='32' cy='6' r='3'/%3E%3Ccircle cx='0' cy='38' r='3'/%3E%3Ccircle cx='64' cy='38' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 44px repeat-x;      /* the ghost of the bridge still to build */
+}
+.loader__track { position: absolute; inset: 0; overflow: hidden; }
+/* The built part of the truss slides in from the left as the pictures arrive (--progress 0..1, set by app.js):
+   transform only, never a width. */
+.loader__fill {
+  position: absolute; inset: 0; display: block; width: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44' viewBox='0 0 64 44'%3E%3Cg fill='none' stroke-linecap='round' opacity='1'%3E%3Cpath d='M0 6H64M0 38H64M0 38L32 6L64 38' stroke='%23233f54' stroke-width='10'/%3E%3Cpath d='M0 6H64M0 38H64M0 38L32 6L64 38' stroke='%23e2a13d' stroke-width='5'/%3E%3C/g%3E%3Cg fill='%23233f54' opacity='1'%3E%3Ccircle cx='32' cy='6' r='3'/%3E%3Ccircle cx='0' cy='38' r='3'/%3E%3Ccircle cx='64' cy='38' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 64px 44px repeat-x;
+  transform: translateX(calc((var(--progress, 0) - 1) * 100%));
+  transition: transform 220ms var(--ease-out);
+}
+/* The crane hook at the building end: a cable from above, the hook swinging gently. */
+.loader__hook {
+  position: absolute; left: -9px; bottom: 100%; width: 18px; height: 80px; transform-origin: 50% 0;
+  transform: translateX(calc(var(--progress, 0) * 704px)); transition: transform 220ms var(--ease-out);
+  background: linear-gradient(#3c4a5c, #3c4a5c) 50% 0 / 3px 56px no-repeat;
+  animation: loader-swing 1.6s ease-in-out infinite alternate;
+}
+.loader__hook::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: 18px; height: 24px;
+  border: 5px solid #233f54; border-top-color: transparent; border-radius: 0 0 12px 12px;
+  background: none; box-sizing: border-box;
+}
+.loader__hook::before {
+  content: ""; position: absolute; left: -3px; top: 50px; width: 24px; height: 12px; border-radius: 4px;
+  background: #e2a13d; box-shadow: inset 0 -3px 0 #b37a25, 0 0 0 3px #233f54;
+}
+.loader__text { margin: 0; max-width: 760px; line-height: 1.4; }
+.loader__dots i { display: inline-block; font-style: normal; animation: loader-dot 1.2s ease-in-out infinite; }
+.loader__dots i:nth-child(2) { animation-delay: 0.15s; }
+.loader__dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes loader-swing { from { rotate: -7deg; } to { rotate: 7deg; } }
+@keyframes loader-dot { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -8px; } }
+
+/* ---------- A phone held upright: turn it (the game holds meanwhile; js/app.js) ---------- */
+.rotate-hint {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 24px;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: var(--bp-paper); color: var(--bp-navy); font: 700 22px/1.35 var(--font-ui); text-align: center;
+}
+.rotate-hint[hidden] { display: none; }
+.rotate-hint__text { margin: 0; max-width: 18em; }
+.rotate-hint__icon { width: 64px; height: 104px; border: 6px solid var(--bp-navy); border-radius: 14px; animation: rotate-hint-turn 2.4s var(--ease-out) infinite; }
+@keyframes rotate-hint-turn { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { .rotate-hint__icon { animation: none; transform: rotate(-90deg); } }
+.noscript { margin: 40px auto; max-width: 30em; color: #fff; font: 20px/1.4 sans-serif; text-align: center; }

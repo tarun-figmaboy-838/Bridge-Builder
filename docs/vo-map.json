@@ -1,0 +1,1770 @@
+{
+ "clips": {
+  "l01Narration": {
+   "seconds": 2.24,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "7edc22299d38b0d3",
+    "ogg": "f3c5097907ae361a"
+   },
+   "from": "lesson:vo022.m4a"
+  },
+  "l02Narration": {
+   "seconds": 4.96,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "7c325d3b2965ee90",
+    "ogg": "064c908e872c9fe6"
+   },
+   "from": "lesson:vo023.m4a"
+  },
+  "l03Narration": {
+   "seconds": 3.92,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "d8d053edc8f33244",
+    "ogg": "6fbf16aac4f95f1a"
+   },
+   "from": "lesson:vo024.m4a"
+  },
+  "l04Narration": {
+   "seconds": 3.08,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "fa11cf583e821bfb",
+    "ogg": "a75f4b0f860db21b"
+   },
+   "from": "lesson:vo025.m4a"
+  },
+  "l05Prompt": {
+   "seconds": 2.56,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "7d859272c3ae43a5",
+    "ogg": "e564046cd429e565"
+   },
+   "from": "lesson:vo026.m4a"
+  },
+  "l07Instruction": {
+   "seconds": 3.76,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "d0f7ea7d6253ae61",
+    "ogg": "6acb4e18c636d221"
+   },
+   "from": "lesson:vo065.m4a"
+  },
+  "cfu01Narration": {
+   "seconds": 1.77,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "fda35a25bcb09aa7",
+    "ogg": "f7fa89d753af2a0d"
+   },
+   "from": "lesson:vo032.m4a"
+  },
+  "cfu01Success": {
+   "seconds": 2.93,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "61fc1882ac271385",
+    "ogg": "fb62b5e5b4d22fb3"
+   },
+   "from": "lesson:vo033.m4a"
+  },
+  "l10Narration": {
+   "seconds": 6.28,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "6dd13fcf7a36ddcc",
+    "ogg": "d9a2776acbf2a8e4"
+   },
+   "from": "lesson:vo031.m4a"
+  },
+  "cfu02Success": {
+   "seconds": 3.6,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "6aa61b1163e57f02",
+    "ogg": "b2226ad1e29480df"
+   },
+   "from": "lesson:vo035.m4a"
+  },
+  "l12Prompt": {
+   "seconds": 2.89,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "f30ffec485ddb715",
+    "ogg": "9ee5a7603e60fb79"
+   },
+   "from": "lesson:vo037.m4a"
+  },
+  "l13Narration": {
+   "seconds": 7.07,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "b9912175b858248c",
+    "ogg": "767a22b4f062d9d3"
+   },
+   "from": "lesson:vo038.m4a"
+  },
+  "l15Narration": {
+   "seconds": 4.47,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "c4c973492709f7e8",
+    "ogg": "4679c027be3a1c64"
+   },
+   "from": "lesson:vo040.m4a"
+  },
+  "l17Instruction": {
+   "seconds": 3.94,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "272035feafda7d0e",
+    "ogg": "11dc32d81868dadb"
+   },
+   "from": "lesson:vo068.m4a"
+  },
+  "l18Narration": {
+   "seconds": 6.85,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "2a39874293a06172",
+    "ogg": "485dee7bd4f20bba"
+   },
+   "from": "lesson:vo043.m4a"
+  },
+  "cfu03Narration": {
+   "seconds": 3.86,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "8709fbdcb05f57e6",
+    "ogg": "1c78d6c3b7baa561"
+   },
+   "from": "lesson:vo044-v2.m4a"
+  },
+  "l19Prompt": {
+   "seconds": 4.14,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "532e50bec67836af",
+    "ogg": "f2966c74cbe670e7"
+   },
+   "from": "lesson:vo048.m4a"
+  },
+  "l20Prompt": {
+   "seconds": 3.78,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "8361a9de68985231",
+    "ogg": "7cfa85f62744a26f"
+   },
+   "from": "lesson:vo049.m4a"
+  },
+  "l22Narration": {
+   "seconds": 6.41,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "28e9e2eab2a1a0bc",
+    "ogg": "c5a333d77de932ef"
+   },
+   "from": "lesson:vo051.m4a"
+  },
+  "cfu05Narration": {
+   "seconds": 2.02,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "9a699deae8b02f86",
+    "ogg": "83858ec3a574fee2"
+   },
+   "from": "lesson:vo052.m4a"
+  },
+  "cfu05Success": {
+   "seconds": 5.3,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "bf865271f8518a30",
+    "ogg": "1765b25d4454bbf3"
+   },
+   "from": "lesson:vo053.m4a"
+  },
+  "recapLineScalene": {
+   "seconds": 3.56,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "cf2d779eadff4bee",
+    "ogg": "d948f3fb5f210955"
+   },
+   "from": "lesson:vo057.m4a"
+  },
+  "recapLineIsosceles": {
+   "seconds": 3.3,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "036d0991473d0d92",
+    "ogg": "9bfe551d1c362a38"
+   },
+   "from": "lesson:vo058.m4a"
+  },
+  "recapLineEquilateral": {
+   "seconds": 4.23,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "2c19e8dbb84cfcaf",
+    "ogg": "e9221b1e4c61b4f6"
+   },
+   "from": "lesson:vo059.m4a"
+  },
+  "recapLineAcute": {
+   "seconds": 4.79,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "110b834189d5ba74",
+    "ogg": "6119601eb33d888f"
+   },
+   "from": "lesson:vo060-v2.m4a"
+  },
+  "recapLineRight": {
+   "seconds": 4.27,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "a71f535ecafb05e9",
+    "ogg": "76c631cd7b52367c"
+   },
+   "from": "lesson:vo061.m4a"
+  },
+  "recapLineObtuse": {
+   "seconds": 5.92,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "1322edc4d7a90676",
+    "ogg": "625146303285177f"
+   },
+   "from": "lesson:vo062.m4a"
+  },
+  "recapNarration": {
+   "seconds": 2.49,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "34be024e2ce31385",
+    "ogg": "3c71723ae63fa17e"
+   },
+   "from": "lesson:vo056.m4a"
+  },
+  "recapClosing": {
+   "seconds": 5.25,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "dfb2f2cdf5f1fafe",
+    "ogg": "d3b9c855ef2c1df3"
+   },
+   "from": "lesson:vo063.m4a"
+  },
+  "l05Right": {
+   "seconds": 3.75,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "b739a3b6b5dc6a05",
+    "ogg": "f1492ae2b2823ebc"
+   },
+   "from": "lesson:vo072.m4a"
+  },
+  "fbLengths": {
+   "seconds": 3.86,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "3a1d9eb460d30ce9",
+    "ogg": "d5d4304ace244c4e"
+   },
+   "from": "lesson:vo073.m4a"
+  },
+  "l06Narration": {
+   "seconds": 5.08,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "0c0d8fac68f26f8e",
+    "ogg": "e6632ab00394432d"
+   },
+   "from": "lesson:vo074.m4a"
+  },
+  "l07Narration": {
+   "seconds": 3.63,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "631feef2f9da2e0a",
+    "ogg": "8965ef7c2b8de2d7"
+   },
+   "from": "lesson:vo075.m4a"
+  },
+  "l07Success": {
+   "seconds": 4.22,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "5c0180c731a25fe4",
+    "ogg": "d67b558cd25c73f4"
+   },
+   "from": "lesson:vo076.m4a"
+  },
+  "l07Assisted": {
+   "seconds": 2.18,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "cb8529e59b623239",
+    "ogg": "8017198292c3ecec"
+   },
+   "from": "lesson:vo077.m4a"
+  },
+  "l08Narration": {
+   "seconds": 6.39,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "e8b111327af85a99",
+    "ogg": "e54c28169b24f704"
+   },
+   "from": "lesson:vo078.m4a"
+  },
+  "l09Narration": {
+   "seconds": 3.97,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "1bb9cf80290440c5",
+    "ogg": "8a3b3c13cac5e1c3"
+   },
+   "from": "lesson:vo079.m4a"
+  },
+  "l09FindOut": {
+   "seconds": 1.68,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "ae1f869d238c4727",
+    "ogg": "2ca2023209ce94e3"
+   },
+   "from": "lesson:vo080.m4a"
+  },
+  "l09Instruction": {
+   "seconds": 4.33,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "587097da9d7b10f5",
+    "ogg": "c77ceb60f958d621"
+   },
+   "from": "lesson:vo081.m4a"
+  },
+  "l09Success": {
+   "seconds": 3.89,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "1d96c812ae24c7eb",
+    "ogg": "92e7f79d91836aa8"
+   },
+   "from": "lesson:vo082.m4a"
+  },
+  "l09Assisted": {
+   "seconds": 3.15,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "e137452a7b5cf630",
+    "ogg": "c037037b0fb96318"
+   },
+   "from": "lesson:vo083.m4a"
+  },
+  "r01Narration": {
+   "seconds": 6.56,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "fc2a27f7d3ccc7f7",
+    "ogg": "57c53329e6f4a508"
+   },
+   "from": "lesson:vo084.m4a"
+  },
+  "cfu02Narration": {
+   "seconds": 4.43,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "915ef4c1b5a364f2",
+    "ogg": "288a507d1840e843"
+   },
+   "from": "lesson:vo085.m4a"
+  },
+  "t01Narration": {
+   "seconds": 4.31,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "5b38b0582c2bfa2d",
+    "ogg": "b340c4fbbc47f5f6"
+   },
+   "from": "lesson:vo086.m4a"
+  },
+  "t01Angles": {
+   "seconds": 1.93,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "8f6ba164a4759986",
+    "ogg": "a971030d1520fb6e"
+   },
+   "from": "lesson:vo087.m4a"
+  },
+  "l11Narration": {
+   "seconds": 1.61,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "40dbcbe2feec507d",
+    "ogg": "9404ce05b0ba54eb"
+   },
+   "from": "lesson:vo088.m4a"
+  },
+  "fbCorrect": {
+   "seconds": 1.63,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "68b8644935d2eda3",
+    "ogg": "70ad16979a8e2718"
+   },
+   "from": "lesson:vo089.m4a"
+  },
+  "fbAngles": {
+   "seconds": 4.28,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "dd0544038adbec08",
+    "ogg": "eb6d88caf2481971"
+   },
+   "from": "lesson:vo090.m4a"
+  },
+  "l14Narration": {
+   "seconds": 6.8,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "cfbd652014eab19e",
+    "ogg": "f0a6af4ecb03f3bd"
+   },
+   "from": "lesson:vo039-v2.m4a"
+  },
+  "l15Success": {
+   "seconds": 3.7,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "d0246888f513372e",
+    "ogg": "b0a3417eca36c79d"
+   },
+   "from": "lesson:vo091.m4a"
+  },
+  "l15Assisted": {
+   "seconds": 3.27,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "9dec5f1d84a55dee",
+    "ogg": "a4084311133201a2"
+   },
+   "from": "lesson:vo092.m4a"
+  },
+  "l16Narration": {
+   "seconds": 6.38,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "0a25d12fd5c6150e",
+    "ogg": "8de7321420c3cfd7"
+   },
+   "from": "lesson:vo041-v2.m4a"
+  },
+  "l17Success": {
+   "seconds": 4.67,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "b55cfb33be9ba4a1",
+    "ogg": "3e75b9e3c10114b1"
+   },
+   "from": "lesson:vo093.m4a"
+  },
+  "l17Assisted": {
+   "seconds": 3.89,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "c03e31ab12c22a94",
+    "ogg": "0ae2988408bcddaa"
+   },
+   "from": "lesson:vo094.m4a"
+  },
+  "r02Narration": {
+   "seconds": 7.68,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "c32f3c8304c61f83",
+    "ogg": "ae6965b76b2362fb"
+   },
+   "from": "lesson:vo095-v2.m4a"
+  },
+  "cfu03Wrong": {
+   "seconds": 7.1,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "beed186424f15d46",
+    "ogg": "e2df86a9314662ac"
+   },
+   "from": "lesson:vo097-v2.m4a"
+  },
+  "cfu04Narration": {
+   "seconds": 5.39,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "8fc94b6ee1309eff",
+    "ogg": "ad426e1919353986"
+   },
+   "from": "lesson:vo098.m4a"
+  },
+  "cfu04Success": {
+   "seconds": 6.6,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "d2e07a221b88239f",
+    "ogg": "1aee8ff539dcdef0"
+   },
+   "from": "lesson:vo099-v2.m4a"
+  },
+  "l19Right": {
+   "seconds": 3.83,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "29a31ad3c19a8126",
+    "ogg": "381ea70502dcc8c1"
+   },
+   "from": "lesson:vo100.m4a"
+  },
+  "l20Right": {
+   "seconds": 4.48,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "5ca01007e4230117",
+    "ogg": "008926368920d5f1"
+   },
+   "from": "lesson:vo101.m4a"
+  },
+  "l21Narration": {
+   "seconds": 4.8,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "7b22e01e93b85435",
+    "ogg": "51c0964c2538b1a0"
+   },
+   "from": "lesson:vo050.m4a"
+  },
+  "cfu06Narration": {
+   "seconds": 4.35,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "580c453ec79aeea2",
+    "ogg": "755b2851813b5f81"
+   },
+   "from": "lesson:vo102.m4a"
+  },
+  "fbBoth": {
+   "seconds": 4.15,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "a5ad570d7dbfe135",
+    "ogg": "93625484ab2e1cf8"
+   },
+   "from": "lesson:vo103.m4a"
+  },
+  "summaryFrames": {
+   "seconds": 3.57,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "0b59381367280c0e",
+    "ogg": "fc539977b1ff2552"
+   },
+   "from": "lesson:vo104.m4a"
+  },
+  "summaryBuild": {
+   "seconds": 3.94,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "ff6a581538368947",
+    "ogg": "61acef81fdb521bf"
+   },
+   "from": "lesson:vo105.m4a"
+  },
+  "fbRetry": {
+   "seconds": 2.31,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "2ec945fba9e74882",
+    "ogg": "088d3b15b765b5d0"
+   },
+   "from": "lesson:vo106.m4a"
+  },
+  "fbAssist": {
+   "seconds": 1.26,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "17de4f4681592dfa",
+    "ogg": "8aeb8c0bd881d881"
+   },
+   "from": "lesson:vo107.m4a"
+  },
+  "cfu03Success": {
+   "seconds": 4.43,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "69e4733cb6b92f7b",
+    "ogg": "bb236e66bab546f7"
+   },
+   "from": "lesson:vo096.m4a"
+  },
+  "l07Explain": {
+   "seconds": 3.89,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "64230f79869913ce",
+    "ogg": "cad36adc67ee302e"
+   },
+   "from": "lesson:vo109.m4a"
+  },
+  "l09Explain": {
+   "seconds": 5.66,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "55498f7189e3e62c",
+    "ogg": "bbf358b00449481c"
+   },
+   "from": "lesson:vo110.m4a"
+  },
+  "cfu02Assisted": {
+   "seconds": 3.39,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "26362fa97b15dc50",
+    "ogg": "c85e6aef6945e346"
+   },
+   "from": "lesson:vo111.m4a"
+  },
+  "l15Explain": {
+   "seconds": 4.54,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "fd95b55315fa9f05",
+    "ogg": "d008ef9ebf9a3d79"
+   },
+   "from": "lesson:vo112.m4a"
+  },
+  "l17Explain": {
+   "seconds": 5.57,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "2c1f96e5d5940aaf",
+    "ogg": "a9be3d4115da9c85"
+   },
+   "from": "lesson:vo113.m4a"
+  },
+  "cfu04Assisted": {
+   "seconds": 3.64,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "4b3497091e30039b",
+    "ogg": "b73d6d37ca8a2ef5"
+   },
+   "from": "lesson:vo114.m4a"
+  },
+  "introBridge": {
+   "seconds": 1.88,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "2483827e60a70546",
+    "ogg": "d1f515a438ac8132"
+   },
+   "from": "lesson:vo115.m4a"
+  },
+  "introFrames": {
+   "seconds": 4.13,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "8f1d305efd2f813f",
+    "ogg": "79b6694ffd742f95"
+   },
+   "from": "lesson:vo116.m4a"
+  },
+  "huddlePlan": {
+   "seconds": 2.87,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "cc53b117bdff4305",
+    "ogg": "13b4e54ba1d66790"
+   },
+   "from": "lesson:vo118.m4a"
+  },
+  "huddleFull": {
+   "seconds": 2.78,
+   "speaker": "left",
+   "hashes": {
+    "m4a": "14c5de8e7023149d",
+    "ogg": "171fe41e415e99d7"
+   },
+   "from": "lesson:vo119.m4a"
+  },
+  "huddleSame": {
+   "seconds": 2.14,
+   "speaker": "right",
+   "hashes": {
+    "m4a": "abba3d6657bd64ac",
+    "ogg": "4ecfe46658cb4790"
+   },
+   "from": "lesson:vo120.m4a"
+  },
+  "huddleStudy": {
+   "seconds": 2.49,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "b1e39620df987687",
+    "ogg": "2394452bbd0c2935"
+   },
+   "from": "lesson:vo121-v2.m4a"
+  },
+  "l15Instruction": {
+   "seconds": 4.1,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "755a73f9c6fbcfc9",
+    "ogg": "c8cfe71f542625cb"
+   },
+   "from": "lesson:vo122.m4a"
+  },
+  "l17Narration": {
+   "seconds": 2.79,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "69ad24e942e9f070",
+    "ogg": "1af00ca01eda0635"
+   },
+   "from": "lesson:vo042-v2.m4a"
+  },
+  "howToPlayIntro": {
+   "seconds": 5,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "816c90a7987f39a3",
+    "ogg": "f62d150ee2c5d522"
+   },
+   "from": "game:vo132.m4a"
+  },
+  "howToPlayStepMove": {
+   "seconds": 1.37,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "1e830c3e40edc6c8",
+    "ogg": "90d3556cfed9f50e"
+   },
+   "from": "game:vo133.m4a"
+  },
+  "howToPlayStepPick": {
+   "seconds": 1.51,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "9d2383976849cbb9",
+    "ogg": "bfcd8e44cae5bdf1"
+   },
+   "from": "game:vo134.m4a"
+  },
+  "howToPlayStepPlace": {
+   "seconds": 1.7,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "a18fbb6998b74d0f",
+    "ogg": "1da1692e85ad40f0"
+   },
+   "from": "game:vo135.m4a"
+  },
+  "task2Instruction": {
+   "seconds": 2.77,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "8ca7753e68426f9f",
+    "ogg": "8a3a788f91dbc4c2"
+   },
+   "from": "game:vo137.m4a"
+  },
+  "task4Instruction": {
+   "seconds": 3.1,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "1483ab650c994dd4",
+    "ogg": "7fcf381ceda9bea0"
+   },
+   "from": "game:vo138.m4a"
+  },
+  "gameCorrect": {
+   "seconds": 1.39,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "c9c7b686f3a35301",
+    "ogg": "d0c3376c945d7d20"
+   },
+   "from": "game:vo139.m4a"
+  },
+  "gameIncorrect": {
+   "seconds": 2.25,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "31e23f4f0eef9fc1",
+    "ogg": "c9e4055da16a85d5"
+   },
+   "from": "game:vo140.m4a"
+  },
+  "completeBanner": {
+   "seconds": 3.47,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "c25a8fb1b09e5252",
+    "ogg": "3b4c6f72567d1034"
+   },
+   "from": "game:vo141.m4a"
+  },
+  "completeCheer": {
+   "seconds": 2.98,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "0c5140860eab9b0a",
+    "ogg": "61eacbbf3fd207c9"
+   },
+   "from": "game:vo142.m4a"
+  },
+  "completeBuilderLine": {
+   "seconds": 6.69,
+   "speaker": "builder",
+   "hashes": {
+    "m4a": "107a75a22142d7d5",
+    "ogg": "32a6e059a865e4dd"
+   },
+   "from": "game:vo143.m4a"
+  },
+  "task1Instruction": {
+   "seconds": 2.33,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "61dee6e2504fb87d",
+    "ogg": "33c0d2c4b219a570"
+   },
+   "from": "game:vo021.m4a"
+  },
+  "task3Instruction": {
+   "seconds": 2.36,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "2899521a0a6de96d",
+    "ogg": "49b352b648bdf7dd"
+   },
+   "from": "game:vo117.m4a"
+  },
+  "task5Instruction": {
+   "seconds": 2.6,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "8e4e3f8d36a2d304",
+    "ogg": "6c1796f50e6a929a"
+   },
+   "from": "game:vo118.m4a"
+  },
+  "task6Instruction": {
+   "seconds": 3.24,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "4d269756de128b4e",
+    "ogg": "8231ecdd6ea6a736"
+   },
+   "from": "game:vo119.m4a"
+  },
+  "observeEquilateral": {
+   "seconds": 2.76,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "008917843e6fb2d1",
+    "ogg": "80864e8136f502d8"
+   },
+   "from": "game:vo120.m4a"
+  },
+  "observeIsosceles": {
+   "seconds": 2.81,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "8542aeacd5f4d924",
+    "ogg": "96f294de65fe733d"
+   },
+   "from": "game:vo121.m4a"
+  },
+  "observeScalene": {
+   "seconds": 2.31,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "4f2f07b238238e7b",
+    "ogg": "ae5d30d616529992"
+   },
+   "from": "game:vo122.m4a"
+  },
+  "observeAcute": {
+   "seconds": 3.27,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "653e340e357e923b",
+    "ogg": "420813860a75c4e3"
+   },
+   "from": "game:vo123.m4a"
+  },
+  "observeRight": {
+   "seconds": 2.56,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "c5f06a844f85f28f",
+    "ogg": "12def1965412a09c"
+   },
+   "from": "game:vo124.m4a"
+  },
+  "observeObtuse": {
+   "seconds": 3.13,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "814691ab8296b8da",
+    "ogg": "3514f11c52963d8d"
+   },
+   "from": "game:vo125.m4a"
+  },
+  "needIsosceles": {
+   "seconds": 2.35,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "e5b7cfb966a91435",
+    "ogg": "aea36fef6cf96b34"
+   },
+   "from": "game:vo126.m4a"
+  },
+  "needEquilateral": {
+   "seconds": 2.88,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "c3c60294439f6324",
+    "ogg": "441ce30fcdd7481f"
+   },
+   "from": "game:vo127.m4a"
+  },
+  "needScalene": {
+   "seconds": 2.5,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "2448ba8220c1498a",
+    "ogg": "dcbbd036a30c26c7"
+   },
+   "from": "game:vo128.m4a"
+  },
+  "needAcute": {
+   "seconds": 2.8,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "3d9de764e16a6ff0",
+    "ogg": "af1b9feb84862fd7"
+   },
+   "from": "game:vo129.m4a"
+  },
+  "needRight": {
+   "seconds": 2.44,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "da7b56b2805d3b32",
+    "ogg": "4e07adfca04e87fb"
+   },
+   "from": "game:vo130.m4a"
+  },
+  "needObtuse": {
+   "seconds": 3.43,
+   "speaker": "narrator",
+   "hashes": {
+    "m4a": "3fb89f88d47f6ed7",
+    "ogg": "c7a40d87924211a0"
+   },
+   "from": "game:vo131.m4a"
+  }
+ },
+ "record": [
+  {
+   "key": "l01Narration",
+   "repo": "lesson",
+   "from": "vo022.m4a + vo022.ogg",
+   "id": "vo022",
+   "note": "renamed"
+  },
+  {
+   "key": "l02Narration",
+   "repo": "lesson",
+   "from": "vo023.m4a + vo023.ogg",
+   "id": "vo023",
+   "note": "renamed"
+  },
+  {
+   "key": "l03Narration",
+   "repo": "lesson",
+   "from": "vo024.m4a + vo024.ogg",
+   "id": "vo024",
+   "note": "renamed"
+  },
+  {
+   "key": "l04Narration",
+   "repo": "lesson",
+   "from": "vo025.m4a + vo025.ogg",
+   "id": "vo025",
+   "note": "renamed"
+  },
+  {
+   "key": "l05Prompt",
+   "repo": "lesson",
+   "from": "vo026.m4a + vo026.ogg",
+   "id": "vo026",
+   "note": "renamed"
+  },
+  {
+   "key": "l07Instruction",
+   "repo": "lesson",
+   "from": "vo065.m4a + vo065.ogg",
+   "id": "vo065",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu01Narration",
+   "repo": "lesson",
+   "from": "vo032.m4a + vo032.ogg",
+   "id": "vo032",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu01Success",
+   "repo": "lesson",
+   "from": "vo033.m4a + vo033.ogg",
+   "id": "vo033",
+   "note": "renamed"
+  },
+  {
+   "key": "l10Narration",
+   "repo": "lesson",
+   "from": "vo031.m4a + vo031.ogg",
+   "id": "vo031",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu02Success",
+   "repo": "lesson",
+   "from": "vo035.m4a + vo035.ogg",
+   "id": "vo035",
+   "note": "renamed"
+  },
+  {
+   "key": "l12Prompt",
+   "repo": "lesson",
+   "from": "vo037.m4a + vo037.ogg",
+   "id": "vo037",
+   "note": "renamed"
+  },
+  {
+   "key": "l13Narration",
+   "repo": "lesson",
+   "from": "vo038.m4a + vo038.ogg",
+   "id": "vo038",
+   "note": "renamed"
+  },
+  {
+   "key": "l15Narration",
+   "repo": "lesson",
+   "from": "vo040.m4a + vo040.ogg",
+   "id": "vo040",
+   "note": "renamed"
+  },
+  {
+   "key": "l17Instruction",
+   "repo": "lesson",
+   "from": "vo068.m4a + vo068.ogg",
+   "id": "vo068",
+   "note": "renamed"
+  },
+  {
+   "key": "l18Narration",
+   "repo": "lesson",
+   "from": "vo043.m4a + vo043.ogg",
+   "id": "vo043",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu03Narration",
+   "repo": "lesson",
+   "from": "vo044-v2.m4a + vo044-v2.ogg",
+   "id": "vo044",
+   "note": "renamed"
+  },
+  {
+   "key": "l19Prompt",
+   "repo": "lesson",
+   "from": "vo048.m4a + vo048.ogg",
+   "id": "vo048",
+   "note": "renamed"
+  },
+  {
+   "key": "l20Prompt",
+   "repo": "lesson",
+   "from": "vo049.m4a + vo049.ogg",
+   "id": "vo049",
+   "note": "renamed"
+  },
+  {
+   "key": "l22Narration",
+   "repo": "lesson",
+   "from": "vo051.m4a + vo051.ogg",
+   "id": "vo051",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu05Narration",
+   "repo": "lesson",
+   "from": "vo052.m4a + vo052.ogg",
+   "id": "vo052",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu05Success",
+   "repo": "lesson",
+   "from": "vo053.m4a + vo053.ogg",
+   "id": "vo053",
+   "note": "renamed"
+  },
+  {
+   "key": "recapLineScalene",
+   "repo": "lesson",
+   "from": "vo057.m4a + vo057.ogg",
+   "id": "vo057",
+   "note": "renamed"
+  },
+  {
+   "key": "recapLineIsosceles",
+   "repo": "lesson",
+   "from": "vo058.m4a + vo058.ogg",
+   "id": "vo058",
+   "note": "renamed"
+  },
+  {
+   "key": "recapLineEquilateral",
+   "repo": "lesson",
+   "from": "vo059.m4a + vo059.ogg",
+   "id": "vo059",
+   "note": "renamed"
+  },
+  {
+   "key": "recapLineAcute",
+   "repo": "lesson",
+   "from": "vo060-v2.m4a + vo060-v2.ogg",
+   "id": "vo060",
+   "note": "renamed"
+  },
+  {
+   "key": "recapLineRight",
+   "repo": "lesson",
+   "from": "vo061.m4a + vo061.ogg",
+   "id": "vo061",
+   "note": "renamed"
+  },
+  {
+   "key": "recapLineObtuse",
+   "repo": "lesson",
+   "from": "vo062.m4a + vo062.ogg",
+   "id": "vo062",
+   "note": "renamed"
+  },
+  {
+   "key": "recapNarration",
+   "repo": "lesson",
+   "from": "vo056.m4a + vo056.ogg",
+   "id": "vo056",
+   "note": "renamed"
+  },
+  {
+   "key": "recapClosing",
+   "repo": "lesson",
+   "from": "vo063.m4a + vo063.ogg",
+   "id": "vo063",
+   "note": "renamed"
+  },
+  {
+   "key": "l05Right",
+   "repo": "lesson",
+   "from": "vo072.m4a + vo072.ogg",
+   "id": "vo072",
+   "note": "renamed"
+  },
+  {
+   "key": "fbLengths",
+   "repo": "lesson",
+   "from": "vo073.m4a + vo073.ogg",
+   "id": "vo073",
+   "note": "renamed"
+  },
+  {
+   "key": "l06Narration",
+   "repo": "lesson",
+   "from": "vo074.m4a + vo074.ogg",
+   "id": "vo074",
+   "note": "renamed"
+  },
+  {
+   "key": "l07Narration",
+   "repo": "lesson",
+   "from": "vo075.m4a + vo075.ogg",
+   "id": "vo075",
+   "note": "renamed"
+  },
+  {
+   "key": "l07Success",
+   "repo": "lesson",
+   "from": "vo076.m4a + vo076.ogg",
+   "id": "vo076",
+   "note": "renamed"
+  },
+  {
+   "key": "l07Assisted",
+   "repo": "lesson",
+   "from": "vo077.m4a + vo077.ogg",
+   "id": "vo077",
+   "note": "renamed"
+  },
+  {
+   "key": "l08Narration",
+   "repo": "lesson",
+   "from": "vo078.m4a + vo078.ogg",
+   "id": "vo078",
+   "note": "renamed"
+  },
+  {
+   "key": "l09Narration",
+   "repo": "lesson",
+   "from": "vo079.m4a + vo079.ogg",
+   "id": "vo079",
+   "note": "renamed"
+  },
+  {
+   "key": "l09FindOut",
+   "repo": "lesson",
+   "from": "vo080.m4a + vo080.ogg",
+   "id": "vo080",
+   "note": "renamed"
+  },
+  {
+   "key": "l09Instruction",
+   "repo": "lesson",
+   "from": "vo081.m4a + vo081.ogg",
+   "id": "vo081",
+   "note": "renamed"
+  },
+  {
+   "key": "l09Success",
+   "repo": "lesson",
+   "from": "vo082.m4a + vo082.ogg",
+   "id": "vo082",
+   "note": "renamed"
+  },
+  {
+   "key": "l09Assisted",
+   "repo": "lesson",
+   "from": "vo083.m4a + vo083.ogg",
+   "id": "vo083",
+   "note": "renamed"
+  },
+  {
+   "key": "r01Narration",
+   "repo": "lesson",
+   "from": "vo084.m4a + vo084.ogg",
+   "id": "vo084",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu02Narration",
+   "repo": "lesson",
+   "from": "vo085.m4a + vo085.ogg",
+   "id": "vo085",
+   "note": "renamed"
+  },
+  {
+   "key": "t01Narration",
+   "repo": "lesson",
+   "from": "vo086.m4a + vo086.ogg",
+   "id": "vo086",
+   "note": "renamed"
+  },
+  {
+   "key": "t01Angles",
+   "repo": "lesson",
+   "from": "vo087.m4a + vo087.ogg",
+   "id": "vo087",
+   "note": "renamed"
+  },
+  {
+   "key": "l11Narration",
+   "repo": "lesson",
+   "from": "vo088.m4a + vo088.ogg",
+   "id": "vo088",
+   "note": "renamed"
+  },
+  {
+   "key": "fbCorrect",
+   "repo": "lesson",
+   "from": "vo089.m4a + vo089.ogg",
+   "id": "vo089",
+   "note": "renamed"
+  },
+  {
+   "key": "fbAngles",
+   "repo": "lesson",
+   "from": "vo090.m4a + vo090.ogg",
+   "id": "vo090",
+   "note": "renamed"
+  },
+  {
+   "key": "l14Narration",
+   "repo": "lesson",
+   "from": "vo039-v2.m4a + vo039-v2.ogg",
+   "id": "vo039",
+   "note": "renamed"
+  },
+  {
+   "key": "l15Success",
+   "repo": "lesson",
+   "from": "vo091.m4a + vo091.ogg",
+   "id": "vo091",
+   "note": "renamed"
+  },
+  {
+   "key": "l15Assisted",
+   "repo": "lesson",
+   "from": "vo092.m4a + vo092.ogg",
+   "id": "vo092",
+   "note": "renamed"
+  },
+  {
+   "key": "l16Narration",
+   "repo": "lesson",
+   "from": "vo041-v2.m4a + vo041-v2.ogg",
+   "id": "vo041",
+   "note": "renamed"
+  },
+  {
+   "key": "l17Success",
+   "repo": "lesson",
+   "from": "vo093.m4a + vo093.ogg",
+   "id": "vo093",
+   "note": "renamed"
+  },
+  {
+   "key": "l17Assisted",
+   "repo": "lesson",
+   "from": "vo094.m4a + vo094.ogg",
+   "id": "vo094",
+   "note": "renamed"
+  },
+  {
+   "key": "r02Narration",
+   "repo": "lesson",
+   "from": "vo095-v2.m4a + vo095-v2.ogg",
+   "id": "vo095",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu03Wrong",
+   "repo": "lesson",
+   "from": "vo097-v2.m4a + vo097-v2.ogg",
+   "id": "vo097",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu04Narration",
+   "repo": "lesson",
+   "from": "vo098.m4a + vo098.ogg",
+   "id": "vo098",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu04Success",
+   "repo": "lesson",
+   "from": "vo099-v2.m4a + vo099-v2.ogg",
+   "id": "vo099",
+   "note": "renamed"
+  },
+  {
+   "key": "l19Right",
+   "repo": "lesson",
+   "from": "vo100.m4a + vo100.ogg",
+   "id": "vo100",
+   "note": "renamed"
+  },
+  {
+   "key": "l20Right",
+   "repo": "lesson",
+   "from": "vo101.m4a + vo101.ogg",
+   "id": "vo101",
+   "note": "renamed"
+  },
+  {
+   "key": "l21Narration",
+   "repo": "lesson",
+   "from": "vo050.m4a + vo050.ogg",
+   "id": "vo050",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu06Narration",
+   "repo": "lesson",
+   "from": "vo102.m4a + vo102.ogg",
+   "id": "vo102",
+   "note": "renamed"
+  },
+  {
+   "key": "fbBoth",
+   "repo": "lesson",
+   "from": "vo103.m4a + vo103.ogg",
+   "id": "vo103",
+   "note": "renamed"
+  },
+  {
+   "key": "summaryFrames",
+   "repo": "lesson",
+   "from": "vo104.m4a + vo104.ogg",
+   "id": "vo104",
+   "note": "renamed"
+  },
+  {
+   "key": "summaryBuild",
+   "repo": "lesson",
+   "from": "vo105.m4a + vo105.ogg",
+   "id": "vo105",
+   "note": "renamed"
+  },
+  {
+   "key": "fbRetry",
+   "repo": "lesson",
+   "from": "vo106.m4a + vo106.ogg",
+   "id": "vo106",
+   "note": "renamed"
+  },
+  {
+   "key": "fbAssist",
+   "repo": "lesson",
+   "from": "vo107.m4a + vo107.ogg",
+   "id": "vo107",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu03Success",
+   "repo": "lesson",
+   "from": "vo096.m4a + vo096.ogg",
+   "id": "vo096",
+   "note": "renamed"
+  },
+  {
+   "key": "l07Explain",
+   "repo": "lesson",
+   "from": "vo109.m4a + vo109.ogg",
+   "id": "vo109",
+   "note": "renamed"
+  },
+  {
+   "key": "l09Explain",
+   "repo": "lesson",
+   "from": "vo110.m4a + vo110.ogg",
+   "id": "vo110",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu02Assisted",
+   "repo": "lesson",
+   "from": "vo111.m4a + vo111.ogg",
+   "id": "vo111",
+   "note": "renamed"
+  },
+  {
+   "key": "l15Explain",
+   "repo": "lesson",
+   "from": "vo112.m4a + vo112.ogg",
+   "id": "vo112",
+   "note": "renamed"
+  },
+  {
+   "key": "l17Explain",
+   "repo": "lesson",
+   "from": "vo113.m4a + vo113.ogg",
+   "id": "vo113",
+   "note": "renamed"
+  },
+  {
+   "key": "cfu04Assisted",
+   "repo": "lesson",
+   "from": "vo114.m4a + vo114.ogg",
+   "id": "vo114",
+   "note": "renamed"
+  },
+  {
+   "key": "introBridge",
+   "repo": "lesson",
+   "from": "vo115.m4a + vo115.ogg",
+   "id": "vo115",
+   "note": "renamed"
+  },
+  {
+   "key": "introFrames",
+   "repo": "lesson",
+   "from": "vo116.m4a + vo116.ogg",
+   "id": "vo116",
+   "note": "renamed"
+  },
+  {
+   "key": "huddlePlan",
+   "repo": "lesson",
+   "from": "vo118.m4a + vo118.ogg",
+   "id": "vo118",
+   "note": "renamed"
+  },
+  {
+   "key": "huddleFull",
+   "repo": "lesson",
+   "from": "vo119.m4a + vo119.ogg",
+   "id": "vo119",
+   "note": "renamed"
+  },
+  {
+   "key": "huddleSame",
+   "repo": "lesson",
+   "from": "vo120.m4a + vo120.ogg",
+   "id": "vo120",
+   "note": "renamed"
+  },
+  {
+   "key": "huddleStudy",
+   "repo": "lesson",
+   "from": "vo121-v2.m4a + vo121-v2.ogg",
+   "id": "vo121",
+   "note": "renamed"
+  },
+  {
+   "key": "l15Instruction",
+   "repo": "lesson",
+   "from": "vo122.m4a + vo122.ogg",
+   "id": "vo122",
+   "note": "renamed"
+  },
+  {
+   "key": "l17Narration",
+   "repo": "lesson",
+   "from": "vo042-v2.m4a + vo042-v2.ogg",
+   "id": "vo042",
+   "note": "renamed"
+  },
+  {
+   "key": "howToPlayIntro",
+   "repo": "game",
+   "from": "vo132.m4a + vo132.ogg",
+   "id": "vo132",
+   "note": "renamed"
+  },
+  {
+   "key": "howToPlayStepMove",
+   "repo": "game",
+   "from": "vo133.m4a + vo133.ogg",
+   "id": "vo133",
+   "note": "renamed"
+  },
+  {
+   "key": "howToPlayStepPick",
+   "repo": "game",
+   "from": "vo134.m4a + vo134.ogg",
+   "id": "vo134",
+   "note": "renamed"
+  },
+  {
+   "key": "howToPlayStepPlace",
+   "repo": "game",
+   "from": "vo135.m4a + vo135.ogg",
+   "id": "vo135",
+   "note": "renamed"
+  },
+  {
+   "key": "task2Instruction",
+   "repo": "game",
+   "from": "vo137.m4a + vo137.ogg",
+   "id": "vo137",
+   "note": "renamed"
+  },
+  {
+   "key": "task4Instruction",
+   "repo": "game",
+   "from": "vo138.m4a + vo138.ogg",
+   "id": "vo138",
+   "note": "renamed"
+  },
+  {
+   "key": "gameCorrect",
+   "repo": "game",
+   "from": "vo139.m4a + vo139.ogg",
+   "id": "vo139",
+   "note": "renamed"
+  },
+  {
+   "key": "gameIncorrect",
+   "repo": "game",
+   "from": "vo140.m4a + vo140.ogg",
+   "id": "vo140",
+   "note": "renamed"
+  },
+  {
+   "key": "completeBanner",
+   "repo": "game",
+   "from": "vo141.m4a + vo141.ogg",
+   "id": "vo141",
+   "note": "renamed"
+  },
+  {
+   "key": "completeCheer",
+   "repo": "game",
+   "from": "vo142.m4a + vo142.ogg",
+   "id": "vo142",
+   "note": "renamed"
+  },
+  {
+   "key": "completeBuilderLine",
+   "repo": "game",
+   "from": "vo143.m4a + vo143.ogg",
+   "id": "vo143",
+   "note": "renamed"
+  },
+  {
+   "key": "introBridge",
+   "repo": "game",
+   "from": "vo115.m4a",
+   "note": "byte-identical to the copy already taken: deduplicated"
+  },
+  {
+   "key": "introFrames",
+   "repo": "game",
+   "from": "vo116.m4a",
+   "note": "byte-identical to the copy already taken: deduplicated"
+  },
+  {
+   "key": "task1Instruction",
+   "repo": "game",
+   "from": "vo021.m4a + vo021.ogg",
+   "id": "vo021",
+   "note": "renamed"
+  },
+  {
+   "key": "task3Instruction",
+   "repo": "game",
+   "from": "vo117.m4a + vo117.ogg",
+   "id": "vo117",
+   "note": "renamed"
+  },
+  {
+   "key": "task5Instruction",
+   "repo": "game",
+   "from": "vo118.m4a + vo118.ogg",
+   "id": "vo118",
+   "note": "renamed"
+  },
+  {
+   "key": "task6Instruction",
+   "repo": "game",
+   "from": "vo119.m4a + vo119.ogg",
+   "id": "vo119",
+   "note": "renamed"
+  },
+  {
+   "key": "observeEquilateral",
+   "repo": "game",
+   "from": "vo120.m4a + vo120.ogg",
+   "id": "vo120",
+   "note": "renamed"
+  },
+  {
+   "key": "observeIsosceles",
+   "repo": "game",
+   "from": "vo121.m4a + vo121.ogg",
+   "id": "vo121",
+   "note": "renamed"
+  },
+  {
+   "key": "observeScalene",
+   "repo": "game",
+   "from": "vo122.m4a + vo122.ogg",
+   "id": "vo122",
+   "note": "renamed"
+  },
+  {
+   "key": "observeAcute",
+   "repo": "game",
+   "from": "vo123.m4a + vo123.ogg",
+   "id": "vo123",
+   "note": "renamed"
+  },
+  {
+   "key": "observeRight",
+   "repo": "game",
+   "from": "vo124.m4a + vo124.ogg",
+   "id": "vo124",
+   "note": "renamed"
+  },
+  {
+   "key": "observeObtuse",
+   "repo": "game",
+   "from": "vo125.m4a + vo125.ogg",
+   "id": "vo125",
+   "note": "renamed"
+  },
+  {
+   "key": "needIsosceles",
+   "repo": "game",
+   "from": "vo126.m4a + vo126.ogg",
+   "id": "vo126",
+   "note": "renamed"
+  },
+  {
+   "key": "needEquilateral",
+   "repo": "game",
+   "from": "vo127.m4a + vo127.ogg",
+   "id": "vo127",
+   "note": "renamed"
+  },
+  {
+   "key": "needScalene",
+   "repo": "game",
+   "from": "vo128.m4a + vo128.ogg",
+   "id": "vo128",
+   "note": "renamed"
+  },
+  {
+   "key": "needAcute",
+   "repo": "game",
+   "from": "vo129.m4a + vo129.ogg",
+   "id": "vo129",
+   "note": "renamed"
+  },
+  {
+   "key": "needRight",
+   "repo": "game",
+   "from": "vo130.m4a + vo130.ogg",
+   "id": "vo130",
+   "note": "renamed"
+  },
+  {
+   "key": "needObtuse",
+   "repo": "game",
+   "from": "vo131.m4a + vo131.ogg",
+   "id": "vo131",
+   "note": "renamed"
+  }
+ ],
+ "dropped": [
+  {
+   "repo": "lesson",
+   "text": "Great work! Now you can tell every triangle apart.",
+   "clip": "vo117.m4a",
+   "why": "the standalone lesson ending (LEARNING_COPY.done); the integrated journey goes on to the game instead"
+  }
+ ]
+}

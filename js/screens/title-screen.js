@@ -34,6 +34,8 @@ const CAST = [
   { who: 'builder', feet: [215, 1062], width: 217, aspect: 1.835, foot: 0.447 },
 ];
 
+const PLAY_POP_MS = 1650;          // Play pops up after the sign has landed and hopped (css/components.css, same delay)
+
 export function createTitleScreen({ els, audio, voice, camera, builder, screenManager, startScreen = null, titleArtSrc = titleArt(false), whenSiteReady = async () => {}, onPlay = () => {} }) {
   let root = null;
   let sign = null;
@@ -117,7 +119,9 @@ export function createTitleScreen({ els, audio, voice, camera, builder, screenMa
         const next = typeof startScreen === 'function' ? startScreen() : { name: startScreen ?? 'intro' };
         screenManager.goWhenReady(next.name, next.payload, { fromScreen: 'title' });
       });
-      setTimeout(() => root?.classList.remove('is-entering'), 2400);   // after Play's pop (it waits for the sign)
+      // Play pops up once the sign has landed (css: the pop's delay is PLAY_POP_MS) and can be pressed from then on.
+      setTimeout(() => root?.classList.add('is-play-ready'), prefersReducedMotion() ? 0 : PLAY_POP_MS);
+      setTimeout(() => root?.classList.remove('is-entering'), 2400);
       button.focus({ preventScroll: true });
     },
     async exit() {

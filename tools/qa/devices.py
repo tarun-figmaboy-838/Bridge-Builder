@@ -13,7 +13,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(__file__))
-from cdp import start_static_server  # noqa: E402
+from cdp import HITTABLE, start_static_server  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -121,6 +121,10 @@ def run_device(pw, name, engine, width, height, dpr, touch):
         raise TimeoutError("could not lower the claw into place")
 
     def press(selector):
+        try:                                   # as a player would: once it can take the tap (Play pops up late)
+            page.wait_for_function(HITTABLE % repr(selector), timeout=5000)
+        except Exception:
+            pass
         if touch:
             page.locator(selector).first.tap(timeout=15000, force=True)
         else:

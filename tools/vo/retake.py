@@ -7,6 +7,8 @@ It runs the lesson repository's voice tools, read only (nothing there is written
 with the tool Python that folder's clone.py sets up (Chatterbox + faster-whisper):
     ~/.cache/learning-triangle-voice/venv/bin/python tools/vo/retake.py cfu01Success recapLineAcute ...
     ... --takes 4      takes per line (default 3)       --seed 2000   other takes than the last run's
+    ... --tighten KEY ...   no new take: cuts long pauses between a clip's sentences (and times its caption again)
+    ... --times KEY ...     no new take: only times a clip's caption again
 
 For each key (its line is the English text in locales/locales.json):
   1. TAKES takes are recorded, each with its own seed;
@@ -60,6 +62,9 @@ NUMBERS = {"two": "2", "three": "3", "ninety": "90", "summarise": "summarize",
            "scaleen": "scalene"}             # Whisper spells a rare word as it is said: "scaleen" is "scalene" said right
 PAUSE_MS = 70           # a pause inside a joined word ("acute ... angled") is cut to this much room tone
 FADE_MS = 10
+PEAK = 0.89             # loudest sample (-1 dBFS): a louder take is turned down, never cut flat (clipping)
+LONG_PAUSE_MS = 800     # --tighten: a pause between a line's sentences longer than this drags...
+SENTENCE_PAUSE_MS = 450 # ...and is cut to this
 
 
 def words_of(text):
@@ -133,8 +138,8 @@ def inner_gaps(path, caption, heard):
     return gaps
 
 
-def close_gaps(wav_path, gaps, clip):
-    """Cuts each pause longer than PAUSE_MS down to PAUSE_MS of its own room tone (a short crossfade at the join),
+def close_gaps(wav_path, gaps, clip, keep_ms=PAUSE_MS):
+    """Cuts each pause longer than keep_ms down to keep_ms of its own room tone (a short crossfade at the join),
     then writes clip (.m4a) and its .ogg twin again from the cut WAV."""
     import numpy as np
     import soundfile
@@ -143,16 +148,48 @@ def close_gaps(wav_path, gaps, clip):
     fade = int(rate * FADE_MS / 1000)
     for start, end in sorted(gaps, reverse=True):
         a, b = int(rate * start / 1000), int(rate * end / 1000)
-        if b - a <= int(rate * PAUSE_MS / 1000):
+        if b - a <= int(rate * keep_ms / 1000):
             continue
-        keep = int(rate * PAUSE_MS / 2000)
+        keep = int(rate * keep_ms / 2000)
         cut_from, cut_to = a + keep, b - keep          # keep the pause's first and last PAUSE_MS / 2
         ramp = np.linspace(0, 1, fade, dtype=np.float32)
         joined = samples[cut_from - fade:cut_from] * (1 - ramp) + samples[cut_to - fade:cut_to] * ramp
         samples = np.concatenate([samples[:cut_from - fade], joined, samples[cut_to:]])
-    soundfile.write(wav_path, samples, rate, subtype="PCM_16")
+    soundfile.write(wav_path, under_peak(samples), rate, subtype="PCM_16")
     subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "64000", wav_path, clip], check=True, capture_output=True)
     clone.to_ogg(clip)
+
+
+def under_peak(samples):
+    """Turned down so its loudest sample is PEAK at most (AAC adds a little on top): never clipped flat."""
+    import numpy as np
+
+    peak = float(np.abs(samples).max()) if len(samples) else 0
+    return (samples * (PEAK / peak)).astype(np.float32) if peak > PEAK else samples
+
+
+def onset_ms(path):
+    """When the voice is first heard in the clip (ms): its first 10 ms above 3 % of the loudest."""
+    import numpy as np
+    import soundfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, "o.wav")
+        clone.decode_wav(path, wav, 24000)
+        samples, rate = soundfile.read(wav, dtype="float32")
+    hop = rate // 100
+    env = np.array([np.sqrt(np.mean(samples[i:i + hop] ** 2)) for i in range(0, len(samples) - hop, hop)])
+    return int(np.nonzero(env > 0.03 * env.max())[0][0] * 10)
+
+
+def caption_times(caption, clip):
+    """When each caption word starts (ms): the lesson's word timing, the first word never after the voice begins
+    (a soft "S" can fall under its loudness threshold: "Splash!" showed half a second after it was heard)."""
+    times = word_times(caption, voiced_regions(envelope(clip)))
+    start = onset_ms(clip)
+    if times and times[0] - start > 150:
+        times[0] = start
+    return times
 
 
 def transcribe(whisper, path):
@@ -186,7 +223,7 @@ def speak(model, reference, voice, text, clip, work, style, seed):
     if lift != 1.0:
         count = int(len(samples) / lift)
         samples = np.interp(np.linspace(0, len(samples) - 1, count), np.arange(len(samples)), samples).astype(np.float32)
-    samples = clone.trim(samples, model.sr)
+    samples = under_peak(clone.trim(samples, model.sr))
     wav_path = os.path.join(work, os.path.basename(clip) + ".wav")
     with wave.open(wav_path, "wb") as handle:
         handle.setnchannels(1)
@@ -221,11 +258,43 @@ def write_entry(path, key, line):
     open(path, "w", encoding="utf-8").write(source)
 
 
+def tidy(keys, english, source, tighten):
+    """Keeps each clip's recorded voice. --tighten: a pause between its sentences longer than LONG_PAUSE_MS (it drags:
+    "That's correct! ... Two sides are equal.") is cut to SENTENCE_PAUSE_MS, and the clip gets a new version;
+    --times: only its caption word times are measured again."""
+    for key in keys:
+        clip = os.path.join(VO_DIR, f"{key}.m4a")
+        if tighten:
+            entry = manifest_entry(source, key)
+            regions = voiced_regions(envelope(clip))
+            gaps = [(end, start) for (_, end), (start, _) in zip(regions, regions[1:]) if start - end > LONG_PAUSE_MS]
+            if not gaps:
+                print(f"{key}: no long pause")
+            else:
+                with tempfile.TemporaryDirectory() as work:
+                    wav, out = os.path.join(work, f"{key}.wav"), os.path.join(work, f"{key}.m4a")
+                    clone.decode_wav(clip, wav, 24000)
+                    close_gaps(wav, gaps, out, keep_ms=SENTENCE_PAUSE_MS)
+                    for ext in ("m4a", "ogg"):
+                        shutil.copyfile(out[:-4] + "." + ext, os.path.join(VO_DIR, f"{key}.{ext}"))
+                version = int(entry.get("v", 1)) + 1
+                write_entry(LINES_JS, key, f"  {key}: Object.freeze({{ seconds: {seconds_of(clip)}, speaker: '{entry['speaker']}', v: {version} }}),")
+                source = open(LINES_JS, encoding="utf-8").read()
+                print(f"{key} (v{version}): pauses {[b - a for a, b in gaps]} ms cut to {SENTENCE_PAUSE_MS} ms, now {seconds_of(clip)} s")
+        times = caption_times(english[key], clip)
+        write_entry(TIMES_JS, key, f"  {key}: [{', '.join(str(t) for t in times)}],")
+        print(f"{key}: word times {times}")
+
+
 def main():
     import torch
     from faster_whisper import WhisperModel
 
     args = sys.argv[1:]
+    if "--tighten" in args or "--times" in args:
+        keys = [a for a in args if not a.startswith("--")]
+        tidy(keys, json.load(open(LOCALES, encoding="utf-8"))["en"], open(LINES_JS, encoding="utf-8").read(), "--tighten" in args)
+        return
     takes = int(args[args.index("--takes") + 1]) if "--takes" in args else 3
     seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 1000
     keys = [a for i, a in enumerate(args) if not a.startswith("--") and (i == 0 or args[i - 1] not in ("--takes", "--seed"))]
@@ -268,7 +337,7 @@ def main():
                 shutil.copyfile(clip[:-4] + "." + ext, os.path.join(VO_DIR, f"{key}.{ext}"))
             version = int(entry.get("v", 1)) + 1
             write_entry(LINES_JS, key, f"  {key}: Object.freeze({{ seconds: {verdict['seconds']}, speaker: '{speaker}', v: {version} }}),")
-            times = word_times(caption, voiced_regions(envelope(os.path.join(VO_DIR, f"{key}.m4a"))))
+            times = caption_times(caption, os.path.join(VO_DIR, f"{key}.m4a"))
             write_entry(TIMES_JS, key, f"  {key}: [{', '.join(str(t) for t in times)}],")
             source = open(LINES_JS, encoding="utf-8").read()
             report.append({"key": key, "line": caption, "said": said(caption, key), "before": before, "after": verdict,

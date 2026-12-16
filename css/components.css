@@ -401,11 +401,12 @@
 /* Pressed: a squash, a spring past full size and a bright flash, then it steps aside for the push in. */
 .title-scene .start-button.is-pressed { animation: play-press 420ms cubic-bezier(0.3, 0.9, 0.4, 1) both; }
 .title-scene .start-button.is-pressed::after { animation: play-shine-now 420ms ease-out both; }
-@media (prefers-reduced-motion: reduce) { .title-scene .start-button, .title-scene .start-button::after, .title-scene .start-button.is-pressed, .title-scene .start-button.is-pressed::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .title-scene .start-button, .title-scene .start-button::after, .title-scene .start-button.is-pressed, .title-scene .start-button.is-pressed::after, .title-scene.is-entering .start-button { animation: none; } }
 .title-scene .start-button:focus-visible { outline: none; transform: scale(1.05); }
 /* Entry: the site settles, the sign is dropped onto the deck (title-sign.js), then Play pops in. */
 .title-scene.is-entering .title-scene__view { animation: title-settle 1400ms var(--ease-out) both; }
-.title-scene.is-entering .start-button { animation: title-play-pop 520ms var(--ease-back) 1650ms both; pointer-events: none; }   /* after the sign has landed and hopped */
+.title-scene.is-entering .start-button { animation: title-play-pop 520ms var(--ease-back) 1650ms both; }   /* after the sign has landed and hopped */
+.title-scene:not(.is-play-ready) .start-button { pointer-events: none; }   /* pressable once it pops up (PLAY_POP_MS, title-screen.js) */
 /* Play: the camera pushes in on the bare deck; the sign and Play step aside (the crew stay in the scene). */
 .title-scene.is-pushing .title-scene__view { transform: scale(1.6); transition: transform 1100ms cubic-bezier(0.55, 0, 0.25, 1); }
 .title-scene.is-pushing .title-mark { opacity: 0; transform: translateY(-40px); transition: opacity 400ms, transform 500ms var(--ease-in); }

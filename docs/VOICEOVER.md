@@ -2,7 +2,7 @@
 
 Every spoken line has one recorded clip, named by its text key: `assets/VO/en/<key>.ogg` (Ogg Opus) and `assets/VO/en/<key>.m4a` (AAC). The English text is in `locales/locales.json` under the same key, so a line and its clip can never drift apart. Both source projects' clips were kept as recorded, renamed to their keys, with byte-identical duplicates merged (the full record is `docs/vo-map.json`), except the lines re-recorded on 16 Dec 2026 (see **Re-recorded** below).
 
-111 clips: 3.06 MB as Ogg, 3.91 MB as AAC. A browser downloads only one format.
+111 clips: 3.05 MB as Ogg, 3.9 MB as AAC. A browser downloads only one format.
 
 **Formats.** The page plays the Ogg where the browser plays Opus. The production page is marked `<html data-vo-ogg>` and the voice manager checks `canPlayType`. Elsewhere, such as Safari, it plays the AAC. MP3 is not shipped: every target browser plays one of the two. This deviates from the localisation skill's `.webm`: Ogg Opus and AAC are what the two source projects had recorded and verified, and `.webm` would have meant re-encoding them all.
 
@@ -30,19 +30,29 @@ was cut to 70 ms, and the take kept says the line word for word (one L14 take sa
 triangle" and was dropped). A re-recorded clip has a version `v` in `vo-lines.js`: its URL carries `?v=`, so a
 browser that kept the old clip fetches the new one.
 
+A take is scaled to peak at 0.89 of full scale before it is encoded, so loud words do not clip. `retake.py --tighten KEY`
+shortens a long pause between sentences in a clip already recorded (to 0.45 s), and `retake.py --times KEY` only re-times
+its caption words; neither loads the voice model.
+
 | Key | What changed |
 |---|---|
-| `huddleTypes` | new: the builder's answer before "Let's study them." (user, 16 Dec) |
+| `huddleTypes` | new: the builder's answer before "Let's study them." (user, 16 Dec); recorded again kept under full scale, so the peaks no longer clip |
 | `huddleStudy` | was "No! Let's study them."; the "No!" moved to huddleTypes |
 | `cfu01Success` | said as a cheer (pitch range 12.4 → 16.8 semitones) |
 | `recapLineAcute` | "Acute-angled" was swallowed (Whisper heard only the rule); said in full, no pause |
-| `recapLineObtuse` | "Obtuse" sounded like "Optus", with a long pause; said in full |
-| `recapLineScalene` | "Scalene" sounded like "scaling" |
+| `recapLineObtuse` | "Obtuse" sounded like "Optus", with a long pause; said in full; recorded again kept under full scale, so the peaks no longer clip |
+| `recapLineScalene` | "Scalene" sounded like "scaling"; recorded again kept under full scale, so the peaks no longer clip |
 | `l14Narration` | a 0.2 s pause inside "acute-angled" (the name tag's line) cut out |
-| `r02Narration` | the pauses inside "acute-angled", "right-angled" and "obtuse-angled" cut out |
+| `r02Narration` | the pauses inside "acute-angled", "right-angled" and "obtuse-angled" cut out; recorded again kept under full scale, so the peaks no longer clip |
 | `fbLengths` | "lengths" sounded like "lens" |
-| `huddlePlan` | "team" sounded like "Ting" |
-| `hintMissedSpot` | new: the water-miss line in the game (narrator), had no clip |
+| `huddlePlan` | "team" sounded like "Ting"; recorded again kept under full scale, so the peaks no longer clip |
+| `hintMissedSpot` | new: the water-miss line in the game (narrator), had no clip; its caption now starts with the voice |
+| `l20Prompt` | was "What type is this triangle by its angles?"; now matches L19's "What type of triangle is this by its sides?" |
+| `completeBanner` | a 0.9 s pause after "Excellent work!" tightened to 0.45 s |
+| `l13Narration` | a 1.1 s pause between the sentences tightened to 0.45 s |
+| `l19Right` | a 1.0 s pause after "That's correct!" tightened to 0.45 s |
+| `l20Right` | a 0.9 s pause after "That's correct!" tightened to 0.45 s |
+| `recapLineEquilateral` | a 0.9 s pause after "Equilateral." tightened to 0.45 s |
 
 ## Dropped
 
@@ -66,7 +76,7 @@ browser that kept the old clip fetches the new one.
 | `cfu05Narration` | builder | Classify the triangle. | 2.02 | lesson:vo052.m4a |
 | `cfu05Success` | builder | Correct! This triangle is scalene and obtuse-angled. | 5.3 | lesson:vo053.m4a |
 | `cfu06Narration` | builder | Label each triangle by its sides and its angles. | 4.35 | lesson:vo102.m4a |
-| `completeBanner` | narrator | Excellent work! Our bridge is complete. | 3.47 | game:vo141.m4a |
+| `completeBanner` | narrator | Excellent work! Our bridge is complete. | 3 | pause tightened 16 Dec 2026 (v2) |
 | `completeBuilderLine` | builder | The bridge is complete! Now the people of both towns can visit each other! | 6.69 | game:vo143.m4a |
 | `completeCheer` | narrator | BRIDGE BUILT! Great work, Engineer! | 2.98 | game:vo142.m4a |
 | `fbAngles` | builder | Not quite. Compare each angle with 90°. | 4.28 | lesson:vo090.m4a |
@@ -83,10 +93,10 @@ browser that kept the old clip fetches the new one.
 | `howToPlayStepPick` | narrator | Pick the triangle | 1.51 | game:vo134.m4a |
 | `howToPlayStepPlace` | narrator | Place it on the bridge | 1.7 | game:vo135.m4a |
 | `huddleFull` | left | Wow, it's full of triangles! | 2.78 | lesson:vo119.m4a |
-| `huddlePlan` | builder | Here's the plan for our bridge, team. | 3.14 | re-recorded 16 Dec 2026 (v2) |
+| `huddlePlan` | builder | Here's the plan for our bridge, team. | 3.14 | re-recorded 16 Dec 2026 (v3) |
 | `huddleSame` | right | Are all the triangles the same? | 2.14 | lesson:vo120.m4a |
 | `huddleStudy` | builder | Let's study them. | 1.63 | re-recorded 16 Dec 2026 (v2) |
-| `huddleTypes` | builder | No! They're all different types. | 3.24 | recorded 16 Dec 2026 (v2) |
+| `huddleTypes` | builder | No! They're all different types. | 3.24 | recorded 16 Dec 2026 (v3) |
 | `introBridge` | builder | We've got a bridge to build! | 1.88 | lesson:vo115.m4a |
 | `introFrames` | builder | We'll use these triangular frames to build it. | 4.13 | lesson:vo116.m4a |
 | `l01Narration` | builder | This is a triangle. | 2.24 | lesson:vo022.m4a |
@@ -111,7 +121,7 @@ browser that kept the old clip fetches the new one.
 | `l10Narration` | builder | A triangle with all three sides equal is called an equilateral triangle. | 6.28 | lesson:vo031.m4a |
 | `l11Narration` | builder | Let's measure them. | 1.61 | lesson:vo088.m4a |
 | `l12Prompt` | builder | What do you notice about the angles? | 2.89 | lesson:vo037.m4a |
-| `l13Narration` | builder | All three angles are less than 90°. So they are acute angles. | 7.07 | lesson:vo038.m4a |
+| `l13Narration` | builder | All three angles are less than 90°. So they are acute angles. | 6.46 | pause tightened 16 Dec 2026 (v2) |
 | `l14Narration` | builder | A triangle which has 3 acute angles is called an acute-angled triangle. | 7.13 | re-recorded 16 Dec 2026 (v3) |
 | `l15Assisted` | builder | Now one angle is 90°. | 3.27 | lesson:vo092.m4a |
 | `l15Explain` | builder | I moved this vertex until one corner became a square corner. | 4.54 | lesson:vo112.m4a |
@@ -126,9 +136,9 @@ browser that kept the old clip fetches the new one.
 | `l17Success` | builder | Great job! That angle is greater than 90°. | 4.67 | lesson:vo093.m4a |
 | `l18Narration` | builder | A triangle with one angle greater than 90° is called an obtuse-angled triangle. | 6.85 | lesson:vo043.m4a |
 | `l19Prompt` | builder | What type of triangle is this by its sides? | 4.14 | lesson:vo048.m4a |
-| `l19Right` | builder | That's correct! Two sides are equal. | 3.83 | lesson:vo100.m4a |
-| `l20Prompt` | builder | What type is this triangle by its angles? | 3.78 | lesson:vo049.m4a |
-| `l20Right` | builder | That's correct! One angle is 90°. | 4.48 | lesson:vo101.m4a |
+| `l19Right` | builder | That's correct! Two sides are equal. | 3.25 | pause tightened 16 Dec 2026 (v2) |
+| `l20Prompt` | builder | What type of triangle is this by its angles? | 3.92 | re-recorded 16 Dec 2026 (v2) |
+| `l20Right` | builder | That's correct! One angle is 90°. | 4.02 | pause tightened 16 Dec 2026 (v2) |
 | `l21Narration` | builder | This triangle is both isosceles and right-angled. | 4.8 | lesson:vo050.m4a |
 | `l22Narration` | builder | So a triangle can be classified by both its sides and its angles. | 6.41 | lesson:vo051.m4a |
 | `needAcute` | narrator | We need an acute-angled triangle. | 2.8 | game:vo129.m4a |
@@ -144,14 +154,14 @@ browser that kept the old clip fetches the new one.
 | `observeRight` | narrator | This is a right-angled triangle. | 2.56 | game:vo124.m4a |
 | `observeScalene` | narrator | This is a scalene triangle. | 2.31 | game:vo122.m4a |
 | `r01Narration` | builder | Based on the lengths of its sides, a triangle can be scalene, isosceles or equilateral. | 6.56 | lesson:vo084.m4a |
-| `r02Narration` | builder | Based on its angles, a triangle can be acute-angled, right-angled or obtuse-angled. | 6.61 | re-recorded 16 Dec 2026 (v3) |
+| `r02Narration` | builder | Based on its angles, a triangle can be acute-angled, right-angled or obtuse-angled. | 6.53 | re-recorded 16 Dec 2026 (v4) |
 | `recapClosing` | builder | A triangle can be classified by both its sides and its angles. | 5.25 | lesson:vo063.m4a |
 | `recapLineAcute` | builder | Acute-angled. All angles are less than 90°. | 4.35 | re-recorded 16 Dec 2026 (v3) |
-| `recapLineEquilateral` | builder | Equilateral. All three sides are equal. | 4.23 | lesson:vo059.m4a |
+| `recapLineEquilateral` | builder | Equilateral. All three sides are equal. | 3.77 | pause tightened 16 Dec 2026 (v2) |
 | `recapLineIsosceles` | builder | Isosceles. Two sides are equal. | 3.3 | lesson:vo058.m4a |
-| `recapLineObtuse` | builder | Obtuse-angled. One angle is greater than 90°. | 4.44 | re-recorded 16 Dec 2026 (v3) |
+| `recapLineObtuse` | builder | Obtuse-angled. One angle is greater than 90°. | 4.44 | re-recorded 16 Dec 2026 (v4) |
 | `recapLineRight` | builder | Right-angled. One angle is 90°. | 4.27 | lesson:vo061.m4a |
-| `recapLineScalene` | builder | Scalene. All sides are different. | 2.96 | re-recorded 16 Dec 2026 (v3) |
+| `recapLineScalene` | builder | Scalene. All sides are different. | 2.96 | re-recorded 16 Dec 2026 (v4) |
 | `recapNarration` | builder | Let's summarise what we learned. | 2.49 | lesson:vo056.m4a |
 | `summaryBuild` | builder | Now you know them all. Let's build the bridge! | 3.94 | lesson:vo105.m4a |
 | `summaryFrames` | builder | Bridges are built from triangle frames. | 3.57 | lesson:vo104.m4a |

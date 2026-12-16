@@ -11,6 +11,13 @@ import time
 from playwright.sync_api import sync_playwright
 
 
+# Clicks land only where a player's tap would: the element must be what the page hit-tests at its centre (not
+# hidden under another element, not pointer-events: none while it is still coming in, like the title's Play).
+HITTABLE = ("(() => { const el = document.querySelector(%s); if (!el) return false; const r = el.getBoundingClientRect();"
+            " const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);"
+            " return !!hit && (hit === el || el.contains(hit)); })()")
+
+
 class PlaywrightPage:
     def __init__(self, page, viewport):
         self.page = page
@@ -53,7 +60,10 @@ class PlaywrightPage:
             "(() => { const el = document.querySelector(%r); if (!el) return null; const r = el.getBoundingClientRect();"
             " return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; })()" % selector)
 
-    def click_selector(self, selector):
+    def click_selector(self, selector, wait=5.0):
+        deadline = time.time() + wait        # up to `wait` s for it to take the click (then it is clicked anyway)
+        while time.time() < deadline and not self.evaluate(HITTABLE % repr(selector), await_promise=False):
+            self.pump(0.1)
         rect = self.rect(selector)
         if not rect:
             raise RuntimeError(f"no element for {selector}")

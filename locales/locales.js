@@ -211,7 +211,7 @@
   "cfu04Assisted": "One 90° angle makes it right-angled.",
   "l19Prompt": "What type of triangle is this by its sides?",
   "l19Right": "That's correct! Two sides are equal.",
-  "l20Prompt": "What type is this triangle by its angles?",
+  "l20Prompt": "What type of triangle is this by its angles?",
   "l20Right": "That's correct! One angle is 90°.",
   "l21CueSides": "isosceles",
   "l21CueAngles": "right-angled",

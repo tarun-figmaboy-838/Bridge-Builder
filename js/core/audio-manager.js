@@ -282,19 +282,24 @@ const SOUNDS = {
       tone({ t0, type: 'triangle', freq: 3500, freqEnd: 800, duration: seconds, gain: 0.012, attack: 0.03, release: 0.07 });   // the breathy edge
     },
   },
-  /** A steel girder slammed down on concrete (options.size 0..1): a heavy thud, a ringing clang, grit. */
+  /** A heavy iron girder dropped, cartoon style (options.size 0..1; user, 16 Dec: "like an iron drop, comical"): a deep
+   *  thud and a knock, the crack of the hit, then a big CLANG whose ring wobbles (wang-ang-ang) as it dies away. */
   signClang: {
     loud: true,
     minInterval: 0.08,
     play: ({ tone, noise, t0, options }) => {
       const size = options?.size ?? 1;
-      tone({ t0, type: 'sine', freq: 120, freqEnd: 50, duration: 0.24, gain: 0.32 * size, release: 0.2 });
-      noise({ t0, duration: 0.07, gain: 0.24 * size, filter: 'lowpass', freq: 900 });
-      // inharmonic partials ring like a struck beam; a smaller hit rings higher and shorter
-      [[300, 0.95], [518, 0.75], [842, 0.55], [1287, 0.38], [1861, 0.24]].forEach(([freq, seconds]) => {
-        tone({ t0, type: 'sine', freq: freq * (1.08 - 0.08 * size), duration: seconds * (0.55 + 0.45 * size), gain: 0.05 * size, release: seconds * 0.85 });
+      tone({ t0, type: 'sine', freq: 95, freqEnd: 36, duration: 0.45, gain: 0.36 * size, release: 0.38 });     // the weight
+      tone({ t0, type: 'triangle', freq: 230, freqEnd: 95, duration: 0.11, gain: 0.14 * size });                // knock
+      noise({ t0, duration: 0.08, gain: 0.26 * size, filter: 'lowpass', freq: 2600 });                        // the crack
+      // A free iron beam's modes (1 : 2.76 : 5.40 : 8.93 : 13.34) ring on; a slow wobble makes the ring "wang". A
+      // smaller hit rings higher and shorter.
+      const base = 150 * (1.3 - 0.3 * size);
+      [[1, 1.7, 0.075], [2.76, 1.3, 0.06], [5.4, 0.95, 0.045], [8.93, 0.65, 0.03], [13.34, 0.4, 0.018]].forEach(([ratio, seconds, gain]) => {
+        tone({ t0, type: 'sine', freq: base * ratio, duration: seconds * (0.45 + 0.55 * size), gain: gain * size,
+          release: seconds * 0.9, vibrato: { rate: 6.5, depth: 0.014 } });
       });
-      noise({ t0: t0 + 0.02, duration: 0.12 + 0.2 * size, gain: 0.05 * size, filter: 'bandpass', freq: 3200, q: 0.8, release: 0.18 });
+      noise({ t0: t0 + 0.02, duration: 0.14 + 0.22 * size, gain: 0.05 * size, filter: 'bandpass', freq: 3200, q: 0.8, release: 0.18 });  // grit
     },
   },
   /* ---- The title sign's cartoon drop (title-sign.js) ---- */

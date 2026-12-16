@@ -495,6 +495,7 @@ const body = markEl.querySelector('.title-mark__body');
 const running = new Set();
 const timers = new Set();
 let busy = false;
+let heard = false;
 const track = (animation) => {
 running.add(animation);
 const forget = () => running.delete(animation);
@@ -549,22 +550,11 @@ dust(at.middle, { count: 4, reach: 110 * strength, size: 0.8 * strength });
 burst(sceneEl, at.right, { count: Math.round(9 * strength), spread: 110, up: 0.85, size: 0.55, duration: 650, colors: SPARKS });
 shake(9 * strength);
 }
-const settling = new Set();
-const settled = (ms) => new Promise((resolve) => {
-settling.add(resolve);
-later(ms, () => { settling.delete(resolve); resolve(); });
-});
 return {
-hold() {
-if (prefersReducedMotion()) markEl.style.opacity = '0';
-else markEl.style.transform = `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)`;
-},
 drop({ delay = 300 } = {}) {
-markEl.style.transform = '';
-markEl.style.opacity = '';
 if (prefersReducedMotion()) {
 track(markEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay, fill: 'backwards' }));
-return settled(delay + 300);
+return;
 }
 busy = true;
 track(markEl.animate([
@@ -593,12 +583,29 @@ sound('signClang', { size: 0.55 });
 dust(feet().left, { count: 5, reach: 95, size: 0.8 });
 shake(3);
 });
-later(delay + LANDED_MS, () => slam(1));
+later(delay + LANDED_MS, () => { heard = Boolean(audio?.ready); slam(1); });
 later(delay + LANDED_MS + 90, () => sound('comicBoing'));
 later(delay + LANDED_MS + 320, () => sound('signRattle'));
 later(delay + LANDED_MS + 400, () => sound('comicWobble'));
 later(delay + SETTLE_MS, () => { busy = false; });
-return settled(delay + SETTLE_MS);
+},
+get heard() { return heard; },
+redrop() {
+if (busy) return false;
+if (prefersReducedMotion()) return true;
+busy = true;
+audio?.unlock?.();
+sound('whoosh');
+const lift = track(markEl.animate([
+{ transform: 'translateY(0) rotate(0deg)' },
+{ transform: `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)` },
+], { duration: 280, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)', fill: 'forwards' }));
+lift.finished.then(() => {
+lift.cancel();
+busy = false;
+this.drop({ delay: 0 });
+}, () => {});
+return true;
 },
 hop() {
 if (busy || prefersReducedMotion()) return;
@@ -622,8 +629,6 @@ timers.clear();
 for (const animation of [...running]) animation.cancel();
 running.clear();
 for (const puff of sceneEl.querySelectorAll('.title-dust')) puff.remove();
-for (const resolve of settling) resolve();
-settling.clear();
 busy = true;
 },
 };
@@ -648,7 +653,6 @@ const CAST = [
 function createTitleScreen({ els, audio, voice, camera, builder, screenManager, startScreen = null, titleArtSrc = titleArt(false), whenSiteReady = async () => {}, onPlay = () => {} }) {
 let root = null;
 let sign = null;
-let listening = null;
 function buildTitle() {
 const element = document.createElement('div');
 element.className = 'title-scene';
@@ -682,44 +686,29 @@ root.classList.add('is-entering');
 els.overlays.appendChild(root);
 const mark = root.querySelector('.title-mark');
 sign = createTitleSign({ markEl: mark, sceneEl: root, audio });
-listening = new AbortController();
-let landed;
-const signDown = new Promise((resolve) => { landed = resolve; });
-let dropping = false;
-const dropSign = (delay) => {
-if (dropping || !sign) return;
-dropping = true;
-listening.abort();
-sign.drop({ delay }).then(landed);
-};
-if (audio.ready) dropSign(300);
-else {
-sign.hold();
-const shownAt = performance.now();
-audio.unlock().then((ok) => { if (ok) dropSign(performance.now() - shownAt < 500 ? 300 : 0); });
-const onFirstTap = () => {
-Promise.race([audio.unlock(), wait(250)]).then(() => dropSign(0));
-};
-root.addEventListener('click', onFirstTap, { capture: true, signal: listening.signal });
-window.addEventListener('keydown', onFirstTap, { signal: listening.signal });
-}
-mark.addEventListener('click', () => { if (dropping) sign?.hop(); });
+audio.unlock();
+sign.drop({ delay: 300 });
+mark.addEventListener('click', () => {
+if (!sign) return;
+if (sign.heard) { sign.hop(); return; }
+audio.unlock();
+sign.redrop();
+});
 const button = root.querySelector('.start-button');
 let pressed = false;
 button.addEventListener('click', async () => {
 if (pressed) return;
 pressed = true;
+sign?.stop();
 audio.unlock();
 audio.play('playStart');
+audio.startMusic();
 voice.unlock();
 onPlay();
 button.classList.add('is-pressed');
 const at = [button.offsetLeft, button.offsetTop];
 burst(root, at, { count: 28, spread: 200, up: 0.75, size: 1.25, duration: 1050, colors: ['#ffc83d', '#ffb000', '#ffe27a', '#ffffff', '#2d69ad'] });
 await wait(prefersReducedMotion() ? 0 : 420);
-await Promise.race([signDown, wait(2500)]);
-sign?.stop();
-audio.startMusic();
 await whenSiteReady();
 audio.play('whoosh');
 root.classList.remove('is-entering');
@@ -734,11 +723,10 @@ root = null;
 const next = typeof startScreen === 'function' ? startScreen() : { name: startScreen ?? 'intro' };
 screenManager.goWhenReady(next.name, next.payload, { fromScreen: 'title' });
 });
-setTimeout(() => root?.classList.remove('is-entering'), 2000);
+setTimeout(() => root?.classList.remove('is-entering'), 2400);
 button.focus({ preventScroll: true });
 },
 async exit() {
-listening?.abort();
 sign?.stop();
 sign = null;
 if (!root) return;
@@ -4824,12 +4812,15 @@ loud: true,
 minInterval: 0.08,
 play: ({ tone, noise, t0, options }) => {
 const size = options?.size ?? 1;
-tone({ t0, type: 'sine', freq: 120, freqEnd: 50, duration: 0.24, gain: 0.32 * size, release: 0.2 });
-noise({ t0, duration: 0.07, gain: 0.24 * size, filter: 'lowpass', freq: 900 });
-[[300, 0.95], [518, 0.75], [842, 0.55], [1287, 0.38], [1861, 0.24]].forEach(([freq, seconds]) => {
-tone({ t0, type: 'sine', freq: freq * (1.08 - 0.08 * size), duration: seconds * (0.55 + 0.45 * size), gain: 0.05 * size, release: seconds * 0.85 });
+tone({ t0, type: 'sine', freq: 95, freqEnd: 36, duration: 0.45, gain: 0.36 * size, release: 0.38 });
+tone({ t0, type: 'triangle', freq: 230, freqEnd: 95, duration: 0.11, gain: 0.14 * size });
+noise({ t0, duration: 0.08, gain: 0.26 * size, filter: 'lowpass', freq: 2600 });
+const base = 150 * (1.3 - 0.3 * size);
+[[1, 1.7, 0.075], [2.76, 1.3, 0.06], [5.4, 0.95, 0.045], [8.93, 0.65, 0.03], [13.34, 0.4, 0.018]].forEach(([ratio, seconds, gain]) => {
+tone({ t0, type: 'sine', freq: base * ratio, duration: seconds * (0.45 + 0.55 * size), gain: gain * size,
+release: seconds * 0.9, vibrato: { rate: 6.5, depth: 0.014 } });
 });
-noise({ t0: t0 + 0.02, duration: 0.12 + 0.2 * size, gain: 0.05 * size, filter: 'bandpass', freq: 3200, q: 0.8, release: 0.18 });
+noise({ t0: t0 + 0.02, duration: 0.14 + 0.22 * size, gain: 0.05 * size, filter: 'bandpass', freq: 3200, q: 0.8, release: 0.18 });
 },
 },
 comicWhistle: {

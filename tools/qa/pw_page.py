@@ -54,6 +54,11 @@ class PlaywrightPage:
             " return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; })()" % selector)
 
     def click_selector(self, selector):
+        if ".start-button" in selector and self.evaluate("!!document.querySelector('.title-tap')", await_promise=False):
+            # "Tap to start" (sound held back by the browser): the first tap turns sound on, then Play pops in.
+            tap = self.rect(".title-tap")
+            self.click(tap["x"], tap["y"])
+            self.wait_for("!document.querySelector('.title-tap') && getComputedStyle(document.querySelector('.start-button')).opacity === '1'", timeout=10, label="Play after Tap to start")
         rect = self.rect(selector)
         if not rect:
             raise RuntimeError(f"no element for {selector}")

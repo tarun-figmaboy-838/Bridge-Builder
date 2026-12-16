@@ -121,6 +121,9 @@ def run_device(pw, name, engine, width, height, dpr, touch):
         raise TimeoutError("could not lower the claw into place")
 
     def press(selector):
+        if selector == ".start-button" and page.locator(".title-tap").count():
+            page.locator(".title-tap").first.click(timeout=15000, force=True)      # "Tap to start" first (sound held back)
+            page.wait_for_function("!document.querySelector('.title-tap') && getComputedStyle(document.querySelector('.start-button')).opacity === '1'", timeout=10000)
         if touch:
             page.locator(selector).first.tap(timeout=15000, force=True)
         else:

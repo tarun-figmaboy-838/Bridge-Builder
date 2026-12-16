@@ -867,7 +867,12 @@ export function createAudioManager() {
       // iPhone: play through the silent switch like a video does (Safari 17+), not as a muted ringer sound.
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older Safari */ }
       const ctx = ensureContext();
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (ctx && ctx.state === 'suspended') return ctx.resume().catch(() => {});
+      return Promise.resolve();
+    },
+    /** True once the browser lets sound play (after the first tap, or at once where autoplay is allowed). */
+    get ready() {
+      return isReady();
     },
     play(name, options) {
       const definition = SOUNDS[name];

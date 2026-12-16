@@ -8,7 +8,7 @@
   query         jump links: ignored without ?dev / ?debug, unknown values ignored with them, ?fail only with ?qa
   doubles       Play pressed twice: one opening; the demo's Skip pressed twice: one task 1
   mute          muted on the title stays muted through Play, the opening and the lesson; no music while muted
-  autoplay      no autoplay permission: nothing plays or fails before the first tap; Play unlocks the sound
+  autoplay      no autoplay permission: nothing plays or fails before the first tap; Tap to start turns sound on
   voicefail     every narration clip refuses to play: the captions carry the opening, the huddle and L01 on time
   hide          the page hidden mid-narration (emulated): the lesson holds; shown again: it goes on
   input         a crane key held, then pointercancel / window blur / the rotate card: the key lets go, the crane stops
@@ -248,6 +248,9 @@ def scenario_autoplay():
         pg.wait_for_timeout(2500)
         before = pg.evaluate("window.__bridgeGame.audio()")
         check(before["musicPlaying"] is False, f"before any tap nothing plays ({before})")
+        check(pg.evaluate("!!document.querySelector('.title-tap')"), "sound held back: the title waits under Tap to start (the sign has not dropped)")
+        pg.click(".title-tap", force=True)
+        pg.wait_for_function("!document.querySelector('.title-tap') && getComputedStyle(document.querySelector('.start-button')).opacity === '1'", timeout=10000)
         pg.click(".start-button", force=True)      # Play pulses while idle (never "stable" for Playwright)
         pg.wait_for_function(f"{SAID}.includes('bridge to build')", timeout=40000)
         pg.wait_for_timeout(1200)

@@ -340,8 +340,8 @@ export function createLevelEngine({ gameState, crane, claw, triangles, bridge, p
 
   /** Let go away from the glowing spot: the frame drops into the water with a splash, nothing is built or judged,
    *  and the task starts again (what is built stays built). The learner is told what happened: an "uh-oh" as it
-   *  falls, the builder worries, the view jolts at the splash, and the task strip says where to drop it, held long
-   *  enough to read before the task is asked again. */
+   *  falls, the builder worries, the view jolts at the splash, and then (the voice turns other sounds down, so the
+   *  splash comes first) the task strip says where to drop it, held long enough to read before the task is asked again. */
   async function missSpot() {
     gameState.update({ transition: 'level:miss' });
     const signal = scope.signal;
@@ -351,7 +351,7 @@ export function createLevelEngine({ gameState, crane, claw, triangles, bridge, p
     bridge.setSocketAligned(false);
     builder.worry();
     audio.play('softNo');
-    const told = feedback.explain([COPY.hints.missedSpot], signal);
+    const told = wait(reduced() ? 0 : 650, signal).then(() => feedback.explain([COPY.hints.missedSpot], signal));
     told.catch(() => {});                                  // (a cancelled line is reported by the awaits below)
     const sinking = sinkFrame(released.option).then(() => camera.shake(4, 260));
     await crane.liftAway({ signal });

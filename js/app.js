@@ -138,7 +138,7 @@ function journeyKeys() {
   ];
   return [...new Set(lines.map(key).filter(Boolean))];
 }
-const PINNED_LINES = ['fbCorrect', 'fbRetry', 'fbAssist', 'fbLengths', 'fbAngles', 'gameCorrect', 'gameIncorrect'];
+const PINNED_LINES = ['fbCorrect', 'fbRetry', 'fbAssist', 'fbLengths', 'fbAngles', 'gameCorrect', 'gameIncorrect', 'hintMissedSpot'];
 
 /* ---------- Review / developer tools (?dev=1 only) ---------- */
 

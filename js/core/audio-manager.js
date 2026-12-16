@@ -356,12 +356,17 @@ const SOUNDS = {
       tone({ t0: t0 + 0.26, type: 'triangle', freq: 262, freqEnd: 236, duration: 0.36, gain: 0.16 });
     },
   },
+  // A cartoon splash (a frame dropped in the water): a deep "bloop" as it goes in, the water thrown up, droplets
+  // falling back (user, 16 Dec: the drop was not heard).
   splash: {
     loud: true,
     minInterval: 0.5,
-    play: ({ noise, t0 }) => {
-      noise({ t0, duration: 0.55, gain: 0.34, filter: 'bandpass', freq: 1100, freqEnd: 380, q: 1.2, release: 0.4 });
-      noise({ t0: t0 + 0.05, duration: 0.3, gain: 0.12, filter: 'highpass', freq: 3200 });
+    play: ({ tone, noise, t0 }) => {
+      tone({ t0, type: 'sine', freq: 620, freqEnd: 130, duration: 0.2, gain: 0.32 });
+      noise({ t0, duration: 0.6, gain: 0.5, filter: 'bandpass', freq: 1300, freqEnd: 350, q: 1.1, release: 0.45 });
+      noise({ t0: t0 + 0.04, duration: 0.35, gain: 0.18, filter: 'highpass', freq: 3000 });
+      [[0.2, 1500], [0.29, 1150], [0.37, 1750], [0.46, 1300]].forEach(([at, freq]) =>
+        tone({ t0: t0 + at, type: 'sine', freq, freqEnd: freq * 0.6, duration: 0.06, gain: 0.09 }));
     },
   },
   celebration: {
@@ -862,12 +867,15 @@ export function createAudioManager() {
   }
 
   return {
-    /** Call from a user gesture so the browser allows audio. */
+    /** Call from a user gesture so the browser allows audio. Resolves true once sound can play (at once where the
+     *  browser already allows it; a call outside a gesture resolves only if and when it does). */
     unlock() {
       // iPhone: play through the silent switch like a video does (Safari 17+), not as a muted ringer sound.
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older Safari */ }
       const ctx = ensureContext();
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (!ctx) return Promise.resolve(false);
+      if (ctx.state !== 'suspended') return Promise.resolve(isReady());
+      return ctx.resume().then(() => isReady(), () => false);
     },
     /** True once the browser lets sound play (after the first tap, or at once where autoplay is allowed). */
     get ready() {

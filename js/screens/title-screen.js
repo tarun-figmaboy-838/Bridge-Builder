@@ -19,9 +19,10 @@ export const titleImages = (avif) => [titleArt(avif), LOGO, 'assets/images/ui/pl
 /**
  * The start screen: the bridge site before the bridge (Figma AI art in the game's look: a city canal under
  * construction, three piers and a bare concrete deck with nothing on it yet, steel waiting on the far quay, and an open
- * paved terrace on the near left quay). The title sign drops onto the deck with a clang, the round Play button sits at
- * the foot of the screen; the crew stand on the terrace facing the player, the builder in front waving hello. The tap
- * unlocks sound (browsers need a gesture before audio), starts the music, prefetches the narration, and the camera
+ * paved terrace on the near left quay). The title sign drops onto the deck with a clang (on a fresh page, where the
+ * browser allows no sound before a tap, it drops at the player's first tap), the round Play button sits at the foot of
+ * the screen; the crew stand on the terrace facing the player, the builder in front waving hello. The tap unlocks sound
+ * (browsers need a gesture before audio), the sign lands, the music starts, the narration is prefetched, and the camera
  * pushes in on the deck before the live scene (`startScreen`).
  */
 /** The crew (Figma AI, one sheet so all three share one style), facing the player: stage px, feet on the terrace,
@@ -37,6 +38,7 @@ const CAST = [
 export function createTitleScreen({ els, audio, voice, camera, builder, screenManager, startScreen = null, titleArtSrc = titleArt(false), whenSiteReady = async () => {}, onPlay = () => {} }) {
   let root = null;
   let sign = null;
+  let listening = null;        // the first-tap listeners while the sign waits (fresh page)
 
   function buildTitle() {
     const element = document.createElement('div');
@@ -72,26 +74,40 @@ export function createTitleScreen({ els, audio, voice, camera, builder, screenMa
       els.overlays.appendChild(root);
       const mark = root.querySelector('.title-mark');
       sign = createTitleSign({ markEl: mark, sceneEl: root, audio });
-      // The sign drops by itself with its cartoon sounds (slide whistle, clang, boing, wobble). A browser plays no
-      // sound before the first tap: if it held this drop silent, the first tap on the sign lifts it and drops it
-      // again with every sound; after that a tap makes it hop.
-      const heard = audio.ready;
-      sign.drop({ delay: 300 });
-      let dropHeard = heard;
-      mark.addEventListener('click', () => {
-        if (dropHeard) { sign?.hop(); return; }
-        audio.unlock();
-        dropHeard = Boolean(sign?.redrop());
-      });
+      // The sign always drops with its cartoon sounds (slide whistle, clang, boing, wobble; user, 16 Dec). A browser
+      // plays no sound before the player's first tap. Where sound is already allowed, the sign drops by itself; on a
+      // fresh page the bridge waits empty and the first tap anywhere drops it (no "Tap to start": that tap is
+      // usually Play, which goes on once the sign has landed). After that, a tap on the sign makes it hop.
+      listening = new AbortController();
+      let landed;
+      const signDown = new Promise((resolve) => { landed = resolve; });
+      let dropping = false;
+      const dropSign = (delay) => {
+        if (dropping || !sign) return;
+        dropping = true;
+        listening.abort();
+        sign.drop({ delay }).then(landed);
+      };
+      if (audio.ready) dropSign(300);
+      else {
+        sign.hold();
+        const shownAt = performance.now();
+        audio.unlock().then((ok) => { if (ok) dropSign(performance.now() - shownAt < 500 ? 300 : 0); });   // allowed without a tap
+        const onFirstTap = () => {
+          // Sound first (the browser starts it at this tap), then the drop; never more than a beat behind the tap.
+          Promise.race([audio.unlock(), wait(250)]).then(() => dropSign(0));
+        };
+        root.addEventListener('click', onFirstTap, { capture: true, signal: listening.signal });
+        window.addEventListener('keydown', onFirstTap, { signal: listening.signal });
+      }
+      mark.addEventListener('click', () => { if (dropping) sign?.hop(); });
       const button = root.querySelector('.start-button');
       let pressed = false;
       button.addEventListener('click', async () => {
         if (pressed) return;
         pressed = true;
-        sign?.stop();
         audio.unlock();
         audio.play('playStart');
-        audio.startMusic();
         voice.unlock();
         onPlay();                                          // the opening's lines are fetched first (bounded queue)
         // Play pops: it squashes and springs, and gold sparkles fly off it (no ring), then the camera pushes in.
@@ -99,6 +115,10 @@ export function createTitleScreen({ els, audio, voice, camera, builder, screenMa
         const at = [button.offsetLeft, button.offsetTop];          // its centre (it is placed by its centre)
         burst(root, at, { count: 28, spread: 200, up: 0.75, size: 1.25, duration: 1050, colors: ['#ffc83d', '#ffb000', '#ffe27a', '#ffffff', '#2d69ad'] });
         await wait(prefersReducedMotion() ? 0 : 420);
+        // The sign lands first, with its sounds (on a fresh page this tap dropped it), then the music and the camera.
+        await Promise.race([signDown, wait(2500)]);
+        sign?.stop();
+        audio.startMusic();
         // The site came in behind the title; if a quick tap beat it, the loader shows until it is here.
         await whenSiteReady();
         audio.play('whoosh');
@@ -120,6 +140,7 @@ export function createTitleScreen({ els, audio, voice, camera, builder, screenMa
       button.focus({ preventScroll: true });
     },
     async exit() {
+      listening?.abort();
       sign?.stop();
       sign = null;
       if (!root) return;

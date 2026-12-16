@@ -549,11 +549,22 @@ dust(at.middle, { count: 4, reach: 110 * strength, size: 0.8 * strength });
 burst(sceneEl, at.right, { count: Math.round(9 * strength), spread: 110, up: 0.85, size: 0.55, duration: 650, colors: SPARKS });
 shake(9 * strength);
 }
+const settling = new Set();
+const settled = (ms) => new Promise((resolve) => {
+settling.add(resolve);
+later(ms, () => { settling.delete(resolve); resolve(); });
+});
 return {
+hold() {
+if (prefersReducedMotion()) markEl.style.opacity = '0';
+else markEl.style.transform = `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)`;
+},
 drop({ delay = 300 } = {}) {
+markEl.style.transform = '';
+markEl.style.opacity = '';
 if (prefersReducedMotion()) {
 track(markEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay, fill: 'backwards' }));
-return;
+return settled(delay + 300);
 }
 busy = true;
 track(markEl.animate([
@@ -587,23 +598,7 @@ later(delay + LANDED_MS + 90, () => sound('comicBoing'));
 later(delay + LANDED_MS + 320, () => sound('signRattle'));
 later(delay + LANDED_MS + 400, () => sound('comicWobble'));
 later(delay + SETTLE_MS, () => { busy = false; });
-},
-redrop() {
-if (busy) return false;
-if (prefersReducedMotion()) return true;
-busy = true;
-audio?.unlock?.();
-sound('whoosh');
-const lift = track(markEl.animate([
-{ transform: 'translateY(0) rotate(0deg)' },
-{ transform: `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)` },
-], { duration: 280, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)', fill: 'forwards' }));
-lift.finished.then(() => {
-lift.cancel();
-busy = false;
-this.drop({ delay: 0 });
-}, () => {});
-return true;
+return settled(delay + SETTLE_MS);
 },
 hop() {
 if (busy || prefersReducedMotion()) return;
@@ -627,6 +622,8 @@ timers.clear();
 for (const animation of [...running]) animation.cancel();
 running.clear();
 for (const puff of sceneEl.querySelectorAll('.title-dust')) puff.remove();
+for (const resolve of settling) resolve();
+settling.clear();
 busy = true;
 },
 };
@@ -651,6 +648,7 @@ const CAST = [
 function createTitleScreen({ els, audio, voice, camera, builder, screenManager, startScreen = null, titleArtSrc = titleArt(false), whenSiteReady = async () => {}, onPlay = () => {} }) {
 let root = null;
 let sign = null;
+let listening = null;
 function buildTitle() {
 const element = document.createElement('div');
 element.className = 'title-scene';
@@ -684,29 +682,44 @@ root.classList.add('is-entering');
 els.overlays.appendChild(root);
 const mark = root.querySelector('.title-mark');
 sign = createTitleSign({ markEl: mark, sceneEl: root, audio });
-const heard = audio.ready;
-sign.drop({ delay: 300 });
-let dropHeard = heard;
-mark.addEventListener('click', () => {
-if (dropHeard) { sign?.hop(); return; }
-audio.unlock();
-dropHeard = Boolean(sign?.redrop());
-});
+listening = new AbortController();
+let landed;
+const signDown = new Promise((resolve) => { landed = resolve; });
+let dropping = false;
+const dropSign = (delay) => {
+if (dropping || !sign) return;
+dropping = true;
+listening.abort();
+sign.drop({ delay }).then(landed);
+};
+if (audio.ready) dropSign(300);
+else {
+sign.hold();
+const shownAt = performance.now();
+audio.unlock().then((ok) => { if (ok) dropSign(performance.now() - shownAt < 500 ? 300 : 0); });
+const onFirstTap = () => {
+Promise.race([audio.unlock(), wait(250)]).then(() => dropSign(0));
+};
+root.addEventListener('click', onFirstTap, { capture: true, signal: listening.signal });
+window.addEventListener('keydown', onFirstTap, { signal: listening.signal });
+}
+mark.addEventListener('click', () => { if (dropping) sign?.hop(); });
 const button = root.querySelector('.start-button');
 let pressed = false;
 button.addEventListener('click', async () => {
 if (pressed) return;
 pressed = true;
-sign?.stop();
 audio.unlock();
 audio.play('playStart');
-audio.startMusic();
 voice.unlock();
 onPlay();
 button.classList.add('is-pressed');
 const at = [button.offsetLeft, button.offsetTop];
 burst(root, at, { count: 28, spread: 200, up: 0.75, size: 1.25, duration: 1050, colors: ['#ffc83d', '#ffb000', '#ffe27a', '#ffffff', '#2d69ad'] });
 await wait(prefersReducedMotion() ? 0 : 420);
+await Promise.race([signDown, wait(2500)]);
+sign?.stop();
+audio.startMusic();
 await whenSiteReady();
 audio.play('whoosh');
 root.classList.remove('is-entering');
@@ -725,6 +738,7 @@ setTimeout(() => root?.classList.remove('is-entering'), 2000);
 button.focus({ preventScroll: true });
 },
 async exit() {
+listening?.abort();
 sign?.stop();
 sign = null;
 if (!root) return;
@@ -4875,9 +4889,12 @@ tone({ t0: t0 + 0.26, type: 'triangle', freq: 262, freqEnd: 236, duration: 0.36,
 splash: {
 loud: true,
 minInterval: 0.5,
-play: ({ noise, t0 }) => {
-noise({ t0, duration: 0.55, gain: 0.34, filter: 'bandpass', freq: 1100, freqEnd: 380, q: 1.2, release: 0.4 });
-noise({ t0: t0 + 0.05, duration: 0.3, gain: 0.12, filter: 'highpass', freq: 3200 });
+play: ({ tone, noise, t0 }) => {
+tone({ t0, type: 'sine', freq: 620, freqEnd: 130, duration: 0.2, gain: 0.32 });
+noise({ t0, duration: 0.6, gain: 0.5, filter: 'bandpass', freq: 1300, freqEnd: 350, q: 1.1, release: 0.45 });
+noise({ t0: t0 + 0.04, duration: 0.35, gain: 0.18, filter: 'highpass', freq: 3000 });
+[[0.2, 1500], [0.29, 1150], [0.37, 1750], [0.46, 1300]].forEach(([at, freq]) =>
+tone({ t0: t0 + at, type: 'sine', freq, freqEnd: freq * 0.6, duration: 0.06, gain: 0.09 }));
 },
 },
 celebration: {
@@ -5333,7 +5350,9 @@ return {
 unlock() {
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }
 const ctx = ensureContext();
-if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+if (!ctx) return Promise.resolve(false);
+if (ctx.state !== 'suspended') return Promise.resolve(isReady());
+return ctx.resume().then(() => isReady(), () => false);
 },
 get ready() {
 return isReady();
@@ -8580,7 +8599,7 @@ triangles.placeInWorld(released.option, released.left, released.top, released.sc
 bridge.setSocketAligned(false);
 builder.worry();
 audio.play('softNo');
-const told = feedback.explain([COPY.hints.missedSpot], signal);
+const told = wait(reduced() ? 0 : 650, signal).then(() => feedback.explain([COPY.hints.missedSpot], signal));
 told.catch(() => {});
 const sinking = sinkFrame(released.option).then(() => camera.shake(4, 260));
 await crane.liftAway({ signal });
@@ -12412,7 +12431,7 @@ COPY.completion.banner, COPY.completion.builderLine, COPY.completion.cheer,
 ];
 return [...new Set(lines.map(key).filter(Boolean))];
 }
-const PINNED_LINES = ['fbCorrect', 'fbRetry', 'fbAssist', 'fbLengths', 'fbAngles', 'gameCorrect', 'gameIncorrect'];
+const PINNED_LINES = ['fbCorrect', 'fbRetry', 'fbAssist', 'fbLengths', 'fbAngles', 'gameCorrect', 'gameIncorrect', 'hintMissedSpot'];
 async function skipToEnd({ audio, voice, bridge, gameState, levelEngine, screenManager }) {
 if (screenManager.currentName === 'complete') return;
 audio.unlock();

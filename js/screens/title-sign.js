@@ -6,8 +6,8 @@ import { burst } from '../gameplay/confetti.js';
  * bridge deck like a steel section lowered far too fast, with cartoon sounds. A slide-whistle fall; the left end hits
  * the deck first (clang), the sign tips and the right end slams down (a bigger clang, dust off the deck, sparks, the
  * view shakes); it squashes, hops (a spring's boing) and rocks still with a rattle of bolts and a wobble. A tap on it
- * makes it hop and land again: that tap is also the gesture
- * browsers wait for before any sound, so the clang is heard even where the first drop had to be silent.
+ * makes it hop and land again. Browsers play no sound before the player's first tap: on a fresh page the sign waits
+ * up out of view (`hold()`) and drops at that tap, so its sounds are always heard (js/screens/title-screen.js).
  *
  * Only transform and opacity move, timed in ms (Web Animations); `stop()` cancels every animation and timer.
  * With reduced motion the sign simply fades in, and a tap does nothing.
@@ -95,12 +95,26 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
     shake(9 * strength);
   }
 
+  const settling = new Set();       // drop() promises still waiting for the sign to be still (stop() lets them go)
+  const settled = (ms) => new Promise((resolve) => {
+    settling.add(resolve);
+    later(ms, () => { settling.delete(resolve); resolve(); });
+  });
+
   return {
-    /** The entrance, `delay` ms after the title appears. Resolves when the sign is still. */
+    /** Keeps the sign up out of view until drop(): on a fresh page, where the browser holds sound back until the
+     *  player's first tap, the bridge waits empty and the sign drops at that tap, with its sounds. */
+    hold() {
+      if (prefersReducedMotion()) markEl.style.opacity = '0';
+      else markEl.style.transform = `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)`;
+    },
+    /** The entrance, `delay` ms from now. Resolves when the sign is still. */
     drop({ delay = 300 } = {}) {
+      markEl.style.transform = '';                         // from hold(): the fall's first frame takes over at once
+      markEl.style.opacity = '';
       if (prefersReducedMotion()) {
         track(markEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay, fill: 'backwards' }));
-        return;
+        return settled(delay + 300);
       }
       busy = true;
       track(markEl.animate([
@@ -134,25 +148,7 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
       later(delay + LANDED_MS + 320, () => sound('signRattle'));
       later(delay + LANDED_MS + 400, () => sound('comicWobble'));                  // it rocks still
       later(delay + SETTLE_MS, () => { busy = false; });
-    },
-    /** The first tap where the browser held the first drop silent: the sign is whisked up out of view and dropped
-     *  again, now with all its sounds. */
-    redrop() {
-      if (busy) return false;                              // still landing: the next tap tries again
-      if (prefersReducedMotion()) return true;
-      busy = true;
-      audio?.unlock?.();
-      sound('whoosh');
-      const lift = track(markEl.animate([
-        { transform: 'translateY(0) rotate(0deg)' },
-        { transform: `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)` },
-      ], { duration: 280, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)', fill: 'forwards' }));
-      lift.finished.then(() => {
-        lift.cancel();
-        busy = false;
-        this.drop({ delay: 0 });
-      }, () => {});
-      return true;
+      return settled(delay + SETTLE_MS);
     },
     /** A tap: the sign hops and lands again, with its clang. */
     hop() {
@@ -178,6 +174,8 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
       for (const animation of [...running]) animation.cancel();
       running.clear();
       for (const puff of sceneEl.querySelectorAll('.title-dust')) puff.remove();
+      for (const resolve of settling) resolve();
+      settling.clear();
       busy = true;
     },
   };

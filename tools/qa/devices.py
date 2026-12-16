@@ -21,7 +21,7 @@ SERVE = os.path.join(ROOT, os.environ.get("GAME_ROOT", ""))  # GAME_ROOT=FOLDER 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "test-results", "devices")
 ONLY = sys.argv[2] if len(sys.argv) > 2 else ""
 PORT = int(os.environ.get("PORT", "8791"))
-URL = f"http://127.0.0.1:{PORT}/?vo=0&vorate=4&start=how-to-play"
+URL = f"http://127.0.0.1:{PORT}/?vo=0&vorate=4&qa=1&dev=1&start=how-to-play"   # a jump needs dev=1
 SILENT_JS = """(() => {
   try { localStorage.setItem('bridge-builder.muted', '1'); } catch (e) {}
   const Base = window.BaseAudioContext || window.AudioContext || window.webkitAudioContext;

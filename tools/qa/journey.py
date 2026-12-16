@@ -56,7 +56,16 @@ def open_browser():
         L.DEBUG_PORT = int(os.environ.get("DEBUG_PORT", 9341))
         profile = tempfile.mkdtemp(prefix="journey-qa-")
         chrome, page = L.open_game(profile)
-        page.send("Emulation.setDeviceMetricsOverride", {"width": VIEWPORT[0], "height": VIEWPORT[1], "deviceScaleFactor": 1, "mobile": False})
+        window = {"width": VIEWPORT[0], "height": VIEWPORT[1], "deviceScaleFactor": 1, "mobile": False}
+        page.send("Emulation.setDeviceMetricsOverride", window)
+        send = page.send
+
+        def back_to_window(method, params=None, timeout=60):
+            """After a resize check, back to this run's VIEWPORT (as pw_page does), not to Chrome's own window."""
+            if method == "Emulation.clearDeviceMetricsOverride":
+                method, params = "Emulation.setDeviceMetricsOverride", window
+            return send(method, params, timeout)
+        page.send = back_to_window
 
         def close():
             chrome.terminate()

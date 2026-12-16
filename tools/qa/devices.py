@@ -121,10 +121,6 @@ def run_device(pw, name, engine, width, height, dpr, touch):
         raise TimeoutError("could not lower the claw into place")
 
     def press(selector):
-        if selector == ".start-button":   # "Tap to start" first, where the browser holds sound back (as a player would)
-            page.wait_for_function("!!document.querySelector('.title-tap') || !document.querySelector('.title-scene.is-gated')", timeout=10000)
-            if page.locator(".title-tap").count():
-                (page.locator(".title-tap").first.tap if touch else page.locator(".title-tap").first.click)(timeout=15000, force=True)
         try:                                   # as a player would: once it can take the tap (Play pops up late)
             page.wait_for_function(HITTABLE % repr(selector), timeout=5000)
         except Exception:

@@ -61,12 +61,6 @@ class PlaywrightPage:
             " return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; })()" % selector)
 
     def click_selector(self, selector, wait=5.0):
-        if ".start-button" in selector:
-            # "Tap to start" (only where the browser holds sound back): pressed first, as a player would; then Play.
-            self.wait_for("!!document.querySelector('.title-tap') || !document.querySelector('.title-scene.is-gated')", timeout=10, label="the title past its sound check")
-            if self.evaluate("!!document.querySelector('.title-tap')", await_promise=False):
-                tap = self.rect(".title-tap")
-                self.click(tap["x"], tap["y"])
         deadline = time.time() + wait        # up to `wait` s for it to take the click (then it is clicked anyway)
         while time.time() < deadline and not self.evaluate(HITTABLE % repr(selector), await_promise=False):
             self.pump(0.1)

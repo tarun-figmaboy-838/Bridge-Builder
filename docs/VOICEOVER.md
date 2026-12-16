@@ -1,8 +1,8 @@
 # Voice-over
 
-Every spoken line has one recorded clip, named by its text key: `assets/VO/en/<key>.ogg` (Ogg Opus) and `assets/VO/en/<key>.m4a` (AAC). The English text is in `locales/locales.json` under the same key, so a line and its clip can never drift apart. Both source projects' clips were kept as recorded (no clip was re-recorded). They were renamed to their keys, and byte-identical duplicates were merged. The full record is `docs/vo-map.json`.
+Every spoken line has one recorded clip, named by its text key: `assets/VO/en/<key>.ogg` (Ogg Opus) and `assets/VO/en/<key>.m4a` (AAC). The English text is in `locales/locales.json` under the same key, so a line and its clip can never drift apart. Both source projects' clips were kept as recorded, renamed to their keys, with byte-identical duplicates merged (the full record is `docs/vo-map.json`), except the lines re-recorded on 16 Dec 2026 (see **Re-recorded** below).
 
-109 clips: 3.03 MB as Ogg, 3.87 MB as AAC. A browser downloads only one format.
+111 clips: 3.06 MB as Ogg, 3.91 MB as AAC. A browser downloads only one format.
 
 **Formats.** The page plays the Ogg where the browser plays Opus. The production page is marked `<html data-vo-ogg>` and the voice manager checks `canPlayType`. Elsewhere, such as Safari, it plays the AAC. MP3 is not shipped: every target browser plays one of the two. This deviates from the localisation skill's `.webm`: Ogg Opus and AAC are what the two source projects had recorded and verified, and `.webm` would have meant re-encoding them all.
 
@@ -19,7 +19,30 @@ Every spoken line has one recorded clip, named by its text key: `assets/VO/en/<k
 - **Sound mix.** Sound effects and music duck under the voice.
 - **Pause and resume.** Narration pauses while the page is hidden or the turn-the-device card is up, and the captions resume in step.
 
-The lesson's recording tools (local voice clone, pause tightening, word timing) stay in the lesson repository: they write its old `vo###` layout, were not run for this integration and are not copied here. A new clip needs to be saved as `assets/VO/en/<key>.ogg` and `.m4a`, with its seconds in `vo-lines.js` and its word times in `vo-word-times.js`.
+The lesson's recording tools (local voice clone, pause tightening, word timing) stay in the lesson repository. `tools/vo/retake.py` runs them from there, read only, to record or re-record a line here: see **Re-recorded** below. A new clip needs to be saved as `assets/VO/en/<key>.ogg` and `.m4a`, with its seconds in `vo-lines.js` and its word times in `vo-word-times.js`; the tool does all three.
+
+## Re-recorded
+
+On 16 Dec 2026 these lines were recorded again on this Mac with `tools/vo/retake.py`: Chatterbox (MIT) clones the
+same voice from the same studio clips as the lesson's other cloned lines; no online service (ElevenLabs is not used).
+Each line got several takes; local Whisper transcribed every take, a pause inside a joined word ("acute ... angled")
+was cut to 70 ms, and the take kept says the line word for word (one L14 take said "acute-angled triangled
+triangle" and was dropped). A re-recorded clip has a version `v` in `vo-lines.js`: its URL carries `?v=`, so a
+browser that kept the old clip fetches the new one.
+
+| Key | What changed |
+|---|---|
+| `huddleTypes` | new: the builder's answer before "Let's study them." (user, 16 Dec) |
+| `huddleStudy` | was "No! Let's study them."; the "No!" moved to huddleTypes |
+| `cfu01Success` | said as a cheer (pitch range 12.4 → 16.8 semitones) |
+| `recapLineAcute` | "Acute-angled" was swallowed (Whisper heard only the rule); said in full, no pause |
+| `recapLineObtuse` | "Obtuse" sounded like "Optus", with a long pause; said in full |
+| `recapLineScalene` | "Scalene" sounded like "scaling" |
+| `l14Narration` | a 0.2 s pause inside "acute-angled" (the name tag's line) cut out |
+| `r02Narration` | the pauses inside "acute-angled", "right-angled" and "obtuse-angled" cut out |
+| `fbLengths` | "lengths" sounded like "lens" |
+| `huddlePlan` | "team" sounded like "Ting" |
+| `hintMissedSpot` | new: the water-miss line in the game (narrator), had no clip |
 
 ## Dropped
 
@@ -30,7 +53,7 @@ The lesson's recording tools (local voice clone, pause tightening, word timing) 
 | Key | Speaker | Line | s | From |
 |---|---|---|---|---|
 | `cfu01Narration` | builder | Sort the triangles. | 1.77 | lesson:vo032.m4a |
-| `cfu01Success` | builder | Great job! You sorted all the triangles. | 2.93 | lesson:vo033.m4a |
+| `cfu01Success` | builder | Great job! You sorted all the triangles. | 3.57 | re-recorded 16 Dec 2026 (v3) |
 | `cfu02Assisted` | builder | Two equal sides make it isosceles. | 3.39 | lesson:vo111.m4a |
 | `cfu02Narration` | builder | Drag any vertex to make this an isosceles triangle. | 4.43 | lesson:vo085.m4a |
 | `cfu02Success` | builder | Great! This triangle is isosceles. | 3.6 | lesson:vo035.m4a |
@@ -50,18 +73,20 @@ The lesson's recording tools (local voice clone, pause tightening, word timing) 
 | `fbAssist` | builder | Let me show you. | 1.26 | lesson:vo107.m4a |
 | `fbBoth` | builder | Not quite. Check its sides and angles again. | 4.15 | lesson:vo103.m4a |
 | `fbCorrect` | builder | That's correct! | 1.63 | lesson:vo089.m4a |
-| `fbLengths` | builder | Not quite. Look at the three lengths again. | 3.86 | lesson:vo073.m4a |
+| `fbLengths` | builder | Not quite. Look at the three lengths again. | 3.45 | re-recorded 16 Dec 2026 (v2) |
 | `fbRetry` | builder | Not quite. Try again. | 2.31 | lesson:vo106.m4a |
 | `gameCorrect` | narrator | Great choice! | 1.39 | game:vo139.m4a |
 | `gameIncorrect` | narrator | That frame does not fit. | 2.25 | game:vo140.m4a |
+| `hintMissedSpot` | narrator | Splash! Drop it on the glowing spot. | 3.78 | recorded 16 Dec 2026 (v3) |
 | `howToPlayIntro` | narrator | Use the crane to pick the triangle we need and place it on the bridge. | 5 | game:vo132.m4a |
 | `howToPlayStepMove` | narrator | Move the crane | 1.37 | game:vo133.m4a |
 | `howToPlayStepPick` | narrator | Pick the triangle | 1.51 | game:vo134.m4a |
 | `howToPlayStepPlace` | narrator | Place it on the bridge | 1.7 | game:vo135.m4a |
 | `huddleFull` | left | Wow, it's full of triangles! | 2.78 | lesson:vo119.m4a |
-| `huddlePlan` | builder | Here's the plan for our bridge, team. | 2.87 | lesson:vo118.m4a |
+| `huddlePlan` | builder | Here's the plan for our bridge, team. | 3.14 | re-recorded 16 Dec 2026 (v2) |
 | `huddleSame` | right | Are all the triangles the same? | 2.14 | lesson:vo120.m4a |
-| `huddleStudy` | builder | No! Let's study them. | 2.49 | lesson:vo121-v2.m4a |
+| `huddleStudy` | builder | Let's study them. | 1.63 | re-recorded 16 Dec 2026 (v2) |
+| `huddleTypes` | builder | No! They're all different types. | 3.24 | recorded 16 Dec 2026 (v2) |
 | `introBridge` | builder | We've got a bridge to build! | 1.88 | lesson:vo115.m4a |
 | `introFrames` | builder | We'll use these triangular frames to build it. | 4.13 | lesson:vo116.m4a |
 | `l01Narration` | builder | This is a triangle. | 2.24 | lesson:vo022.m4a |
@@ -87,7 +112,7 @@ The lesson's recording tools (local voice clone, pause tightening, word timing) 
 | `l11Narration` | builder | Let's measure them. | 1.61 | lesson:vo088.m4a |
 | `l12Prompt` | builder | What do you notice about the angles? | 2.89 | lesson:vo037.m4a |
 | `l13Narration` | builder | All three angles are less than 90°. So they are acute angles. | 7.07 | lesson:vo038.m4a |
-| `l14Narration` | builder | A triangle which has 3 acute angles is called an acute-angled triangle. | 6.8 | lesson:vo039-v2.m4a |
+| `l14Narration` | builder | A triangle which has 3 acute angles is called an acute-angled triangle. | 7.13 | re-recorded 16 Dec 2026 (v3) |
 | `l15Assisted` | builder | Now one angle is 90°. | 3.27 | lesson:vo092.m4a |
 | `l15Explain` | builder | I moved this vertex until one corner became a square corner. | 4.54 | lesson:vo112.m4a |
 | `l15Instruction` | builder | Drag any vertex to make any angle 90°. | 4.1 | lesson:vo122.m4a |
@@ -119,14 +144,14 @@ The lesson's recording tools (local voice clone, pause tightening, word timing) 
 | `observeRight` | narrator | This is a right-angled triangle. | 2.56 | game:vo124.m4a |
 | `observeScalene` | narrator | This is a scalene triangle. | 2.31 | game:vo122.m4a |
 | `r01Narration` | builder | Based on the lengths of its sides, a triangle can be scalene, isosceles or equilateral. | 6.56 | lesson:vo084.m4a |
-| `r02Narration` | builder | Based on its angles, a triangle can be acute-angled, right-angled or obtuse-angled. | 7.68 | lesson:vo095-v2.m4a |
+| `r02Narration` | builder | Based on its angles, a triangle can be acute-angled, right-angled or obtuse-angled. | 6.61 | re-recorded 16 Dec 2026 (v3) |
 | `recapClosing` | builder | A triangle can be classified by both its sides and its angles. | 5.25 | lesson:vo063.m4a |
-| `recapLineAcute` | builder | Acute-angled. All angles are less than 90°. | 4.79 | lesson:vo060-v2.m4a |
+| `recapLineAcute` | builder | Acute-angled. All angles are less than 90°. | 4.35 | re-recorded 16 Dec 2026 (v3) |
 | `recapLineEquilateral` | builder | Equilateral. All three sides are equal. | 4.23 | lesson:vo059.m4a |
 | `recapLineIsosceles` | builder | Isosceles. Two sides are equal. | 3.3 | lesson:vo058.m4a |
-| `recapLineObtuse` | builder | Obtuse-angled. One angle is greater than 90°. | 5.92 | lesson:vo062.m4a |
+| `recapLineObtuse` | builder | Obtuse-angled. One angle is greater than 90°. | 4.44 | re-recorded 16 Dec 2026 (v3) |
 | `recapLineRight` | builder | Right-angled. One angle is 90°. | 4.27 | lesson:vo061.m4a |
-| `recapLineScalene` | builder | Scalene. All sides are different. | 3.56 | lesson:vo057.m4a |
+| `recapLineScalene` | builder | Scalene. All sides are different. | 2.96 | re-recorded 16 Dec 2026 (v3) |
 | `recapNarration` | builder | Let's summarise what we learned. | 2.49 | lesson:vo056.m4a |
 | `summaryBuild` | builder | Now you know them all. Let's build the bridge! | 3.94 | lesson:vo105.m4a |
 | `summaryFrames` | builder | Bridges are built from triangle frames. | 3.57 | lesson:vo104.m4a |

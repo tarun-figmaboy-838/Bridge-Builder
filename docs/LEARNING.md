@@ -182,7 +182,7 @@ music duck under the voice.
 
 Only the beaver's voice is used. 15 lines are the studio voice (Gemini TTS "Charon"); the rest were cloned
 locally with Chatterbox (MIT) from his studio clips by the lesson repository's own tools (`tools/vo/` there), which
-are not part of this project. Every spoken line (`SPOKEN_LINES` in learning-content.js) must have a clip: a test
+are not part of this project; `tools/vo/retake.py` runs them, read only, to re-record a line here (no online service). Every spoken line (`SPOKEN_LINES` in learning-content.js) must have a clip: a test
 fails otherwise. A new clip goes in as `assets/VO/en/<key>.ogg` and `.m4a`, with its seconds in
 `js/data/vo-lines.js` and its word times in `js/data/vo-word-times.js` (see [VOICEOVER.md](VOICEOVER.md)).
 

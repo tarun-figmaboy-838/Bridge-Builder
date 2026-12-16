@@ -69,7 +69,10 @@ export function createVoiceManager({ audio }) {
     if (canOgg && (formats.includes('ogg') || buildHasOgg)) return 'ogg';
     return formats.find((f) => f !== 'ogg') ?? 'm4a';
   };
-  const urlFor = (key, clip) => I18n?.voice ? I18n.voice(key, extFor(clip)) : `assets/VO/en/${key}.${extFor(clip)}`;
+  // A re-recorded clip carries a version (vo-lines.js `v`): its URL changes, so a browser that kept the old clip
+  // (assets are cached for a week) fetches the new one.
+  const urlFor = (key, clip) => (I18n?.voice ? I18n.voice(key, extFor(clip)) : `assets/VO/en/${key}.${extFor(clip)}`)
+    + (clip?.v ? `?v=${clip.v}` : '');
   /** The locale key of a line: given by the caller, else the key whose English (or current-language) text it is. */
   const keyFor = (text, key) => key ?? I18n?.keyOf?.(normalize(text)) ?? null;
   const clipFor = (text, key) => {

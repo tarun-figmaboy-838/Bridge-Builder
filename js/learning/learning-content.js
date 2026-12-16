@@ -21,7 +21,7 @@ import { T } from '../core/i18n-bridge.js';
 export const LEARNING_COPY = Object.freeze({
   workshopTitle: T('lessonTitle'),
   /** The opening (bug sheet L-01), before the lesson: the operator in his cab on the site, two lines only
-   *  (js/screens/intro-screen.js); the crew's huddle asks the question and ends on "No! Let's study them."
+   *  (js/screens/intro-screen.js); the crew's huddle asks the question and ends on "No! They're all different types." and "Let's study them."
    *  (so the sheet adds no line of its own); the blueprint unrolls and the lesson's own L01 follows. */
   intro: Object.freeze([T('introBridge'), T('introFrames')]),
   /** The crew's huddle at the plan table, between the opening and the blueprint (js/learning/crew-huddle.js): who
@@ -30,6 +30,7 @@ export const LEARNING_COPY = Object.freeze({
     Object.freeze({ speaker: 'builder', text: T('huddlePlan') }),
     Object.freeze({ speaker: 'left', text: T('huddleFull') }),
     Object.freeze({ speaker: 'right', text: T('huddleSame') }),
+    Object.freeze({ speaker: 'builder', text: T('huddleTypes') }),
     Object.freeze({ speaker: 'builder', text: T('huddleStudy') }),
   ]),
   skip: T('btnSkipIntro'),

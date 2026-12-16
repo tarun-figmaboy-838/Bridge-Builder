@@ -213,8 +213,9 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
     if (Math.abs(at.k - to.k) < 0.004 && Math.abs(at.tx - to.tx) < 1 && Math.abs(at.ty - to.ty) < 1) return;
     await canvas.moveCamera(to, { duration: 900, signal: signal() });
   }
-  /** A split question answered (L19, L20, CFU05): its answers' column has gone, so the shape and the name plates
-   *  under it ease to the middle of the sheet together, on one clock (user, 16 Dec: they stayed on the left). */
+  /** Both names given (the end of L20, and of CFU05, which asks both): the answers' column has gone, so the shape
+   *  and its two name plates ease to the middle of the sheet together, on one clock (user, 16 Dec: they stayed on the
+   *  left). L19's one name stays on the left: L20 asks the second with the same shape, so it never goes there and back. */
   const MOVE_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
   async function centreUp() {
     const to = cameraFor(ROOM.center);
@@ -285,7 +286,7 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
       const to = cameraFor(room, framed(screen, canvas.points), screen);
       // L22: the tags under the triangle travel with it, at the camera's pace and easing (user, 15 Dec: they set off
       // only after it had stopped, "the tag shift late").
-      // L20: a shape centred at the end of L19 goes back to the left for the answers, its plates with it.
+      // L20: the shape and its first plate stay on the left for the second question (from a review jump, they go there).
       const tagsTo = !dock?.tags?.length ? null : screen.kind === 'dualTags' ? dockSpot(to) : screen.layout === 'split' ? SPLIT.plates : null;
       const tagsAlong = tagsTo ? dock.moveTo(tagsTo, { row: true, ms: 950, easing: MOVE_EASE }) : null;
       await Promise.all([canvas.moveCamera(to, { duration: 950, signal: signal() }), tagsAlong]);
@@ -1093,8 +1094,9 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
           if (!reduced()) burstOn(board.overlayEl, tag, { count: 14, spread: 120 });
         } else if (tag) { await dock.adopt(tag); audio.play('stamp'); }
         options.element.remove();
-        // The answers have gone: the shape and its name plates move to the middle of the sheet together.
-        if (split && q === questions.length - 1) await centreUp();
+        // Both names given: the shape and its name plates move to the middle of the sheet together (not after L19's
+        // first name: L20 goes on with the same shape on the left).
+        if (split && q === questions.length - 1 && screen.step !== 'sides') await centreUp();
         // The last answer of a screen with its own success line (CFU05) is not praised twice ("That's correct!" then
         // "Correct! This triangle is ...").
         if (!(screen.success && q === questions.length - 1)) await say(question.right ?? LEARNING_COPY.feedback.correct, 'correct');

@@ -1432,15 +1432,16 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
     if (!runner) throw new Error(`Unknown learning screen kind: ${screen.kind}`);
     notify();
     if (faultAt === screen.id) { faultAt = null; throw new Error(`QA fault injected on ${screen.id}`); }
-    nextFollows = !manual && endsOnNext(screen);
+    // A definition or a check stays on the sheet until Next is pressed (bottom right, clear of the work). A review
+    // visit shows the same key, so a reviewer sees what a learner sees; pressing it there stands for the panel's Next.
+    nextFollows = endsOnNext(screen);
     try {
       await runner.call(runners, screen);
-      // A definition or a check stays on the sheet until the learner presses Next (bottom right, clear of the work).
-      if (nextFollows && !manual) await continueButton({ text: LEARNING_COPY.next, right: NEXT_RIGHT, top: FOOT });
+      if (nextFollows) await continueButton({ text: LEARNING_COPY.next, right: NEXT_RIGHT, top: FOOT });
     } finally {
       nextFollows = false;
     }
-    await manualGate();
+    if (!endsOnNext(screen)) await manualGate();
   }
 
   /* ---------- QA hooks (?qa=1 or DEBUG_MODE): read-only state and client-space targets ---------- */

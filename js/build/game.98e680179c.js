@@ -11651,14 +11651,14 @@ const runner = runners[screen.kind];
 if (!runner) throw new Error(`Unknown learning screen kind: ${screen.kind}`);
 notify();
 if (faultAt === screen.id) { faultAt = null; throw new Error(`QA fault injected on ${screen.id}`); }
-nextFollows = !manual && endsOnNext(screen);
+nextFollows = endsOnNext(screen);
 try {
 await runner.call(runners, screen);
-if (nextFollows && !manual) await continueButton({ text: LEARNING_COPY.next, right: NEXT_RIGHT, top: FOOT });
+if (nextFollows) await continueButton({ text: LEARNING_COPY.next, right: NEXT_RIGHT, top: FOOT });
 } finally {
 nextFollows = false;
 }
-await manualGate();
+if (!endsOnNext(screen)) await manualGate();
 }
 function installHooks() {
 const client = (point) => canvas.toClient(point[0], point[1]);

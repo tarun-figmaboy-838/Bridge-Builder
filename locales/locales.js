@@ -56,7 +56,7 @@
   "hintAlign": "Move the frame over the glowing spot.",
   "hintLowerFrame": "Lower the frame onto the glowing spot.",
   "hintDrop": "Press DROP to place the frame.",
-  "hintMissedSpot": "Splash! Drop it on the glowing spot.",
+  "hintMissedSpot": "Drop it on the glowing spot.",
   "gameCorrect": "Great choice!",
   "gameIncorrect": "That frame does not fit.",
   "observeEquilateral": "This is an equilateral triangle.",

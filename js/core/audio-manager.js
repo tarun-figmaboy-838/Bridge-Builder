@@ -4,6 +4,8 @@
  * Guards: per-sound minimum interval, and loud cues are staggered so two never fire at once.
  */
 const LOUD_GAP_SECONDS = 0.085;
+/** A cue asked for while a tap is waking the sound plays once it is awake, if that is within this long (ms). */
+const LATE_CUE_MS = 400;
 const STORAGE_KEY = 'bridge-builder.muted';
 
 function createNoiseBuffer(context, seconds) {
@@ -830,6 +832,7 @@ export function createAudioManager() {
   let muted = readStoredMute();
   let ducked = false;
   let lastLoudAt = 0;
+  let waking = null;                 // the browser waking the sound after a tap (resume() under way)
   const lastPlayed = new Map();
   const activeLoops = new Map();
   const listeners = new Set();
@@ -880,7 +883,10 @@ export function createAudioManager() {
       const ctx = ensureContext();
       if (!ctx) return Promise.resolve(false);
       if (ctx.state !== 'suspended') return Promise.resolve(isReady());
-      return ctx.resume().then(() => isReady(), () => false);
+      const resumed = ctx.resume().then(() => isReady(), () => false);
+      waking = resumed;
+      resumed.then(() => { if (waking === resumed) waking = null; });
+      return resumed;
     },
     /** True once the browser lets sound play (after the first tap, or at once where autoplay is allowed). */
     get ready() {
@@ -892,7 +898,15 @@ export function createAudioManager() {
         console.warn(`[audio] unknown sound: ${name}`);
         return;
       }
-      if (muted || !isReady()) return;              // muted: nothing is scheduled
+      if (muted) return;                             // muted: nothing is scheduled
+      if (!isReady()) {
+        // The first tap on a fresh page (Play) wakes the sound and asks for its own cue in the same moment, before
+        // the browser has finished waking it: the cue waits for that (a few ms) instead of being dropped (user,
+        // 16 Dec: Play was silent). A cue asked for long before a tap (the title's drop) is not played late.
+        const asked = performance.now();
+        waking?.then((ok) => { if (ok && performance.now() - asked < LATE_CUE_MS) this.play(name, options); });
+        return;
+      }
       const now = context.currentTime;
       if (now - (lastPlayed.get(name) ?? -1) < (definition.minInterval ?? 0.05)) return;
       let t0 = now + 0.005;

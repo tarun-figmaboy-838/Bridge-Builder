@@ -27,7 +27,7 @@ export const VO_CLIPS = Object.freeze({
   fbRetry: Object.freeze({ seconds: 2.31, speaker: 'builder' }),
   gameCorrect: Object.freeze({ seconds: 1.39, speaker: 'narrator' }),
   gameIncorrect: Object.freeze({ seconds: 2.25, speaker: 'narrator' }),
-  hintMissedSpot: Object.freeze({ seconds: 3.78, speaker: 'narrator', v: 3 }),
+  hintMissedSpot: Object.freeze({ seconds: 2.06, speaker: 'narrator', v: 4 }),
   howToPlayIntro: Object.freeze({ seconds: 5, speaker: 'narrator' }),
   howToPlayStepMove: Object.freeze({ seconds: 1.37, speaker: 'narrator' }),
   howToPlayStepPick: Object.freeze({ seconds: 1.51, speaker: 'narrator' }),

@@ -2,7 +2,7 @@
 
 Every spoken line has one recorded clip, named by its text key: `assets/VO/en/<key>.ogg` (Ogg Opus) and `assets/VO/en/<key>.m4a` (AAC). The English text is in `locales/locales.json` under the same key, so a line and its clip can never drift apart. Both source projects' clips were kept as recorded, renamed to their keys, with byte-identical duplicates merged (the full record is `docs/vo-map.json`), except the lines re-recorded on 16 Dec 2026 (see **Re-recorded** below).
 
-111 clips: 3.05 MB as Ogg, 3.9 MB as AAC. A browser downloads only one format.
+111 clips: 3.04 MB as Ogg, 3.88 MB as AAC. A browser downloads only one format.
 
 **Formats.** The page plays the Ogg where the browser plays Opus. The production page is marked `<html data-vo-ogg>` and the voice manager checks `canPlayType`. Elsewhere, such as Safari, it plays the AAC. MP3 is not shipped: every target browser plays one of the two. This deviates from the localisation skill's `.webm`: Ogg Opus and AAC are what the two source projects had recorded and verified, and `.webm` would have meant re-encoding them all.
 
@@ -32,7 +32,8 @@ browser that kept the old clip fetches the new one.
 
 A take is scaled to peak at 0.89 of full scale before it is encoded, so loud words do not clip. `retake.py --tighten KEY`
 shortens a long pause between sentences in a clip already recorded (to 0.45 s), and `retake.py --times KEY` only re-times
-its caption words; neither loads the voice model.
+its caption words; `retake.py --start-at KEY MS` keeps a clip from MS on (the word before it dropped); none of these
+loads the voice model.
 
 | Key | What changed |
 |---|---|
@@ -46,7 +47,7 @@ its caption words; neither loads the voice model.
 | `r02Narration` | the pauses inside "acute-angled", "right-angled" and "obtuse-angled" cut out; recorded again kept under full scale, so the peaks no longer clip |
 | `fbLengths` | "lengths" sounded like "lens" |
 | `huddlePlan` | "team" sounded like "Ting"; recorded again kept under full scale, so the peaks no longer clip |
-| `hintMissedSpot` | new: the water-miss line in the game (narrator), had no clip; its caption now starts with the voice |
+| `hintMissedSpot` | new: the water-miss line in the game (narrator), had no clip; "Splash!" cut from its start (the splash is the sound effect), so it says "Drop it on the glowing spot." |
 | `l20Prompt` | was "What type is this triangle by its angles?"; now matches L19's "What type of triangle is this by its sides?" |
 | `completeBanner` | a 0.9 s pause after "Excellent work!" tightened to 0.45 s |
 | `l13Narration` | a 1.1 s pause between the sentences tightened to 0.45 s |
@@ -87,7 +88,7 @@ its caption words; neither loads the voice model.
 | `fbRetry` | builder | Not quite. Try again. | 2.31 | lesson:vo106.m4a |
 | `gameCorrect` | narrator | Great choice! | 1.39 | game:vo139.m4a |
 | `gameIncorrect` | narrator | That frame does not fit. | 2.25 | game:vo140.m4a |
-| `hintMissedSpot` | narrator | Splash! Drop it on the glowing spot. | 3.78 | recorded 16 Dec 2026 (v3) |
+| `hintMissedSpot` | narrator | Drop it on the glowing spot. | 2.06 | recorded 16 Dec 2026 (v4) |
 | `howToPlayIntro` | narrator | Use the crane to pick the triangle we need and place it on the bridge. | 5 | game:vo132.m4a |
 | `howToPlayStepMove` | narrator | Move the crane | 1.37 | game:vo133.m4a |
 | `howToPlayStepPick` | narrator | Pick the triangle | 1.51 | game:vo134.m4a |

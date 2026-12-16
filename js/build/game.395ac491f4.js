@@ -2036,7 +2036,7 @@ fbLengths: [320, 535, 1560, 1769, 1977, 2186, 2574, 2783],
 fbRetry: [320, 565, 1540, 1713],
 gameCorrect: [490, 820],
 gameIncorrect: [320, 734, 928, 1252, 1446],
-hintMissedSpot: [320, 2060, 2231, 2403, 2574, 2746, 3089],
+hintMissedSpot: [340, 511, 683, 854, 1026, 1369],
 howToPlayIntro: [320, 506, 892, 1079, 1405, 1881, 2068, 2440, 2626, 2812, 3209, 3495, 3791, 4098, 4284],
 howToPlayStepMove: [320, 587, 853],
 howToPlayStepPick: [320, 678, 865],
@@ -4559,6 +4559,7 @@ return { canDecode, preloadImages };
 });
 __define('js/core/audio-manager.js', function () {
 const LOUD_GAP_SECONDS = 0.085;
+const LATE_CUE_MS = 400;
 const STORAGE_KEY = 'bridge-builder.muted';
 function createNoiseBuffer(context, seconds) {
 const length = Math.floor(context.sampleRate * seconds);
@@ -5305,6 +5306,7 @@ let noiseBuffer = null;
 let muted = readStoredMute();
 let ducked = false;
 let lastLoudAt = 0;
+let waking = null;
 const lastPlayed = new Map();
 const activeLoops = new Map();
 const listeners = new Set();
@@ -5345,7 +5347,10 @@ try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } ca
 const ctx = ensureContext();
 if (!ctx) return Promise.resolve(false);
 if (ctx.state !== 'suspended') return Promise.resolve(isReady());
-return ctx.resume().then(() => isReady(), () => false);
+const resumed = ctx.resume().then(() => isReady(), () => false);
+waking = resumed;
+resumed.then(() => { if (waking === resumed) waking = null; });
+return resumed;
 },
 get ready() {
 return isReady();
@@ -5356,7 +5361,12 @@ if (!definition) {
 console.warn(`[audio] unknown sound: ${name}`);
 return;
 }
-if (muted || !isReady()) return;
+if (muted) return;
+if (!isReady()) {
+const asked = performance.now();
+waking?.then((ok) => { if (ok && performance.now() - asked < LATE_CUE_MS) this.play(name, options); });
+return;
+}
 const now = context.currentTime;
 if (now - (lastPlayed.get(name) ?? -1) < (definition.minInterval ?? 0.05)) return;
 let t0 = now + 0.005;
@@ -5469,7 +5479,7 @@ fbLengths: Object.freeze({ seconds: 3.45, speaker: 'builder', v: 2 }),
 fbRetry: Object.freeze({ seconds: 2.31, speaker: 'builder' }),
 gameCorrect: Object.freeze({ seconds: 1.39, speaker: 'narrator' }),
 gameIncorrect: Object.freeze({ seconds: 2.25, speaker: 'narrator' }),
-hintMissedSpot: Object.freeze({ seconds: 3.78, speaker: 'narrator', v: 3 }),
+hintMissedSpot: Object.freeze({ seconds: 2.06, speaker: 'narrator', v: 4 }),
 howToPlayIntro: Object.freeze({ seconds: 5, speaker: 'narrator' }),
 howToPlayStepMove: Object.freeze({ seconds: 1.37, speaker: 'narrator' }),
 howToPlayStepPick: Object.freeze({ seconds: 1.51, speaker: 'narrator' }),
@@ -8322,6 +8332,8 @@ const { createSequenceScope, wait, isAbortError, prefersReducedMotion } = __requ
 const { debugLog } = __require('js/core/debug-overlay.js');
 const INVITE_AFTER_MS = 3500;
 const HINT_AFTER_MS = 5000;
+const SPLASH_AT_MS = 430;
+const MISS_LINE_AT_MS = 1000;
 const CLAW_HALF_WIDTH = 26;
 const LOAD_SHOT = Object.freeze({ y: 465, scale: 1.45 });
 const FIT_SHOT = Object.freeze({ y: LOAD_SHOT.y, maxScale: LOAD_SHOT.scale, room: 520 });
@@ -8592,7 +8604,7 @@ triangles.placeInWorld(released.option, released.left, released.top, released.sc
 bridge.setSocketAligned(false);
 builder.worry();
 audio.play('softNo');
-const told = wait(reduced() ? 0 : 650, signal).then(() => feedback.explain([COPY.hints.missedSpot], signal));
+const told = wait(reduced() ? 0 : MISS_LINE_AT_MS, signal).then(() => feedback.explain([COPY.hints.missedSpot], signal));
 told.catch(() => {});
 const sinking = sinkFrame(released.option).then(() => camera.shake(4, 260));
 await crane.liftAway({ signal });
@@ -8636,7 +8648,7 @@ const top = parseFloat(option.element.style.top) || 0;
 const scale = option.placedScale ?? 1;
 const x = left + option.centroid[0] * scale;
 const falling = triangles.dropIntoWater(option, { fall: Math.max(260, WATER_LINE_Y + 40 - top) });
-await wait(reduced() ? 0 : 430, scope.signal);
+await wait(reduced() ? 0 : SPLASH_AT_MS, scope.signal);
 fx?.splash(x, WATER_LINE_Y + 10);
 audio.play('splash');
 await falling;

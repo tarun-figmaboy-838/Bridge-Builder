@@ -25,7 +25,7 @@ export const VO_WORD_TIMES = Object.freeze({
   fbRetry: [320, 565, 1540, 1713],
   gameCorrect: [490, 820],
   gameIncorrect: [320, 734, 928, 1252, 1446],
-  hintMissedSpot: [320, 2060, 2231, 2403, 2574, 2746, 3089],
+  hintMissedSpot: [340, 511, 683, 854, 1026, 1369],
   howToPlayIntro: [320, 506, 892, 1079, 1405, 1881, 2068, 2440, 2626, 2812, 3209, 3495, 3791, 4098, 4284],
   howToPlayStepMove: [320, 587, 853],
   howToPlayStepPick: [320, 678, 865],

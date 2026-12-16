@@ -9,6 +9,7 @@ with the tool Python that folder's clone.py sets up (Chatterbox + faster-whisper
     ... --takes 4      takes per line (default 3)       --seed 2000   other takes than the last run's
     ... --tighten KEY ...   no new take: cuts long pauses between a clip's sentences (and times its caption again)
     ... --times KEY ...     no new take: only times a clip's caption again
+    ... --start-at KEY MS   no new take: the clip starts at MS (the words before it dropped), its caption timed again
 
 For each key (its line is the English text in locales/locales.json):
   1. TAKES takes are recorded, each with its own seed;
@@ -64,6 +65,7 @@ PAUSE_MS = 70           # a pause inside a joined word ("acute ... angled") is c
 FADE_MS = 10
 PEAK = 0.89             # loudest sample (-1 dBFS): a louder take is turned down, never cut flat (clipping)
 LONG_PAUSE_MS = 800     # --tighten: a pause between a line's sentences longer than this drags...
+LEAD_MS = 320           # --start-at: room tone kept before the first word, like the studio clips
 SENTENCE_PAUSE_MS = 450 # ...and is cut to this
 
 
@@ -258,6 +260,31 @@ def write_entry(path, key, line):
     open(path, "w", encoding="utf-8").write(source)
 
 
+def start_at(key, ms, source):
+    """Keeps a clip from `ms` on, with LEAD_MS of its own room tone before the voice (a word it opened with dropped:
+    "Splash!" is the splash sound now, user 16 Dec), as a new version."""
+    import numpy as np
+    import soundfile
+
+    entry = manifest_entry(source, key)
+    clip = os.path.join(VO_DIR, f"{key}.m4a")
+    with tempfile.TemporaryDirectory() as work:
+        wav, out = os.path.join(work, f"{key}.wav"), os.path.join(work, f"{key}.m4a")
+        clone.decode_wav(clip, wav, 24000)
+        samples, rate = soundfile.read(wav, dtype="float32")
+        samples = samples[max(0, int(rate * (ms - LEAD_MS) / 1000)):].copy()
+        fade = int(rate * FADE_MS / 1000)
+        samples[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+        soundfile.write(wav, under_peak(samples), rate, subtype="PCM_16")
+        subprocess.run(["afconvert", "-f", "m4af", "-d", "aac", "-b", "64000", wav, out], check=True, capture_output=True)
+        clone.to_ogg(out)
+        for ext in ("m4a", "ogg"):
+            shutil.copyfile(out[:-4] + "." + ext, os.path.join(VO_DIR, f"{key}.{ext}"))
+    version = int(entry.get("v", 1)) + 1
+    write_entry(LINES_JS, key, f"  {key}: Object.freeze({{ seconds: {seconds_of(clip)}, speaker: '{entry['speaker']}', v: {version} }}),")
+    print(f"{key} (v{version}): starts at {ms} ms, now {seconds_of(clip)} s")
+
+
 def tidy(keys, english, source, tighten):
     """Keeps each clip's recorded voice. --tighten: a pause between its sentences longer than LONG_PAUSE_MS (it drags:
     "That's correct! ... Two sides are equal.") is cut to SENTENCE_PAUSE_MS, and the clip gets a new version;
@@ -291,6 +318,12 @@ def main():
     from faster_whisper import WhisperModel
 
     args = sys.argv[1:]
+    if "--start-at" in args:
+        at = args.index("--start-at")
+        key, ms = args[at + 1], int(args[at + 2])
+        start_at(key, ms, open(LINES_JS, encoding="utf-8").read())
+        tidy([key], json.load(open(LOCALES, encoding="utf-8"))["en"], open(LINES_JS, encoding="utf-8").read(), False)
+        return
     if "--tighten" in args or "--times" in args:
         keys = [a for a in args if not a.startswith("--")]
         tidy(keys, json.load(open(LOCALES, encoding="utf-8"))["en"], open(LINES_JS, encoding="utf-8").read(), "--tighten" in args)

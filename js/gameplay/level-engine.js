@@ -12,7 +12,9 @@ import { debugLog } from '../core/debug-overlay.js';
 const INVITE_AFTER_MS = 3500;
 const HINT_AFTER_MS = 5000;          // a step's hint appears once the learner has stayed on that step this long
 const SPLASH_AT_MS = 430;            // a frame let go over the water meets it this long after it falls...
-const MISS_LINE_AT_MS = 1000;        // ...and the line telling where to drop it starts once the splash has rung
+const MISSED_SPOT_LINE = 'hintMissedSpot';   // its locale key (COPY.hints.missedSpot), for the narration fetch
+const MISS_LINE_AT_MS = 500;         // ...and the line telling where to drop it starts just after (its clip opens on
+                                     // 0.3 s of room, so "Drop" is heard as the splash dies away)
 const CLAW_HALF_WIDTH = 26;          // the open jaws reach this far either side of the cable
 /** The close-up on the bridge once a frame is on the hook (the yard view before it is the wide shot): placed so
  *  that the raised hook, the frame, the spot and (after the drop) the whole grown frame stay clear of the task
@@ -263,6 +265,9 @@ export function createLevelEngine({ gameState, crane, claw, triangles, bridge, p
     const level = LEVELS[index];
     currentLevelIndex = index;
     gameState.update({ currentLevelIndex: index, activeSocketId: level.bridgeStage, transition: 'level:start' });
+    // The water-miss line is fetched while the task is asked (once: it is kept), so it follows the splash at once
+    // the first time a frame misses its spot (fetched only then, it came late; user, 16 Dec).
+    voice.prefetch?.([MISSED_SPOT_LINE]);
     placement.setActiveStage(level.bridgeStage);
     if (!placement.activeStage) console.error(`[level] task ${level.id}: unknown bridge stage "${level.bridgeStage}"`);
     const groupChanged = currentGroup !== level.optionGroup;
@@ -353,8 +358,8 @@ export function createLevelEngine({ gameState, crane, claw, triangles, bridge, p
     bridge.setSocketAligned(false);
     builder.worry();
     audio.play('softNo');
-    // The splash is a sound, not a word (user, 16 Dec): the line ("Drop it on the glowing spot.") starts once the
-    // splash has been heard (it lands at SPLASH_AT_MS and rings for about 0.6 s), so the voice does not turn it down.
+    // The splash is a sound, not a word (user, 16 Dec): the line ("Drop it on the glowing spot.") follows it at once
+    // (the splash lands at SPLASH_AT_MS; the clip is fetched ahead, while task 1 is asked).
     const told = wait(reduced() ? 0 : MISS_LINE_AT_MS, signal).then(() => feedback.explain([COPY.hints.missedSpot], signal));
     told.catch(() => {});                                  // (a cancelled line is reported by the awaits below)
     const sinking = sinkFrame(released.option).then(() => camera.shake(4, 260));

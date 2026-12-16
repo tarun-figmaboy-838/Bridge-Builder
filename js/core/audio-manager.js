@@ -908,7 +908,7 @@ export function createAudioManager() {
         return;
       }
       const now = context.currentTime;
-      if (now - (lastPlayed.get(name) ?? -1) < (definition.minInterval ?? 0.05)) return;
+      if (now - (lastPlayed.get(name) ?? -Infinity) < (definition.minInterval ?? 0.05)) return;   // (a first play is never held back)
       let t0 = now + 0.005;
       if (definition.loud) {
         if (t0 - lastLoudAt < LOUD_GAP_SECONDS) t0 = lastLoudAt + LOUD_GAP_SECONDS;

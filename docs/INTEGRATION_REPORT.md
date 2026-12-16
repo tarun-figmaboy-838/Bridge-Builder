@@ -12,7 +12,7 @@ Neither source repository was changed. All work is in this project (`Bridge-Buil
 ## The journey
 
 ```
-Title (the site before the bridge, the sign, Play)
+Title (the site before the bridge; where the browser holds sound back, Tap to start first; the sign drops with its sounds; Play)
  └ Play → the opening on the live site, about 25 s at real narration speed (docs/PERFORMANCE_REPORT.md)
      establish: the camera drifts in over the canal; the pontoon surfaces, the frames drop onto it
      I01 "We've got a bridge to build!"          the missing sections of the bridge glow on the deck

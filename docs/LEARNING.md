@@ -10,7 +10,7 @@ measurements are used, with the QA sheet's wording corrections.
 ## Flow
 
 ```
-Title → Play → the opening on the live site (js/screens/intro-screen.js): the camera establishes the site, the
+Title (Tap to start where the browser holds sound back, then the sign drops with its sounds) → Play → the opening on the live site (js/screens/intro-screen.js): the camera establishes the site, the
        pontoon surfaces and the frames drop onto it; "We've got a bridge to build!" (the missing sections glow);
        "We'll use these triangular frames to build it." (the camera leans to the yard, the operator points, the
        frames lift and settle).

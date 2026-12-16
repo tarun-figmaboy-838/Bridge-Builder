@@ -651,6 +651,7 @@ const CAST = [
 { who: 'builder', feet: [215, 1062], width: 217, aspect: 1.835, foot: 0.447 },
 ];
 const PLAY_POP_MS = 1650;
+const SOUND_CHECK_MS = 250;
 function createTitleScreen({ els, audio, voice, camera, builder, screenManager, startScreen = null, titleArtSrc = titleArt(false), whenSiteReady = async () => {}, onPlay = () => {} }) {
 let root = null;
 let sign = null;
@@ -678,6 +679,39 @@ return shadow + body;
 return element;
 }
 function stopCast() {}
+function reveal(button, delay) {
+const at = Math.max(0, delay) + PLAY_POP_MS - 300;
+root.style.setProperty('--play-pop-at', `${at}ms`);
+root.classList.remove('is-gated');
+root.classList.add('is-revealing');
+sign?.drop({ delay: Math.max(0, delay) });
+const still = prefersReducedMotion();
+setTimeout(() => root?.classList.add('is-play-ready'), still ? 0 : at);
+setTimeout(() => root?.classList.remove('is-revealing'), still ? 0 : at + 700);
+button.focus({ preventScroll: true });
+}
+function holdForTap(button) {
+const tap = document.createElement('button');
+tap.type = 'button';
+tap.className = 'title-tap';
+tap.innerHTML = '<span class="title-tap__pill"></span>';
+tap.querySelector('.title-tap__pill').textContent = T('btnTapToStart');
+tap.setAttribute('aria-label', T('btnTapToStart'));
+root.appendChild(tap);
+tap.focus({ preventScroll: true });
+tap.addEventListener('click', async () => {
+if (!root || !root.contains(tap)) return;
+tap.disabled = true;
+const sound = audio.unlock();
+voice.unlock();
+audio.play('uiTap');
+tap.classList.add('is-leaving');
+await Promise.race([sound, wait(400)]);
+if (!root) return;
+tap.remove();
+reveal(button, 120);
+}, { once: true });
+}
 return {
 async enter() {
 builder.show();
@@ -687,8 +721,6 @@ root.classList.add('is-entering');
 els.overlays.appendChild(root);
 const mark = root.querySelector('.title-mark');
 sign = createTitleSign({ markEl: mark, sceneEl: root, audio });
-audio.unlock();
-sign.drop({ delay: 300 });
 mark.addEventListener('click', () => {
 if (!sign) return;
 if (sign.heard) { sign.hop(); return; }
@@ -696,6 +728,12 @@ audio.unlock();
 sign.redrop();
 });
 const button = root.querySelector('.start-button');
+root.classList.add('is-gated');
+const asked = performance.now();
+const soundOn = await Promise.race([audio.unlock(), wait(SOUND_CHECK_MS).then(() => false)]);
+if (!root) return;
+if (soundOn) reveal(button, 300 - (performance.now() - asked));
+else holdForTap(button);
 let pressed = false;
 button.addEventListener('click', async () => {
 if (pressed) return;
@@ -724,9 +762,7 @@ root = null;
 const next = typeof startScreen === 'function' ? startScreen() : { name: startScreen ?? 'intro' };
 screenManager.goWhenReady(next.name, next.payload, { fromScreen: 'title' });
 });
-setTimeout(() => root?.classList.add('is-play-ready'), prefersReducedMotion() ? 0 : PLAY_POP_MS);
 setTimeout(() => root?.classList.remove('is-entering'), 2400);
-button.focus({ preventScroll: true });
 },
 async exit() {
 sign?.stop();
@@ -5368,7 +5404,7 @@ waking?.then((ok) => { if (ok && performance.now() - asked < LATE_CUE_MS) this.p
 return;
 }
 const now = context.currentTime;
-if (now - (lastPlayed.get(name) ?? -1) < (definition.minInterval ?? 0.05)) return;
+if (now - (lastPlayed.get(name) ?? -Infinity) < (definition.minInterval ?? 0.05)) return;
 let t0 = now + 0.005;
 if (definition.loud) {
 if (t0 - lastLoudAt < LOUD_GAP_SECONDS) t0 = lastLoudAt + LOUD_GAP_SECONDS;
@@ -8333,7 +8369,8 @@ const { debugLog } = __require('js/core/debug-overlay.js');
 const INVITE_AFTER_MS = 3500;
 const HINT_AFTER_MS = 5000;
 const SPLASH_AT_MS = 430;
-const MISS_LINE_AT_MS = 1000;
+const MISSED_SPOT_LINE = 'hintMissedSpot';
+const MISS_LINE_AT_MS = 500;
 const CLAW_HALF_WIDTH = 26;
 const LOAD_SHOT = Object.freeze({ y: 465, scale: 1.45 });
 const FIT_SHOT = Object.freeze({ y: LOAD_SHOT.y, maxScale: LOAD_SHOT.scale, room: 520 });
@@ -8527,6 +8564,7 @@ async function startLevel(index, { firstEntry = false } = {}) {
 const level = LEVELS[index];
 currentLevelIndex = index;
 gameState.update({ currentLevelIndex: index, activeSocketId: level.bridgeStage, transition: 'level:start' });
+voice.prefetch?.([MISSED_SPOT_LINE]);
 placement.setActiveStage(level.bridgeStage);
 if (!placement.activeStage) console.error(`[level] task ${level.id}: unknown bridge stage "${level.bridgeStage}"`);
 const groupChanged = currentGroup !== level.optionGroup;

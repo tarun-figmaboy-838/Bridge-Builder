@@ -5,12 +5,11 @@ import { burst } from '../gameplay/confetti.js';
  * The title sign (Figma AI: BRIDGE BUILDER on a riveted navy girder under a camelback truss) is set down on the bare
  * bridge deck like a steel section lowered far too fast, with cartoon sounds. A slide-whistle fall; the left end hits
  * the deck first (clang), the sign tips and the right end slams down (a bigger clang, dust off the deck, sparks, the
- * view shakes); it squashes, hops (a spring's boing) and rocks still with a rattle of bolts and a wobble. A tap on it
- * makes it hop and land again: that tap is also the gesture
- * browsers wait for before any sound, so the clang is heard even where the first drop had to be silent.
+ * view shakes); it squashes, hops (a spring's boing) and rocks still with a rattle of bolts and a wobble. A tap on
+ * the sign does nothing (user, 16 Dec: no tap jump; the sounds are the fall's).
  *
  * Only transform and opacity move, timed in ms (Web Animations); `stop()` cancels every animation and timer.
- * With reduced motion the sign simply fades in, and a tap does nothing.
+ * With reduced motion the sign simply fades in.
  *
  * Markup: <h1 class="title-mark"> (falls and tips about its bottom-left corner) > .title-mark__body (squashes and rocks
  * about its foot) > img. The scene element hosts the dust puffs and takes the shake.
@@ -30,8 +29,6 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
   const body = markEl.querySelector('.title-mark__body');
   const running = new Set();
   const timers = new Set();
-  let busy = false;
-  let heard = false;                 // the last drop's slam was heard (the browser let sound play)
 
   const track = (animation) => {
     running.add(animation);
@@ -103,7 +100,6 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
         track(markEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay, fill: 'backwards' }));
         return;
       }
-      busy = true;
       track(markEl.animate([
         { transform: `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)`, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)' },   // gravity
         { transform: `translateY(0) rotate(${TILT_DEG}deg)`, offset: FALL_MS / LANDED_MS, easing: 'cubic-bezier(0.6, 0, 1, 0.6)' },
@@ -130,49 +126,10 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
         dust(feet().left, { count: 5, reach: 95, size: 0.8 });
         shake(3);
       });
-      later(delay + LANDED_MS, () => { heard = Boolean(audio?.ready); slam(1); });   // was the slam heard?
+      later(delay + LANDED_MS, () => slam(1));
       later(delay + LANDED_MS + 90, () => sound('comicBoing'));                    // squash, and up it hops
       later(delay + LANDED_MS + 320, () => sound('signRattle'));
       later(delay + LANDED_MS + 400, () => sound('comicWobble'));                  // it rocks still
-      later(delay + SETTLE_MS, () => { busy = false; });
-    },
-    /** True once a drop's slam was heard. */
-    get heard() { return heard; },
-    /** The first tap where the browser held the first drop silent: the sign is whisked up out of view and dropped
-     *  again, now with all its sounds. */
-    redrop() {
-      if (busy) return false;                              // still landing: the next tap tries again
-      if (prefersReducedMotion()) return true;
-      busy = true;
-      audio?.unlock?.();
-      sound('whoosh');
-      const lift = track(markEl.animate([
-        { transform: 'translateY(0) rotate(0deg)' },
-        { transform: `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)` },
-      ], { duration: 280, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)', fill: 'forwards' }));
-      lift.finished.then(() => {
-        lift.cancel();
-        busy = false;
-        this.drop({ delay: 0 });
-      }, () => {});
-      return true;
-    },
-    /** A tap: the sign hops and lands again, with its clang. */
-    hop() {
-      if (busy || prefersReducedMotion()) return;
-      busy = true;
-      audio?.unlock?.();
-      track(body.animate([
-        { transform: pose(0, 0, 1, 1) },
-        { transform: pose(0, 0, 1.05, 0.9), offset: 0.14, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' },      // crouch
-        { transform: pose(-70, -2, 0.97, 1.05), offset: 0.46, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },  // up
-        { transform: pose(0, 0, 1.06, 0.88), offset: 0.7, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },      // down
-        { transform: pose(-10, 0.6, 0.99, 1.02), offset: 0.84, easing: 'ease-in-out' },
-        { transform: pose(0, 0, 1, 1) },
-      ], { duration: 720 }));
-      later(90, () => sound('comicBoing', { size: 0.8 }));
-      later(504, () => slam(0.7));
-      later(720, () => { busy = false; });
     },
     /** Cancels every animation and timer (Play, or leaving the title). */
     stop() {
@@ -181,7 +138,6 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
       for (const animation of [...running]) animation.cancel();
       running.clear();
       for (const puff of sceneEl.querySelectorAll('.title-dust')) puff.remove();
-      busy = true;
     },
   };
 }

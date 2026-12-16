@@ -373,7 +373,7 @@
 /* The title sign (title-logo-v3, 1479 x 655) rests on the bare deck: its foot on the deck's top edge (y 506 in
    title-site-v2 at 1920 x 1080). It falls and tips about its bottom-left corner, squashes and rocks about its foot
    (js/screens/title-sign.js); a tap makes it hop. */
-.title-scene .title-mark { position: absolute; left: 480px; top: 85px; width: 960px; margin: 0; line-height: 0; display: block; gap: 0; transform-origin: 0% 100%; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.title-scene .title-mark { position: absolute; left: 480px; top: 85px; width: 960px; margin: 0; line-height: 0; display: block; gap: 0; transform-origin: 0% 100%; }
 .title-scene .title-mark__body { display: block; transform-origin: 50% 100%; }
 .title-scene .title-mark__logo { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgba(12, 32, 60, 0.3)); }
 /* Concrete dust off the deck when the sign lands (moved by title-sign.js: transform and opacity only). */

@@ -76,16 +76,9 @@ export function createTitleScreen({ els, audio, voice, camera, builder, screenMa
       sign = createTitleSign({ markEl: mark, sceneEl: root, audio });
       // The sign drops as the screen comes in, with its cartoon iron-drop sounds (slide whistle, CLANG, boing,
       // rattle, wobble), and Play pops up only once it has landed (css: .title-scene.is-entering .start-button;
-      // user, 16 Dec). A browser plays no sound before the player's first tap: where it held this drop silent, a tap
-      // on the sign drops it again with every sound; otherwise a tap makes it hop.
+      // user, 16 Dec). The sign takes no taps (user, 16 Dec: no tap jump).
       audio.unlock();                                     // where the browser allows sound without a tap, it starts now
       sign.drop({ delay: 300 });
-      mark.addEventListener('click', () => {
-        if (!sign) return;
-        if (sign.heard) { sign.hop(); return; }
-        audio.unlock();
-        sign.redrop();
-      });
       const button = root.querySelector('.start-button');
       let pressed = false;
       button.addEventListener('click', async () => {

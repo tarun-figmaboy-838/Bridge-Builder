@@ -494,8 +494,6 @@ function createTitleSign({ markEl, sceneEl, audio }) {
 const body = markEl.querySelector('.title-mark__body');
 const running = new Set();
 const timers = new Set();
-let busy = false;
-let heard = false;
 const track = (animation) => {
 running.add(animation);
 const forget = () => running.delete(animation);
@@ -556,7 +554,6 @@ if (prefersReducedMotion()) {
 track(markEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay, fill: 'backwards' }));
 return;
 }
-busy = true;
 track(markEl.animate([
 { transform: `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)`, easing: 'cubic-bezier(0.55, 0, 0.9, 0.45)' },
 { transform: `translateY(0) rotate(${TILT_DEG}deg)`, offset: FALL_MS / LANDED_MS, easing: 'cubic-bezier(0.6, 0, 1, 0.6)' },
@@ -583,45 +580,10 @@ sound('signClang', { size: 0.55 });
 dust(feet().left, { count: 5, reach: 95, size: 0.8 });
 shake(3);
 });
-later(delay + LANDED_MS, () => { heard = Boolean(audio?.ready); slam(1); });
+later(delay + LANDED_MS, () => slam(1));
 later(delay + LANDED_MS + 90, () => sound('comicBoing'));
 later(delay + LANDED_MS + 320, () => sound('signRattle'));
 later(delay + LANDED_MS + 400, () => sound('comicWobble'));
-later(delay + SETTLE_MS, () => { busy = false; });
-},
-get heard() { return heard; },
-redrop() {
-if (busy) return false;
-if (prefersReducedMotion()) return true;
-busy = true;
-audio?.unlock?.();
-sound('whoosh');
-const lift = track(markEl.animate([
-{ transform: 'translateY(0) rotate(0deg)' },
-{ transform: `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)` },
-], { duration: 280, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)', fill: 'forwards' }));
-lift.finished.then(() => {
-lift.cancel();
-busy = false;
-this.drop({ delay: 0 });
-}, () => {});
-return true;
-},
-hop() {
-if (busy || prefersReducedMotion()) return;
-busy = true;
-audio?.unlock?.();
-track(body.animate([
-{ transform: pose(0, 0, 1, 1) },
-{ transform: pose(0, 0, 1.05, 0.9), offset: 0.14, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' },
-{ transform: pose(-70, -2, 0.97, 1.05), offset: 0.46, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
-{ transform: pose(0, 0, 1.06, 0.88), offset: 0.7, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' },
-{ transform: pose(-10, 0.6, 0.99, 1.02), offset: 0.84, easing: 'ease-in-out' },
-{ transform: pose(0, 0, 1, 1) },
-], { duration: 720 }));
-later(90, () => sound('comicBoing', { size: 0.8 }));
-later(504, () => slam(0.7));
-later(720, () => { busy = false; });
 },
 stop() {
 for (const id of timers) clearTimeout(id);
@@ -629,7 +591,6 @@ timers.clear();
 for (const animation of [...running]) animation.cancel();
 running.clear();
 for (const puff of sceneEl.querySelectorAll('.title-dust')) puff.remove();
-busy = true;
 },
 };
 }
@@ -689,12 +650,6 @@ const mark = root.querySelector('.title-mark');
 sign = createTitleSign({ markEl: mark, sceneEl: root, audio });
 audio.unlock();
 sign.drop({ delay: 300 });
-mark.addEventListener('click', () => {
-if (!sign) return;
-if (sign.heard) { sign.hop(); return; }
-audio.unlock();
-sign.redrop();
-});
 const button = root.querySelector('.start-button');
 let pressed = false;
 button.addEventListener('click', async () => {

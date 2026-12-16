@@ -30,7 +30,7 @@ export const LEARNING_COPY = Object.freeze({
     Object.freeze({ speaker: 'builder', text: T('huddlePlan') }),
     Object.freeze({ speaker: 'left', text: T('huddleFull') }),
     Object.freeze({ speaker: 'right', text: T('huddleSame') }),
-    Object.freeze({ speaker: 'builder', text: T('huddleTypes') }),
+    Object.freeze({ speaker: 'builder', text: T('huddleTypes'), reply: true }),   // the answer: straight in
     Object.freeze({ speaker: 'builder', text: T('huddleStudy') }),
   ]),
   skip: T('btnSkipIntro'),

@@ -117,8 +117,8 @@ export function createLearningScreen({
       await playCrewHuddle({
         // On the world's shake layer, so the scene covers the crane and the yard.
         hostEl: els.workshop.parentElement, audio, signal, skipSignal: skip.signal, lines: LEARNING_COPY.huddle, skipLabel: null,
-        say: (text, { anchor, tail }) => feedback.showBubble(text, { anchor, tail, speaker: 'crew', minTop: 24 }).finished
-          .then(() => wait(300, signal)).then(() => feedback.hideBubble()),
+        say: (text, { anchor, tail, hold = 300, keep = false }) => feedback.showBubble(text, { anchor, tail, speaker: 'crew', minTop: 24 }).finished
+          .then(() => wait(hold, signal)).then(() => (keep ? undefined : feedback.hideBubble())),
         hush: () => { voice.stop(); feedback.hideBubble({ instant: true }); },
         onTable: () => enterWorkshop({ settle: true, signal }),
       });

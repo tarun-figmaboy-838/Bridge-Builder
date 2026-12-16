@@ -42,6 +42,8 @@ const LOOK = Object.freeze({
   plan: { x: 766, y: 690, zoom: 2.6 },
 });
 const EASE_IN_OUT = 'cubic-bezier(0.45, 0, 0.2, 1)';
+/** A reply follows the line it answers this long after its voice ends (the question's bubble stays up till then). */
+const REPLY_AFTER_MS = 100;
 const EASE_OUT = 'cubic-bezier(0.2, 0.8, 0.25, 1)';
 
 /** The rig's place for a look: `zoom` about the scene point, kept inside the stage (no edge ever shows). */
@@ -58,8 +60,9 @@ const onStage = (f, p) => ({ x: Math.round(f.tx + f.k * p.x), y: Math.round(f.ty
 /**
  *   hostEl     where the scene is mounted (the world's shake layer: over the whole site, crane included; under the HUD
  *              and the bubbles);
- *   lines      [{ speaker: 'builder' | 'left' | 'right', text }];
- *   say(text, { anchor, tail })  one line in a speech bubble; resolves once it has been read and is gone;
+ *   lines      [{ speaker: 'builder' | 'left' | 'right', text, reply? }] (reply: it answers the line before, at once);
+ *   say(text, { anchor, tail, hold?, keep? })  one line in a speech bubble; resolves once it has been read and is gone
+ *              (`hold` ms after its voice; `keep`: left up for the next bubble to replace);
  *   hush()     takes the bubble away at once (Skip);
  *   onTable()  the push is nearly in: put the worktable under the scene (returns a promise, awaited at the end);
  *   skipLabel  the Skip button's text, or null for no button of its own (the integrated journey has one Skip Intro
@@ -131,14 +134,21 @@ export async function playCrewHuddle({ hostEl, audio, signal, lines = [], say, h
     animate(layer, [{ opacity: 0 }, { opacity: 1 }], { duration: reduced ? 300 : 700, easing: 'ease-out' });
     await Promise.race([moveTo(LOOK.start, reduced ? 0 : 1300, EASE_OUT), aborted(both)]);
     await wait(reduced ? 200 : 300, both);
-    // 2. The talk: a bubble at a time; the camera turns to the next speaker between lines, never during one.
-    for (const { speaker, text } of lines) {
+    // 2. The talk: a bubble at a time; the camera turns to the next speaker between lines, never during one. A reply
+    //    (`reply`: the builder's "No! They're all different types." to "Are all the triangles the same?") comes
+    //    straight in, as an answer does: the question's bubble gives way to it at once, with no camera turn (every
+    //    speaker is in view) and no pause; it came late (user, 16 Dec). A speaker going on is not turned to again.
+    let previous = null;
+    for (let i = 0; i < lines.length; i += 1) {
+      const { speaker, text, reply = false } = lines[i];
+      const answered = Boolean(lines[i + 1]?.reply);          // the next line answers this one
       const who = SPEAKERS[speaker] ? speaker : 'builder';
-      await Promise.race([moveTo(LOOK[who], 650), aborted(both)]);
-      const line = say(text, { anchor: onStage(look, SPEAKERS[who].tip), tail: SPEAKERS[who].tail });
+      if (!reply && who !== previous) await Promise.race([moveTo(LOOK[who], 650), aborted(both)]);
+      const line = say(text, { anchor: onStage(look, SPEAKERS[who].tip), tail: SPEAKERS[who].tail, ...(answered ? { hold: REPLY_AFTER_MS, keep: true } : {}) });
       nod(who, line);
       await Promise.race([line, aborted(both)]);
-      await wait(180, both);
+      previous = who;
+      if (!answered) await wait(180, both);
     }
     // 3. In on the plan: the worktable goes under the scene near the end of the push, and the scene fades off it.
     audio?.play?.('whoosh');

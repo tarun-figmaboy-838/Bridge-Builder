@@ -755,7 +755,7 @@
   "bytes": 6902478
  },
  "scripts": {
-  "js/build/game.9b3ffffd33.js": 523036,
+  "js/build/game.ccbb239696.js": 523369,
   "js/libs/gsap.min.js": 73357,
   "js/i18n.js": 5798,
   "js/boot.js": 1124
@@ -763,9 +763,9 @@
  "styles": {
   "css/build/app.3c782194fa.css": 116940
  },
- "unminified_bundle": 770600,
+ "unminified_bundle": 771657,
  "total": {
   "files": 299,
-  "bytes": 11481795
+  "bytes": 11482128
  }
 }

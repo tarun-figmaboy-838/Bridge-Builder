@@ -1616,6 +1616,7 @@ right: { x: 920, y: 400, zoom: 1.06 },
 plan: { x: 766, y: 690, zoom: 2.6 },
 });
 const EASE_IN_OUT = 'cubic-bezier(0.45, 0, 0.2, 1)';
+const REPLY_AFTER_MS = 100;
 const EASE_OUT = 'cubic-bezier(0.2, 0.8, 0.25, 1)';
 function framing({ x, y, zoom }) {
 const k = BASE * zoom;
@@ -1686,13 +1687,17 @@ audio?.play?.('whoosh');
 animate(layer, [{ opacity: 0 }, { opacity: 1 }], { duration: reduced ? 300 : 700, easing: 'ease-out' });
 await Promise.race([moveTo(LOOK.start, reduced ? 0 : 1300, EASE_OUT), aborted(both)]);
 await wait(reduced ? 200 : 300, both);
-for (const { speaker, text } of lines) {
+let previous = null;
+for (let i = 0; i < lines.length; i += 1) {
+const { speaker, text, reply = false } = lines[i];
+const answered = Boolean(lines[i + 1]?.reply);
 const who = SPEAKERS[speaker] ? speaker : 'builder';
-await Promise.race([moveTo(LOOK[who], 650), aborted(both)]);
-const line = say(text, { anchor: onStage(look, SPEAKERS[who].tip), tail: SPEAKERS[who].tail });
+if (!reply && who !== previous) await Promise.race([moveTo(LOOK[who], 650), aborted(both)]);
+const line = say(text, { anchor: onStage(look, SPEAKERS[who].tip), tail: SPEAKERS[who].tail, ...(answered ? { hold: REPLY_AFTER_MS, keep: true } : {}) });
 nod(who, line);
 await Promise.race([line, aborted(both)]);
-await wait(180, both);
+previous = who;
+if (!answered) await wait(180, both);
 }
 audio?.play?.('whoosh');
 const push = moveTo(LOOK.plan, reduced ? 0 : 1500, EASE_IN_OUT);
@@ -1737,7 +1742,7 @@ huddle: Object.freeze([
 Object.freeze({ speaker: 'builder', text: T('huddlePlan') }),
 Object.freeze({ speaker: 'left', text: T('huddleFull') }),
 Object.freeze({ speaker: 'right', text: T('huddleSame') }),
-Object.freeze({ speaker: 'builder', text: T('huddleTypes') }),
+Object.freeze({ speaker: 'builder', text: T('huddleTypes'), reply: true }),
 Object.freeze({ speaker: 'builder', text: T('huddleStudy') }),
 ]),
 skip: T('btnSkipIntro'),
@@ -12004,8 +12009,8 @@ skipIntro?.arm(() => skip.abort());
 try {
 await playCrewHuddle({
 hostEl: els.workshop.parentElement, audio, signal, skipSignal: skip.signal, lines: LEARNING_COPY.huddle, skipLabel: null,
-say: (text, { anchor, tail }) => feedback.showBubble(text, { anchor, tail, speaker: 'crew', minTop: 24 }).finished
-.then(() => wait(300, signal)).then(() => feedback.hideBubble()),
+say: (text, { anchor, tail, hold = 300, keep = false }) => feedback.showBubble(text, { anchor, tail, speaker: 'crew', minTop: 24 }).finished
+.then(() => wait(hold, signal)).then(() => (keep ? undefined : feedback.hideBubble())),
 hush: () => { voice.stop(); feedback.hideBubble({ instant: true }); },
 onTable: () => enterWorkshop({ settle: true, signal }),
 });

@@ -588,6 +588,23 @@ later(delay + LANDED_MS + 320, () => sound('signRattle'));
 later(delay + LANDED_MS + 400, () => sound('comicWobble'));
 later(delay + SETTLE_MS, () => { busy = false; });
 },
+redrop() {
+if (busy) return false;
+if (prefersReducedMotion()) return true;
+busy = true;
+audio?.unlock?.();
+sound('whoosh');
+const lift = track(markEl.animate([
+{ transform: 'translateY(0) rotate(0deg)' },
+{ transform: `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)` },
+], { duration: 280, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)', fill: 'forwards' }));
+lift.finished.then(() => {
+lift.cancel();
+busy = false;
+this.drop({ delay: 0 });
+}, () => {});
+return true;
+},
 hop() {
 if (busy || prefersReducedMotion()) return;
 busy = true;
@@ -658,33 +675,6 @@ return shadow + body;
 return element;
 }
 function stopCast() {}
-function holdForTap(playButton) {
-root.classList.add('is-gated');
-const tap = document.createElement('button');
-tap.type = 'button';
-tap.className = 'title-tap';
-tap.innerHTML = '<span class="title-tap__pill"></span>';
-tap.querySelector('.title-tap__pill').textContent = T('btnTapToStart');
-tap.setAttribute('aria-label', T('btnTapToStart'));
-root.appendChild(tap);
-tap.focus({ preventScroll: true });
-tap.addEventListener('click', async () => {
-if (!root || !root.contains(tap)) return;
-tap.disabled = true;
-const sound = audio.unlock();
-voice.unlock();
-audio.play('uiTap');
-tap.classList.add('is-leaving');
-await Promise.race([sound, wait(400)]);
-if (!root) return;
-tap.remove();
-root.classList.remove('is-gated');
-root.classList.add('is-revealing');
-sign?.drop({ delay: 120 });
-setTimeout(() => root?.classList.remove('is-revealing'), 2200);
-playButton.focus({ preventScroll: true });
-}, { once: true });
-}
 return {
 async enter() {
 builder.show();
@@ -694,10 +684,15 @@ root.classList.add('is-entering');
 els.overlays.appendChild(root);
 const mark = root.querySelector('.title-mark');
 sign = createTitleSign({ markEl: mark, sceneEl: root, audio });
-mark.addEventListener('click', () => sign?.hop());
+const heard = audio.ready;
+sign.drop({ delay: 300 });
+let dropHeard = heard;
+mark.addEventListener('click', () => {
+if (dropHeard) { sign?.hop(); return; }
+audio.unlock();
+dropHeard = Boolean(sign?.redrop());
+});
 const button = root.querySelector('.start-button');
-if (audio.ready) sign.drop({ delay: 300 });
-else holdForTap(button);
 let pressed = false;
 button.addEventListener('click', async () => {
 if (pressed) return;
@@ -727,7 +722,7 @@ const next = typeof startScreen === 'function' ? startScreen() : { name: startSc
 screenManager.goWhenReady(next.name, next.payload, { fromScreen: 'title' });
 });
 setTimeout(() => root?.classList.remove('is-entering'), 2000);
-if (!root.classList.contains('is-gated')) button.focus({ preventScroll: true });
+button.focus({ preventScroll: true });
 },
 async exit() {
 sign?.stop();
@@ -5335,8 +5330,7 @@ return {
 unlock() {
 try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { }
 const ctx = ensureContext();
-if (ctx && ctx.state === 'suspended') return ctx.resume().catch(() => {});
-return Promise.resolve();
+if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
 },
 get ready() {
 return isReady();

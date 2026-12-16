@@ -16,7 +16,6 @@
   "ariaUnmute": "Unmute sound",
   "rotateHint": "Turn your device sideways to play.",
   "btnPlay": "Play",
-  "btnTapToStart": "Tap to start",
   "btnSkip": "Skip",
   "titleEyebrow": "TRIANGLES",
   "titleHeadline": "BRIDGE BUILDER",

@@ -63,35 +63,6 @@ export function createTitleScreen({ els, audio, voice, camera, builder, screenMa
   }
   function stopCast() {}
 
-  /** "Tap to start": one tap anywhere (or Enter / Space) turns sound on; then the sign drops and Play pops in. */
-  function holdForTap(playButton) {
-    root.classList.add('is-gated');
-    const tap = document.createElement('button');
-    tap.type = 'button';
-    tap.className = 'title-tap';
-    tap.innerHTML = '<span class="title-tap__pill"></span>';
-    tap.querySelector('.title-tap__pill').textContent = T('btnTapToStart');
-    tap.setAttribute('aria-label', T('btnTapToStart'));
-    root.appendChild(tap);
-    tap.focus({ preventScroll: true });
-    tap.addEventListener('click', async () => {
-      if (!root || !root.contains(tap)) return;
-      tap.disabled = true;
-      const sound = audio.unlock();
-      voice.unlock();
-      audio.play('uiTap');
-      tap.classList.add('is-leaving');
-      await Promise.race([sound, wait(400)]);              // the drop's first sound waits for the sound to be on
-      if (!root) return;
-      tap.remove();
-      root.classList.remove('is-gated');
-      root.classList.add('is-revealing');                  // Play pops in once the sign has landed
-      sign?.drop({ delay: 120 });
-      setTimeout(() => root?.classList.remove('is-revealing'), 2200);
-      playButton.focus({ preventScroll: true });
-    }, { once: true });
-  }
-
   return {
     async enter() {
       builder.show();                              // the operator is already waiting in the cab, under the title
@@ -101,13 +72,18 @@ export function createTitleScreen({ els, audio, voice, camera, builder, screenMa
       els.overlays.appendChild(root);
       const mark = root.querySelector('.title-mark');
       sign = createTitleSign({ markEl: mark, sceneEl: root, audio });
-      mark.addEventListener('click', () => sign?.hop());
+      // The sign drops by itself with its cartoon sounds (slide whistle, clang, boing, wobble). A browser plays no
+      // sound before the first tap: if it held this drop silent, the first tap on the sign lifts it and drops it
+      // again with every sound; after that a tap makes it hop.
+      const heard = audio.ready;
+      sign.drop({ delay: 300 });
+      let dropHeard = heard;
+      mark.addEventListener('click', () => {
+        if (dropHeard) { sign?.hop(); return; }
+        audio.unlock();
+        dropHeard = Boolean(sign?.redrop());
+      });
       const button = root.querySelector('.start-button');
-      // Browsers play no sound before the first tap, and the sign's drop is a cartoon of sounds (slide whistle,
-      // clang, boing, wobble; user, 16 Dec). Where sound is still held back, the scene waits under "Tap to start":
-      // the tap turns sound on, then the sign drops and Play pops in. Where it already plays, the sign drops at once.
-      if (audio.ready) sign.drop({ delay: 300 });
-      else holdForTap(button);
       let pressed = false;
       button.addEventListener('click', async () => {
         if (pressed) return;
@@ -141,7 +117,7 @@ export function createTitleScreen({ els, audio, voice, camera, builder, screenMa
         screenManager.goWhenReady(next.name, next.payload, { fromScreen: 'title' });
       });
       setTimeout(() => root?.classList.remove('is-entering'), 2000);
-      if (!root.classList.contains('is-gated')) button.focus({ preventScroll: true });
+      button.focus({ preventScroll: true });
     },
     async exit() {
       sign?.stop();

@@ -14,7 +14,7 @@ python3 -m http.server 8787   # then http://127.0.0.1:8787/
 
 The project folder is the game: there is no separate build copy. `index.html` loads `js/build/game.<hash>.js` (the minified bundle of `js/`) and `css/build/app.<hash>.css`.
 
-The journey is: Title (a **Tap to start** first where the browser holds sound back, so the sign's drop is heard) → Play → the opening at the site and the crew's huddle (about 25 s; **Skip intro** goes straight to the lesson) → the 33 lesson screens → *Build the bridge* → one crane demo → the six tasks → the finished bridge. The ending offers **Build it again** (the six tasks again; the lesson stays learned) and **Start over** (the whole journey from the title). Nothing is saved on the device, so a reload starts from the title.
+The journey is: Title → Play → the opening at the site and the crew's huddle (about 25 s; **Skip intro** goes straight to the lesson) → the 33 lesson screens → *Build the bridge* → one crane demo → the six tasks → the finished bridge. The ending offers **Build it again** (the six tasks again; the lesson stays learned) and **Start over** (the whole journey from the title). Nothing is saved on the device, so a reload starts from the title.
 
 ## Build
 

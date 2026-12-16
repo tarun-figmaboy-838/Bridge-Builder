@@ -135,6 +135,25 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
       later(delay + LANDED_MS + 400, () => sound('comicWobble'));                  // it rocks still
       later(delay + SETTLE_MS, () => { busy = false; });
     },
+    /** The first tap where the browser held the first drop silent: the sign is whisked up out of view and dropped
+     *  again, now with all its sounds. */
+    redrop() {
+      if (busy) return false;                              // still landing: the next tap tries again
+      if (prefersReducedMotion()) return true;
+      busy = true;
+      audio?.unlock?.();
+      sound('whoosh');
+      const lift = track(markEl.animate([
+        { transform: 'translateY(0) rotate(0deg)' },
+        { transform: `translateY(${-DROP_PX}px) rotate(${TILT_DEG}deg)` },
+      ], { duration: 280, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)', fill: 'forwards' }));
+      lift.finished.then(() => {
+        lift.cancel();
+        busy = false;
+        this.drop({ delay: 0 });
+      }, () => {});
+      return true;
+    },
     /** A tap: the sign hops and lands again, with its clang. */
     hop() {
       if (busy || prefersReducedMotion()) return;

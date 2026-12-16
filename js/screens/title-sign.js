@@ -3,9 +3,10 @@ import { burst } from '../gameplay/confetti.js';
 
 /**
  * The title sign (Figma AI: BRIDGE BUILDER on a riveted navy girder under a camelback truss) is set down on the bare
- * bridge deck like a steel section lowered far too fast. A slide-whistle fall; the left end hits the deck first (clang),
- * the sign tips and the right end slams down (a bigger clang, dust off the deck, sparks, the view shakes); it squashes,
- * hops and rocks still with a rattle of bolts. A tap on it makes it hop and land again: that tap is also the gesture
+ * bridge deck like a steel section lowered far too fast, with cartoon sounds. A slide-whistle fall; the left end hits
+ * the deck first (clang), the sign tips and the right end slams down (a bigger clang, dust off the deck, sparks, the
+ * view shakes); it squashes, hops (a spring's boing) and rocks still with a rattle of bolts and a wobble. A tap on it
+ * makes it hop and land again: that tap is also the gesture
  * browsers wait for before any sound, so the clang is heard even where the first drop had to be silent.
  *
  * Only transform and opacity move, timed in ms (Web Animations); `stop()` cancels every animation and timer.
@@ -122,14 +123,16 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
         { transform: pose(0, -0.2, 1, 1), offset: k(LANDED_MS + 720), easing: 'ease-in-out' },
         { transform: pose(0, 0, 1, 1) },
       ], { duration: SETTLE_MS, delay, fill: 'backwards' }));
-      later(delay, () => sound('signFall', { seconds: FALL_MS / 1000 }));
+      later(delay, () => sound('comicWhistle', { seconds: FALL_MS / 1000 }));      // the cartoon fall
       later(delay + FALL_MS, () => {
         sound('signClang', { size: 0.55 });
         dust(feet().left, { count: 5, reach: 95, size: 0.8 });
         shake(3);
       });
       later(delay + LANDED_MS, () => slam(1));
+      later(delay + LANDED_MS + 90, () => sound('comicBoing'));                    // squash, and up it hops
       later(delay + LANDED_MS + 320, () => sound('signRattle'));
+      later(delay + LANDED_MS + 400, () => sound('comicWobble'));                  // it rocks still
       later(delay + SETTLE_MS, () => { busy = false; });
     },
     /** A tap: the sign hops and lands again, with its clang. */
@@ -145,6 +148,7 @@ export function createTitleSign({ markEl, sceneEl, audio }) {
         { transform: pose(-10, 0.6, 0.99, 1.02), offset: 0.84, easing: 'ease-in-out' },
         { transform: pose(0, 0, 1, 1) },
       ], { duration: 720 }));
+      later(90, () => sound('comicBoing', { size: 0.8 }));
       later(504, () => slam(0.7));
       later(720, () => { busy = false; });
     },

@@ -38,7 +38,11 @@
   --bp-grid: rgba(255, 255, 255, 0.07);
   --bp-grid-major: rgba(255, 255, 255, 0.15);
   --bp-gold: #ffd166;               /* questions, counts, hints, a strong figure */
-  --bp-hue-0: #8fe4ff; --bp-hue-0-ink: #8fe4ff;   /* value colours, vivid so they read at a glance: equal values share one */
+  /* value colours, vivid so they read at a glance (equal values share one): set around the page's blue (hue 213°) by
+     colour theory, so none melts into it: hue-0 its triad (magenta-pink, 317°, 3.7:1), hue-1 mint (150°), hue-2 its
+     complement (amber, 37°); the obtuse coral (5°) keeps apart from all three. (Cyan, 20° from the page, merged.) */
+  --bp-hue-0: #ff9fe6; --bp-hue-0-ink: #ff9fe6;
+  --bp-water: #8fe4ff;              /* the plan's water lines stay water-blue */
   --bp-hue-1: #7ff5aa; --bp-hue-1-ink: #7ff5aa;
   --bp-hue-2: #ffc164; --bp-hue-2-ink: #ffc164;
   --bp-value-edge: #0c2452;         /* the deep-navy edge every number wears, so it stands off the blue paper */
@@ -307,7 +311,7 @@
 .ws-angle[data-hue="1"] { --angle: var(--bp-hue-1); --angle-ink: var(--bp-hue-1-ink); }
 .ws-angle[data-hue="2"] { --angle: var(--bp-hue-2); --angle-ink: var(--bp-hue-2-ink); }
 .ws-angle.is-obtuse { --angle: var(--bp-obtuse); --angle-ink: var(--bp-obtuse); }
-.ws-angle__wedge { fill: var(--angle); fill-opacity: 0.2; transition: opacity 260ms, fill-opacity 300ms; }
+.ws-angle__wedge { fill: var(--angle); fill-opacity: 0.26; transition: opacity 260ms, fill-opacity 300ms; }
 .ws-angle.is-emphasis .ws-angle__wedge { fill-opacity: 0.36; }
 .ws-angle__arc { fill: none; stroke: var(--angle); stroke-width: 6; stroke-linecap: round; }
 .ws-angle__square { fill: none; stroke: var(--angle); stroke-width: 6; stroke-linejoin: miter; }
@@ -541,7 +545,7 @@
 .ws-bridge__pier { fill: rgba(244, 248, 255, 0.08); stroke: var(--bp-line); stroke-width: 3; }
 .ws-bridge__slab { fill: rgba(244, 248, 255, 0.12); stroke: var(--bp-line); stroke-width: 2.5; }
 .ws-bridge__pool { fill: rgba(159, 227, 255, 0.12); stroke: none; }
-.ws-bridge__water { fill: none; stroke: var(--bp-hue-0); stroke-width: 3; stroke-linecap: round; }
+.ws-bridge__water { fill: none; stroke: var(--bp-water); stroke-width: 3; stroke-linecap: round; }
 .ws-bridge__member { stroke: var(--bp-line); stroke-width: 7; stroke-linecap: round; }
 .ws-bridge__node { fill: var(--bp-paper-light); stroke: var(--bp-line); stroke-width: 3.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .ws-bridge__node.is-set { opacity: 1; animation: ws-node-set 320ms cubic-bezier(0.3, 1.6, 0.5, 1) both; }   /* a joint is set as its first member is drawn */

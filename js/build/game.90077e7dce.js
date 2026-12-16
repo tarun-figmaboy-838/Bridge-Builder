@@ -576,14 +576,16 @@ track(body.animate([
 { transform: pose(0, -0.2, 1, 1), offset: k(LANDED_MS + 720), easing: 'ease-in-out' },
 { transform: pose(0, 0, 1, 1) },
 ], { duration: SETTLE_MS, delay, fill: 'backwards' }));
-later(delay, () => sound('signFall', { seconds: FALL_MS / 1000 }));
+later(delay, () => sound('comicWhistle', { seconds: FALL_MS / 1000 }));
 later(delay + FALL_MS, () => {
 sound('signClang', { size: 0.55 });
 dust(feet().left, { count: 5, reach: 95, size: 0.8 });
 shake(3);
 });
 later(delay + LANDED_MS, () => slam(1));
+later(delay + LANDED_MS + 90, () => sound('comicBoing'));
 later(delay + LANDED_MS + 320, () => sound('signRattle'));
+later(delay + LANDED_MS + 400, () => sound('comicWobble'));
 later(delay + SETTLE_MS, () => { busy = false; });
 },
 hop() {
@@ -598,6 +600,7 @@ track(body.animate([
 { transform: pose(-10, 0.6, 0.99, 1.02), offset: 0.84, easing: 'ease-in-out' },
 { transform: pose(0, 0, 1, 1) },
 ], { duration: 720 }));
+later(90, () => sound('comicBoing', { size: 0.8 }));
 later(504, () => slam(0.7));
 later(720, () => { busy = false; });
 },
@@ -1676,6 +1679,7 @@ Object.freeze({ speaker: 'builder', text: T('huddleStudy') }),
 skip: T('btnSkipIntro'),
 check: T('btnCheck'),
 continue: T('btnContinue'),
+next: T('btnNext'),
 retry: T('btnRetry'),
 retryTitle: T('lessonRetryTitle'),
 retryText: T('lessonRetryText'),
@@ -1716,7 +1720,7 @@ figures: [SCALENE_546, { sides: [5.6, 3.6, 5.6] }, { sides: [4.6, 4.6, 4.6] }],
 next: { triangle: SCALENE_546, layout: 'center', zoom: 1.2 },
 narration: T('l03Narration'), cueExplore: T('l03CueExplore') },
 { id: 'L04', kind: 'measureSides', zoom: 1.2, triangle: SCALENE_546, keep: true,
-narration: T('l04Narration'), focus: T('l04Focus'), cueMeasure: T('l04CueMeasure') },
+narration: T('l04Narration'), focus: T('l04Focus') },
 { id: 'L05', kind: 'question', triangle: SCALENE_546, keep: true, layout: 'stack',
 show: { sideLabels: true },
 question: {
@@ -1780,7 +1784,7 @@ figures: [{ spec: EQUILATERAL_5 }, { spec: { sides: [3.5, 6.5, 4] } }, { spec: {
 next: { triangle: EQUILATERAL_5, layout: 'center', zoom: 1.2 },
 narration: [T('t01Narration'), T('t01Angles')], focusFirst: T('t01FocusSides'), cueAngles: T('t01CueAngles') },
 { id: 'L11', kind: 'measureAngles', zoom: 1.2, triangle: EQUILATERAL_5, keep: true, questionMarks: true,
-narration: T('l11Narration'), cueMeasure: T('l11CueMeasure') },
+narration: T('l11Narration') },
 { id: 'L12', kind: 'question', triangle: EQUILATERAL_5, keep: true, layout: 'stack',
 show: { angleArcs: true, angleLabels: true },
 question: {
@@ -4542,11 +4546,21 @@ gain.setValueAtTime(peak, t0 + attack + hold);
 gain.exponentialRampToValueAtTime(0.0001, t0 + attack + hold + release);
 }
 function makeTone(context, out) {
-return ({ type = 'sine', freq = 440, freqEnd, t0, duration = 0.2, gain = 0.2, attack = 0.005, release }) => {
+return ({ type = 'sine', freq = 440, freqEnd, t0, duration = 0.2, gain = 0.2, attack = 0.005, release, vibrato }) => {
 const oscillator = context.createOscillator();
 oscillator.type = type;
 oscillator.frequency.setValueAtTime(freq, t0);
 if (freqEnd) oscillator.frequency.exponentialRampToValueAtTime(freqEnd, t0 + duration);
+if (vibrato) {
+const lfo = context.createOscillator();
+lfo.frequency.value = vibrato.rate;
+const amount = context.createGain();
+amount.gain.setValueAtTime(freq * vibrato.depth, t0);
+if (freqEnd) amount.gain.exponentialRampToValueAtTime(freqEnd * vibrato.depth, t0 + duration);
+lfo.connect(amount).connect(oscillator.frequency);
+lfo.start(t0);
+lfo.stop(t0 + duration + 0.1);
+}
 const gainNode = context.createGain();
 const releaseTime = release ?? duration * 0.6;
 shapeGain(gainNode, t0, { attack, peak: gain, hold: Math.max(0, duration - attack - releaseTime), release: releaseTime });
@@ -4776,6 +4790,29 @@ noise({ t0, duration: 0.07, gain: 0.24 * size, filter: 'lowpass', freq: 900 });
 tone({ t0, type: 'sine', freq: freq * (1.08 - 0.08 * size), duration: seconds * (0.55 + 0.45 * size), gain: 0.05 * size, release: seconds * 0.85 });
 });
 noise({ t0: t0 + 0.02, duration: 0.12 + 0.2 * size, gain: 0.05 * size, filter: 'bandpass', freq: 3200, q: 0.8, release: 0.18 });
+},
+},
+comicWhistle: {
+minInterval: 0.3,
+play: ({ tone, t0, options }) => {
+const seconds = (options?.seconds ?? 0.48) + 0.05;
+tone({ t0, type: 'sine', freq: 2200, freqEnd: 360, duration: seconds, gain: 0.11, attack: 0.02, release: 0.06, vibrato: { rate: 12, depth: 0.03 } });
+tone({ t0, type: 'triangle', freq: 4400, freqEnd: 720, duration: seconds, gain: 0.014, attack: 0.02, release: 0.06, vibrato: { rate: 12, depth: 0.03 } });
+},
+},
+comicBoing: {
+minInterval: 0.25,
+play: ({ tone, t0, options }) => {
+const size = options?.size ?? 1;
+tone({ t0, type: 'triangle', freq: 140, freqEnd: 400, duration: 0.55, gain: 0.12 * size, attack: 0.006, release: 0.4, vibrato: { rate: 15, depth: 0.14 } });
+tone({ t0, type: 'sine', freq: 280, freqEnd: 800, duration: 0.45, gain: 0.045 * size, attack: 0.006, release: 0.32, vibrato: { rate: 15, depth: 0.14 } });
+},
+},
+comicWobble: {
+minInterval: 0.3,
+play: ({ tone, t0 }) => {
+tone({ t0, type: 'triangle', freq: 330, freqEnd: 196, duration: 0.7, gain: 0.07, attack: 0.02, release: 0.45, vibrato: { rate: 7, depth: 0.09 } });
+tone({ t0, type: 'sine', freq: 165, freqEnd: 98, duration: 0.7, gain: 0.04, attack: 0.02, release: 0.45, vibrato: { rate: 7, depth: 0.09 } });
 },
 },
 signRattle: {
@@ -8510,12 +8547,15 @@ if (!released) throw new Error('the crane could not let the frame go');
 triangles.placeInWorld(released.option, released.left, released.top, released.scale);
 bridge.setSocketAligned(false);
 builder.worry();
-feedback.setHint(COPY.hints.missedSpot);
-const sinking = sinkFrame(released.option);
+audio.play('softNo');
+const told = feedback.explain([COPY.hints.missedSpot], signal);
+told.catch(() => {});
+const sinking = sinkFrame(released.option).then(() => camera.shake(4, 260));
 await crane.liftAway({ signal });
 homeTrip = crane.returnHome({ signal }).catch(() => {});
 await sinking;
-await wait(reduced() ? 0 : 500, signal);
+await told;
+await wait(reduced() ? 0 : 900, signal);
 await cameraShots.resetCamera(500);
 await startLevel(currentLevelIndex);
 }
@@ -10448,6 +10488,7 @@ const lines = (value) => (Array.isArray(value) ? value : value ? [value] : []);
 function createLearningFlow({ board, canvas, audio, fx, gameState, qa = false, manual: manualAtStart = false, failOnce = null }) {
 let faultAt = qa ? failOnce : null;
 let manual = manualAtStart;
+let nextFollows = false;
 const scope = createSequenceScope();
 let index = 0;
 let stopped = false;
@@ -10552,6 +10593,14 @@ const at = canvas.camera;
 if (Math.abs(at.k - to.k) < 0.004 && Math.abs(at.tx - to.tx) < 1 && Math.abs(at.ty - to.ty) < 1) return;
 await canvas.moveCamera(to, { duration: 900, signal: signal() });
 }
+const MOVE_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
+async function centreUp() {
+const to = cameraFor(ROOM.center);
+await Promise.all([
+canvas.moveCamera(to, { duration: 950, signal: signal() }),
+dock?.tags?.length ? dock.moveTo(dockSpot(to), { row: true, ms: 950, easing: MOVE_EASE }) : null,
+]);
+}
 function framed(screen, pts) {
 if (screen.kind !== 'drag' || !screen.goal) return pts;
 const target = solutionFor(screen.goal, screen.hintVertex ?? 0, pts, null);
@@ -10600,8 +10649,8 @@ if (keepable) {
 prepared = 'kept';
 canvas.setVisible(startVisibility(screen), { merge: false });
 const to = cameraFor(room, framed(screen, canvas.points), screen);
-const tagsAlong = screen.kind === 'dualTags' && dock?.tags?.length
-? dock.moveTo(dockSpot(to), { row: true, ms: 950, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }) : null;
+const tagsTo = !dock?.tags?.length ? null : screen.kind === 'dualTags' ? dockSpot(to) : screen.layout === 'split' ? SPLIT.plates : null;
+const tagsAlong = tagsTo ? dock.moveTo(tagsTo, { row: true, ms: 950, easing: MOVE_EASE }) : null;
 await Promise.all([canvas.moveCamera(to, { duration: 950, signal: signal() }), tagsAlong]);
 return;
 }
@@ -10635,8 +10684,8 @@ await withSignal(line.finished, signal());
 const fire = (fn) => () => { fn().catch(() => {}); };
 async function settle(text = '') {
 setState('REINFORCING');
-if (manual) return;
-await pause(500 + Math.min(900, String(text).length * 12));
+if (manual || nextFollows) return;
+await pause(1300 + Math.min(1200, String(text).length * 14));
 setState('TRANSITIONING');
 }
 async function manualGate() {
@@ -10711,13 +10760,17 @@ await pause(200);
 canvas.clearEmphasis();
 }
 const FOOT = ANSWER_TOP;
-async function continueButton({ text = LEARNING_COPY.continue, tone = 'continue', top = FOOT } = {}) {
+const NEXT_RIGHT = 24;
+const endsOnNext = (screen) => screen.kind === 'discover' || screen.id.startsWith('CFU');
+async function continueButton({ text = LEARNING_COPY.continue, tone = 'continue', top = FOOT, right = null } = {}) {
 await pause(300);
 setState('WAITING_FOR_INPUT');
 let resolvePressed;
 const pressed = new Promise((resolve) => { resolvePressed = resolve; });
-const button = createPillButton({ overlayEl: board.overlayEl, text, tone, at: { center: true, top }, onPress: () => { audio.play('uiTap'); resolvePressed(); } });
+const at = right === null ? { center: true, top } : { right, top };
+const button = createPillButton({ overlayEl: board.overlayEl, text, tone, at, onPress: () => { audio.play('uiTap'); resolvePressed(); } });
 live.continue = button;
+notify();
 await withSignal(pressed, signal());
 button.pressOnce();
 setState('TRANSITIONING');
@@ -10926,17 +10979,12 @@ await settle('');
 },
 async measureSides(screen) {
 setState('DEMONSTRATING');
-let measuring = Promise.resolve();
-const run = async () => {
+await narrate(screen.narration, { focus: screen.focus });
+await pause(350);
 for (const i of SIDE_ORDER) {
 await canvas.measureSide(i, { signal: signal() });
 await pause(200);
 }
-};
-let started = false;
-await narrate(screen.narration, { focus: screen.focus, cues: [{ phrase: screen.cueMeasure, run: () => { started = true; measuring = run(); } }] });
-if (!started) measuring = run();
-await withSignal(measuring, signal());
 await settle(screen.narration);
 },
 async bridgeAngles(screen) {
@@ -10956,17 +11004,12 @@ await settle('');
 },
 async measureAngles(screen) {
 setState('DEMONSTRATING');
-let measuring = Promise.resolve();
-const run = async () => {
+await narrate(screen.narration, { focus: screen.focus });
+await pause(350);
 for (const i of CORNER_ORDER) {
 await canvas.measureAngle(i, { signal: signal() });
 await pause(200);
 }
-};
-let started = false;
-await narrate(screen.narration, { focus: screen.focus, cues: [{ phrase: screen.cueMeasure, run: () => { started = true; measuring = run(); } }] });
-if (!started) measuring = run();
-await withSignal(measuring, signal());
 canvas.setVisible({ questionMarks: false });
 await settle(screen.narration);
 },
@@ -11313,6 +11356,7 @@ audio.play('stamp');
 if (!reduced()) burstOn(board.overlayEl, tag, { count: 14, spread: 120 });
 } else if (tag) { await dock.adopt(tag); audio.play('stamp'); }
 options.element.remove();
+if (split && q === questions.length - 1) await centreUp();
 if (!(screen.success && q === questions.length - 1)) await say(question.right ?? LEARNING_COPY.feedback.correct, 'correct');
 await reinforce(question.reinforce);
 }
@@ -11607,7 +11651,13 @@ const runner = runners[screen.kind];
 if (!runner) throw new Error(`Unknown learning screen kind: ${screen.kind}`);
 notify();
 if (faultAt === screen.id) { faultAt = null; throw new Error(`QA fault injected on ${screen.id}`); }
+nextFollows = !manual && endsOnNext(screen);
+try {
 await runner.call(runners, screen);
+if (nextFollows && !manual) await continueButton({ text: LEARNING_COPY.next, right: NEXT_RIGHT, top: FOOT });
+} finally {
+nextFollows = false;
+}
 await manualGate();
 }
 function installHooks() {

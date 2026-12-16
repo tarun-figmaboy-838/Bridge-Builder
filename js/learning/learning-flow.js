@@ -84,6 +84,7 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
   // ?qa=1&fail=L05 (QA only): that screen throws once, to exercise the Retry state. Never set for learners.
   let faultAt = qa ? failOnce : null;
   let manual = manualAtStart;                // review aid: no auto-advance, every screen waits for Next
+  let nextFollows = false;                   // this screen ends on the learner's Next (a definition, a check)
   const scope = createSequenceScope();
   let index = 0;
   let stopped = false;
@@ -212,6 +213,16 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
     if (Math.abs(at.k - to.k) < 0.004 && Math.abs(at.tx - to.tx) < 1 && Math.abs(at.ty - to.ty) < 1) return;
     await canvas.moveCamera(to, { duration: 900, signal: signal() });
   }
+  /** A split question answered (L19, L20, CFU05): its answers' column has gone, so the shape and the name plates
+   *  under it ease to the middle of the sheet together, on one clock (user, 16 Dec: they stayed on the left). */
+  const MOVE_EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
+  async function centreUp() {
+    const to = cameraFor(ROOM.center);
+    await Promise.all([
+      canvas.moveCamera(to, { duration: 950, signal: signal() }),
+      dock?.tags?.length ? dock.moveTo(dockSpot(to), { row: true, ms: 950, easing: MOVE_EASE }) : null,
+    ]);
+  }
   /**
    * What the camera must keep in view: the triangle, and on a drag screen also the spot the guided corner has to
    * reach (a kept triangle can be big: the equilateral apex over L07's 6 cm base would sit above the drag area).
@@ -274,8 +285,9 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
       const to = cameraFor(room, framed(screen, canvas.points), screen);
       // L22: the tags under the triangle travel with it, at the camera's pace and easing (user, 15 Dec: they set off
       // only after it had stopped, "the tag shift late").
-      const tagsAlong = screen.kind === 'dualTags' && dock?.tags?.length
-        ? dock.moveTo(dockSpot(to), { row: true, ms: 950, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' }) : null;
+      // L20: a shape centred at the end of L19 goes back to the left for the answers, its plates with it.
+      const tagsTo = !dock?.tags?.length ? null : screen.kind === 'dualTags' ? dockSpot(to) : screen.layout === 'split' ? SPLIT.plates : null;
+      const tagsAlong = tagsTo ? dock.moveTo(tagsTo, { row: true, ms: 950, easing: MOVE_EASE }) : null;
       await Promise.all([canvas.moveCamera(to, { duration: 950, signal: signal() }), tagsAlong]);
       return;
     }
@@ -314,8 +326,8 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
   const fire = (fn) => () => { fn().catch(() => {}); };
   async function settle(text = '') {
     setState('REINFORCING');
-    if (manual) return;
-    await pause(500 + Math.min(900, String(text).length * 12));    // a short beat to read the line (was up to 4.9 s)
+    if (manual || nextFollows) return;                          // the learner moves on with Next
+    await pause(1300 + Math.min(1200, String(text).length * 14));  // a calm beat to take the line in (1.3 to 2.5 s)
     setState('TRANSITIONING');
   }
   async function manualGate() {
@@ -399,13 +411,18 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
     canvas.clearEmphasis();
   }
   const FOOT = ANSWER_TOP;
-  async function continueButton({ text = LEARNING_COPY.continue, tone = 'continue', top = FOOT } = {}) {
+  const NEXT_RIGHT = 24;                     // the Next key: the paper's bottom-right corner
+  /** The screens that wait for Next: the definitions (a kind is named) and the checks for understanding. */
+  const endsOnNext = (screen) => screen.kind === 'discover' || screen.id.startsWith('CFU');
+  async function continueButton({ text = LEARNING_COPY.continue, tone = 'continue', top = FOOT, right = null } = {}) {
     await pause(300);
     setState('WAITING_FOR_INPUT');
     let resolvePressed;
     const pressed = new Promise((resolve) => { resolvePressed = resolve; });
-    const button = createPillButton({ overlayEl: board.overlayEl, text, tone, at: { center: true, top }, onPress: () => { audio.play('uiTap'); resolvePressed(); } });
+    const at = right === null ? { center: true, top } : { right, top };
+    const button = createPillButton({ overlayEl: board.overlayEl, text, tone, at, onPress: () => { audio.play('uiTap'); resolvePressed(); } });
     live.continue = button;
+    notify();
     await withSignal(pressed, signal());
     button.pressOnce();
     setState('TRANSITIONING');
@@ -660,18 +677,13 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
 
     async measureSides(screen) {
       setState('DEMONSTRATING');
-      // The tape comes out on "measure", while the line is still said (no silent wait for the voice to end).
-      let measuring = Promise.resolve();
-      const run = async () => {
-        for (const i of SIDE_ORDER) {
-          await canvas.measureSide(i, { signal: signal() });
-          await pause(200);
-        }
-      };
-      let started = false;
-      await narrate(screen.narration, { focus: screen.focus, cues: [{ phrase: screen.cueMeasure, run: () => { started = true; measuring = run(); } }] });
-      if (!started) measuring = run();                       // a line without that word still measures
-      await withSignal(measuring, signal());
+      // The line is said first; the tape comes out once the voice has finished (user, 16 Dec).
+      await narrate(screen.narration, { focus: screen.focus });
+      await pause(350);
+      for (const i of SIDE_ORDER) {
+        await canvas.measureSide(i, { signal: signal() });
+        await pause(200);
+      }
       await settle(screen.narration);
     },
 
@@ -694,18 +706,13 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
 
     async measureAngles(screen) {
       setState('DEMONSTRATING');
-      // The protractor comes on "measure", while the line is still said.
-      let measuring = Promise.resolve();
-      const run = async () => {
-        for (const i of CORNER_ORDER) {
-          await canvas.measureAngle(i, { signal: signal() });
-          await pause(200);
-        }
-      };
-      let started = false;
-      await narrate(screen.narration, { focus: screen.focus, cues: [{ phrase: screen.cueMeasure, run: () => { started = true; measuring = run(); } }] });
-      if (!started) measuring = run();                       // a line without that word still measures
-      await withSignal(measuring, signal());
+      // The line is said first; the protractor comes once the voice has finished (user, 16 Dec).
+      await narrate(screen.narration, { focus: screen.focus });
+      await pause(350);
+      for (const i of CORNER_ORDER) {
+        await canvas.measureAngle(i, { signal: signal() });
+        await pause(200);
+      }
       canvas.setVisible({ questionMarks: false });
       await settle(screen.narration);
     },
@@ -1086,6 +1093,8 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
           if (!reduced()) burstOn(board.overlayEl, tag, { count: 14, spread: 120 });
         } else if (tag) { await dock.adopt(tag); audio.play('stamp'); }
         options.element.remove();
+        // The answers have gone: the shape and its name plates move to the middle of the sheet together.
+        if (split && q === questions.length - 1) await centreUp();
         // The last answer of a screen with its own success line (CFU05) is not praised twice ("That's correct!" then
         // "Correct! This triangle is ...").
         if (!(screen.success && q === questions.length - 1)) await say(question.right ?? LEARNING_COPY.feedback.correct, 'correct');
@@ -1423,7 +1432,14 @@ export function createLearningFlow({ board, canvas, audio, fx, gameState, qa = f
     if (!runner) throw new Error(`Unknown learning screen kind: ${screen.kind}`);
     notify();
     if (faultAt === screen.id) { faultAt = null; throw new Error(`QA fault injected on ${screen.id}`); }
-    await runner.call(runners, screen);
+    nextFollows = !manual && endsOnNext(screen);
+    try {
+      await runner.call(runners, screen);
+      // A definition or a check stays on the sheet until the learner presses Next (bottom right, clear of the work).
+      if (nextFollows && !manual) await continueButton({ text: LEARNING_COPY.next, right: NEXT_RIGHT, top: FOOT });
+    } finally {
+      nextFollows = false;
+    }
     await manualGate();
   }
 

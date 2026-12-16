@@ -289,24 +289,35 @@ class Lesson:
                 p.pump(0.03)
         p.send("Input.dispatchMouseEvent", {"type": "mouseReleased", "x": end["x"], "y": end["y"], "button": "left", "clickCount": 1})
 
+    def press_next(self, before):
+        """A definition or a check waits for the learner's NEXT (bottom right); every other screen moves on by itself."""
+        if not (before.startswith("CFU") or (self.state() or {}).get("kind") == "discover"):
+            return
+        self.wait(lambda s: s["id"] != before or any(b["text"].lower() == "next" and not b["disabled"] for b in self.buttons()), 60, f"{before}: NEXT shown")
+        if self.state()["id"] == before:
+            check(True, f"{before}: waits for NEXT")
+            self.click_button(lambda b: b["text"].lower() == "next", "Next")
+
     def next(self, state):
-        """Teaching screens move on by themselves once their line has been read."""
+        """Teaching screens move on by themselves once their line has been read; definitions wait for NEXT."""
         before = state["id"]
         self.wait(lambda s: s["state"] in ("REINFORCING", "TRANSITIONING") or s["id"] != before, 120, f"{before} read out")
         if self.state()["id"] == before:
             self.page.pump(0.4)
             self.shot(f"{before}-done")
+            self.press_next(before)
         return self.wait(lambda s: s["id"] != before, 60, f"advance from {before}")
 
     def wait_continue(self, state):
-        """A checkpoint celebrates, then moves on by itself (there is no CONTINUE button any more)."""
+        """A check celebrates, then waits for the learner's NEXT (there is no CONTINUE button)."""
         before = state["id"]
-        self.wait(lambda s: s["id"] != before or s["state"] in ("REINFORCING", "TRANSITIONING"), 90, f"{before} success")
+        self.wait(lambda s: s["id"] != before or s["state"] in ("REINFORCING", "TRANSITIONING") or any(b["text"].lower() == "next" for b in self.buttons()), 90, f"{before} success")
         self.page.pump(0.3)
         self.shot(f"{before}-success")
         check(not any(b["text"].lower() == "continue" for b in self.buttons()), f"{before}: no CONTINUE button")
+        self.press_next(before)
         after = self.wait(lambda s: s["id"] != before, 60, f"advance from {before}")
-        check(after["index"] == state["index"] + 1, f"{before}: moved on by itself to the next screen (now {after['id']})")
+        check(after["index"] == state["index"] + 1, f"{before}: NEXT moved on to the next screen (now {after['id']})")
         return after
 
     def result(self, sid):

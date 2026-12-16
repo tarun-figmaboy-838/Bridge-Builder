@@ -35,6 +35,7 @@ export const LEARNING_COPY = Object.freeze({
   skip: T('btnSkipIntro'),
   check: T('btnCheck'),
   continue: T('btnContinue'),
+  next: T('btnNext'),
   retry: T('btnRetry'),
   retryTitle: T('lessonRetryTitle'),
   retryText: T('lessonRetryText'),
@@ -85,7 +86,7 @@ export const LEARNING_SCREENS = Object.freeze([
 
   /* ---- Sides ---- */
   { id: 'L04', kind: 'measureSides', zoom: 1.2, triangle: SCALENE_546, keep: true,
-    narration: T('l04Narration'), focus: T('l04Focus'), cueMeasure: T('l04CueMeasure') },
+    narration: T('l04Narration'), focus: T('l04Focus') },
   { id: 'L05', kind: 'question', triangle: SCALENE_546, keep: true, layout: 'stack',
     show: { sideLabels: true },
     question: {
@@ -160,7 +161,7 @@ export const LEARNING_SCREENS = Object.freeze([
 
   /* ---- Angles ---- */
   { id: 'L11', kind: 'measureAngles', zoom: 1.2, triangle: EQUILATERAL_5, keep: true, questionMarks: true,
-    narration: T('l11Narration'), cueMeasure: T('l11CueMeasure') },
+    narration: T('l11Narration') },
   { id: 'L12', kind: 'question', triangle: EQUILATERAL_5, keep: true, layout: 'stack',
     show: { angleArcs: true, angleLabels: true },
     question: {

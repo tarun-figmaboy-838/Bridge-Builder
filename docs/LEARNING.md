@@ -17,9 +17,11 @@ Title → Play → the opening on the live site (js/screens/intro-screen.js): th
 → The crew's huddle at the plan table (js/learning/crew-huddle.js): four lines; "Are all the triangles the same?"
        Skip intro (one key for the opening and the huddle) goes straight to L01.
 → The camera pushes in on the plan; the scene settles on the site's worktable and a blueprint unrolls on it.
-→ 33 screens (js/learning/learning-content.js), no NEXT or CONTINUE buttons: a teaching screen moves on once its
-  line has been read, an interaction moves on at success, a checkpoint celebrates (fanfare + confetti) and moves
-  on. The geometry moves on the spoken word (cues in learning-flow.js, timed by the narration's word times).
+→ 33 screens (js/learning/learning-content.js). A definition (a kind is named: L06, L08, L10, L14, L16, L18) and
+  every check for understanding (CFU01-06) end on a NEXT key at the paper's bottom right: the learner moves on.
+  Any other teaching screen moves on by itself after a calm beat (1.3-2.5 s) once its line has been said, an
+  interaction moves on at success. The geometry moves on the spoken word (cues in learning-flow.js, timed by the
+  narration's word times); the measuring (L04 the tape, L11 the protractor) starts once the line has been said.
   A drag task's 3rd miss shows the answer (the hand moves the corner) and explains it; a gesture the device
   cancels, or a tap without a move, is not a try.
   A screen that fails shows Retry (Try again plays it again); it never moves on by itself.
@@ -28,8 +30,8 @@ Title → Play → the opening on the live site (js/screens/intro-screen.js): th
   pencilled onto the plan, and on the rule the card comes forward while the same triangles light in its colour.
 → Handoff: that plan grows to fill the sheet and every kind lights in turn with its plate in the row under it;
   "Build the bridge" grants the lesson (only now, and only if every screen was played to its end), the blueprint
-  rolls back up, the table slides up off the screen with it, the camera pulls back over the site, the crane drops back in, the yard
-  returns and the crane demo starts
+  rolls back up, the table slides up off the screen with it, the camera pulls back over the site, the crane drops
+  back in, the yard returns and the crane demo starts
   (js/screens/how-to-play-screen.js), then task 1.
 ```
 

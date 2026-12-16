@@ -24,11 +24,22 @@ function shapeGain(gainNode, t0, { attack, peak, hold, release }) {
 }
 
 function makeTone(context, out) {
-  return ({ type = 'sine', freq = 440, freqEnd, t0, duration = 0.2, gain = 0.2, attack = 0.005, release }) => {
+  return ({ type = 'sine', freq = 440, freqEnd, t0, duration = 0.2, gain = 0.2, attack = 0.005, release, vibrato }) => {
     const oscillator = context.createOscillator();
     oscillator.type = type;
     oscillator.frequency.setValueAtTime(freq, t0);
     if (freqEnd) oscillator.frequency.exponentialRampToValueAtTime(freqEnd, t0 + duration);
+    // vibrato { rate (Hz), depth (a fraction of the pitch) }: the wobble of a cartoon whistle or spring
+    if (vibrato) {
+      const lfo = context.createOscillator();
+      lfo.frequency.value = vibrato.rate;
+      const amount = context.createGain();
+      amount.gain.setValueAtTime(freq * vibrato.depth, t0);
+      if (freqEnd) amount.gain.exponentialRampToValueAtTime(freqEnd * vibrato.depth, t0 + duration);
+      lfo.connect(amount).connect(oscillator.frequency);
+      lfo.start(t0);
+      lfo.stop(t0 + duration + 0.1);
+    }
     const gainNode = context.createGain();
     const releaseTime = release ?? duration * 0.6;
     shapeGain(gainNode, t0, { attack, peak: gain, hold: Math.max(0, duration - attack - releaseTime), release: releaseTime });
@@ -284,6 +295,33 @@ const SOUNDS = {
         tone({ t0, type: 'sine', freq: freq * (1.08 - 0.08 * size), duration: seconds * (0.55 + 0.45 * size), gain: 0.05 * size, release: seconds * 0.85 });
       });
       noise({ t0: t0 + 0.02, duration: 0.12 + 0.2 * size, gain: 0.05 * size, filter: 'bandpass', freq: 3200, q: 0.8, release: 0.18 });
+    },
+  },
+  /* ---- The title sign's cartoon drop (title-sign.js) ---- */
+  /** A cartoon slide whistle, falling (options.seconds), with a wobble in it. */
+  comicWhistle: {
+    minInterval: 0.3,
+    play: ({ tone, t0, options }) => {
+      const seconds = (options?.seconds ?? 0.48) + 0.05;
+      tone({ t0, type: 'sine', freq: 2200, freqEnd: 360, duration: seconds, gain: 0.11, attack: 0.02, release: 0.06, vibrato: { rate: 12, depth: 0.03 } });
+      tone({ t0, type: 'triangle', freq: 4400, freqEnd: 720, duration: seconds, gain: 0.014, attack: 0.02, release: 0.06, vibrato: { rate: 12, depth: 0.03 } });
+    },
+  },
+  /** A cartoon spring: boi-oi-oing (the sign bouncing up off the deck). */
+  comicBoing: {
+    minInterval: 0.25,
+    play: ({ tone, t0, options }) => {
+      const size = options?.size ?? 1;
+      tone({ t0, type: 'triangle', freq: 140, freqEnd: 400, duration: 0.55, gain: 0.12 * size, attack: 0.006, release: 0.4, vibrato: { rate: 15, depth: 0.14 } });
+      tone({ t0, type: 'sine', freq: 280, freqEnd: 800, duration: 0.45, gain: 0.045 * size, attack: 0.006, release: 0.32, vibrato: { rate: 15, depth: 0.14 } });
+    },
+  },
+  /** A wobbly wah-wah as the sign rocks still. */
+  comicWobble: {
+    minInterval: 0.3,
+    play: ({ tone, t0 }) => {
+      tone({ t0, type: 'triangle', freq: 330, freqEnd: 196, duration: 0.7, gain: 0.07, attack: 0.02, release: 0.45, vibrato: { rate: 7, depth: 0.09 } });
+      tone({ t0, type: 'sine', freq: 165, freqEnd: 98, duration: 0.7, gain: 0.04, attack: 0.02, release: 0.45, vibrato: { rate: 7, depth: 0.09 } });
     },
   },
   /** Loose bolts rattling as the sign rocks still. */
